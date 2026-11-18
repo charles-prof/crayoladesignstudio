@@ -152,7 +152,7 @@ export default function CinematicExperience({ children }) {
                 playsInline
                 webkit-playsinline="true"
                 className="full-tour-video"
-                src="/full-walkthrough.mp4?v=20261118_v4"
+                src="/full-walkthrough.mp4?v=20261119_v5"
                 poster="/hero-poster.jpg"
               >
                 Your browser does not support the video tag.
