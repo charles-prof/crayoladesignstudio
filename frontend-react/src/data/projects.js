@@ -847,7 +847,7 @@ export const projects = [
     location: 'Hyderabad, India',
     area: '1,450 sq ft',
     year: '2025',
-    thumbnail: '/projects/selected/bedroom/grand-view-bed.webp',
+    thumbnail: '/projects/selected/bedroom/grand-view-bed.jpg',
     heroPosition: 'center 78%',
     cardPosition: 'center 76%',
     images: [
@@ -857,8 +857,6 @@ export const projects = [
       '/projects/selected/bedroom/kids-bedroom.webp',
       '/projects/real/master-suite-acoustic-slats.jpg',
       '/projects/real/master-suite-side-angle.jpg',
-      '/projects/img-048.jpg',
-      '/projects/img-049.jpg'
     ],
     description: [
       "An executive bedroom suite balancing private acoustic focus with luxurious comfort. Vertical dark fluted timber slats line the headboard wall, concealing ambient LED channels and acoustic insulation for peaceful rest.",
