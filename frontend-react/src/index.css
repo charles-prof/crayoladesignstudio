@@ -4900,6 +4900,38 @@ img { display: block; max-width: 100%; }
   color: #fff;
 }
 
+.zone-angle-switcher {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.zone-angle-btn {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(14, 14, 14, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+}
+
+.zone-angle-btn:hover,
+.zone-angle-btn.active {
+  background: #F5A800;
+  color: #141414;
+  border-color: #F5A800;
+}
+
 .commercial-details-drawer {
   padding: 2.4rem 2.2rem 2.2rem 0;
   display: flex;

@@ -9,7 +9,15 @@ import { useState } from 'react';
 export default function CommercialWalkthrough({ project }) {
   const zones = project.commercialZones || [];
   const [activeZoneIndex, setActiveZoneIndex] = useState(0);
+  const [activeAngleIndex, setActiveAngleIndex] = useState(0);
   const activeZone = zones[activeZoneIndex] || zones[0];
+
+  const handleZoneChange = (idx) => {
+    setActiveZoneIndex(idx);
+    setActiveAngleIndex(0);
+  };
+
+  const currentImage = (activeZone.gallery && activeZone.gallery[activeAngleIndex]) || activeZone.image;
 
   if (!zones.length) return null;
 
@@ -21,7 +29,7 @@ export default function CommercialWalkthrough({ project }) {
           <span className="commercial-badge">INTERACTIVE OFFICE LAYOUT</span>
           <h3 className="commercial-title">Corporate Workspace Zones</h3>
           <p className="commercial-subtitle">
-            Click any zone below to inspect the reception desk, executive cabins, boardrooms, open workstations, and pantry.
+            Click any zone below to inspect the reception desk, manager cabins, VP suite, training room, boardroom, and cafeteria.
           </p>
         </div>
       </div>
@@ -35,7 +43,7 @@ export default function CommercialWalkthrough({ project }) {
               key={zone.id || idx}
               type="button"
               className={`zone-pill-btn ${isActive ? 'active' : ''}`}
-              onClick={() => setActiveZoneIndex(idx)}
+              onClick={() => handleZoneChange(idx)}
             >
               <span className="zone-pill-number">0{idx + 1}</span>
               <span className="zone-pill-label">{zone.name}</span>
@@ -49,13 +57,31 @@ export default function CommercialWalkthrough({ project }) {
         <div className="commercial-view-card">
           <div className="commercial-image-wrap">
             <img 
-              src={activeZone.image} 
+              src={currentImage} 
               alt={activeZone.name}
               className="commercial-stage-img"
             />
             <div className="commercial-image-overlay">
               <span className="zone-indicator">ZONE 0{activeZoneIndex + 1} OF 0{zones.length}</span>
               <h4 className="zone-overlay-title">{activeZone.name}</h4>
+              
+              {activeZone.gallery && activeZone.gallery.length > 1 && (
+                <div className="zone-angle-switcher">
+                  {activeZone.gallery.map((img, aIdx) => (
+                    <button
+                      key={aIdx}
+                      type="button"
+                      className={`zone-angle-btn ${activeAngleIndex === aIdx ? 'active' : ''}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveAngleIndex(aIdx);
+                      }}
+                    >
+                      View 0{aIdx + 1}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 

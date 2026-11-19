@@ -513,119 +513,145 @@ export const projects = [
   },
 
   // ==========================================
-  // COMMERCIAL WORKSPACE: Nexus Corporate Headquarters
+  // COMMERCIAL WORKSPACE: First Advantage Office
   // ==========================================
   {
     id: 'commercial-office-workspace',
-    aliases: ['office-interior', 'nexus-headquarters'],
-    title: 'Nexus Corporate Headquarters',
+    aliases: ['office-interior', 'corporate-office', 'selected-office', 'commercial-office', 'first-advantage'],
+    title: 'First Advantage Corporate Office',
+    subtitle: 'Full-Floor Corporate Interior & Departmental Layout',
     category: 'interior',
     badge: 'Commercial Interior',
-    typology: 'Corporate Headquarters & Executive Suites',
-    location: 'Bangalore, India',
-    area: '14,500 sq ft',
-    year: '2026',
-    thumbnail: '/projects/commercial-office/hero-boardroom.webp',
+    typology: 'Corporate Interior Design & 3D Visualization',
+    location: 'Trichy, Tamil Nadu',
+    area: '8,500 sq ft',
+    year: '2025',
+    thumbnail: '/projects/selected/office/01-reception-area.webp',
     heroPosition: 'center 50%',
     cardPosition: 'center 50%',
-    fullWidthIndexes: [0, 3],
+    fullWidthIndexes: [0, 3, 5, 7, 9],
     commercialZones: [
+      {
+        id: 'reception',
+        name: 'Reception Area',
+        tag: 'Welcome & Client Greeting',
+        capacity: 'Front Desk & Visitor Waiting',
+        image: '/projects/selected/office/01-reception-area.webp',
+        title: 'Main Reception & Arrival Foyer',
+        desc: 'Front entrance featuring a custom quartz reception counter, branded company backdrop with warm LED backlighting, and a comfortable visitor lounge area.',
+        features: [
+          'Custom laminate & quartz reception desk with cable management',
+          'Branded accent wall with warm backlit company signage',
+          'Polished vitrified floor tiles with seamless visitor flow'
+        ]
+      },
+      {
+        id: 'manager-cabin',
+        name: 'Manager Cabin',
+        tag: 'Mid-Level Management',
+        capacity: 'Private Cabin (1 Manager + 2 Visitors)',
+        image: '/projects/selected/office/02-manager-cabin-01.webp',
+        gallery: [
+          '/projects/selected/office/02-manager-cabin-01.webp',
+          '/projects/selected/office/03-manager-cabin-02.webp'
+        ],
+        title: 'Manager Cabins (Dual Perspectives)',
+        desc: 'Functional private cabin designed for focused work and one-on-one meetings, equipped with a wooden work desk, ergonomic task chair, visitor seating, and full-height wall storage.',
+        features: [
+          'Full-height credenza storage for files and office supplies',
+          'Tempered glass partition with privacy frosted vinyl film',
+          'Low-glare ceiling downlights for long screen hours'
+        ]
+      },
+      {
+        id: 'vp-cabin',
+        name: 'VP Leadership Suite',
+        tag: 'Executive Leadership',
+        capacity: 'Executive Suite & Discussion Lounge',
+        image: '/projects/selected/office/04-vp-cabin-01.webp',
+        gallery: [
+          '/projects/selected/office/04-vp-cabin-01.webp',
+          '/projects/selected/office/05-vp-cabin-02.webp'
+        ],
+        title: 'VP Executive Cabin',
+        desc: 'Spacious leadership suite featuring a wide executive desk in walnut laminate, high-back leather chair, feature accent wall, and a dedicated 4-person discussion lounge for client meetings.',
+        features: [
+          'Large executive desk with modesty panel and wire grommets',
+          'Accent feature wall with indirect profile LED lighting',
+          'Private meeting lounge chairs for informal client discussions'
+        ]
+      },
+      {
+        id: 'training-room',
+        name: 'Training Room',
+        tag: 'Team Upskilling',
+        capacity: '20–25 Person Capacity',
+        image: '/projects/selected/office/06-training-room-01.webp',
+        gallery: [
+          '/projects/selected/office/06-training-room-01.webp',
+          '/projects/selected/office/07-training-room-02.webp'
+        ],
+        title: 'Interactive Training & Seminar Room',
+        desc: 'Classroom-style training room fitted with modular training desks, stackable ergonomic chairs, overhead acoustic baffles, and wall-mounted whiteboard and presentation displays.',
+        features: [
+          'Modular training tables that can be reconfigured easily',
+          'Ceiling acoustic panels to reduce echo and voice reverb',
+          'Central presentation screen and whiteboard for workshops'
+        ]
+      },
       {
         id: 'boardroom',
         name: 'Executive Boardroom',
-        tag: 'Executive Strategy Suite',
-        capacity: '16-Person Monolithic Table',
-        image: '/projects/commercial-office/hero-boardroom.webp',
-        title: 'Executive Boardroom & Telepresence Suite',
-        desc: 'Monumental 16-seat monolithic boardroom table with integrated flush cable management, acoustic walnut louvers, and perimeter cove illumination designed for international executive conferences.',
+        tag: 'Formal Meetings',
+        capacity: '12–14 Person Conference Table',
+        image: '/projects/selected/office/08-board-room-01.webp',
+        gallery: [
+          '/projects/selected/office/08-board-room-01.webp',
+          '/projects/selected/office/09-board-room-02.webp'
+        ],
+        title: 'Main Conference Boardroom',
+        desc: 'Formal conference room with a central boat-shaped conference table, ergonomic mid-back swivel chairs, ceiling drop-light fixtures, and complete wall acoustic treatment for clear audio conferences.',
         features: [
-          'Flush motorized power & data interfaces',
-          'Acoustic slatted timber wall treatments (NRC 0.85)',
-          'High-CRI diffuse architectural cove luminaires'
+          'Central conference table with pop-up power and HDMI sockets',
+          'Wall-mounted conference display for video calls and slide decks',
+          'Sound-dampening acoustic wall cladding along perimeter'
         ]
       },
       {
-        id: 'workstations',
-        name: 'Collaborative Workstations',
-        tag: 'Agile Team Environment',
-        capacity: '60+ Ergonomic Workstations',
-        image: '/projects/commercial-office/open-workstations.webp',
-        title: 'Agile Open Workstation Neighborhoods',
-        desc: 'High-efficiency open-plan workstations combining acoustic fabric sound barriers, custom cable trays, biophilic perimeter planters, and glare-free indirect linear suspended pendant systems.',
+        id: 'pantry-dining',
+        name: 'Cafeteria & Pantry',
+        tag: 'Dining & Breakout',
+        capacity: 'Dining Tables & Coffee Counter',
+        image: '/projects/selected/office/10-pantry-dining-01.webp',
+        gallery: [
+          '/projects/selected/office/10-pantry-dining-01.webp',
+          '/projects/selected/office/11-pantry-dining-02.webp'
+        ],
+        title: 'Employee Pantry & Dining Lounge',
+        desc: 'Relaxed cafeteria and pantry space equipped with durable laminate dining tables, pantry counter with sink and appliance niches, and easy-to-clean quartz countertops.',
         features: [
-          'Ergonomic dual-arm articulating monitor mounts',
-          'Acoustic felt desktop privacy dividers',
-          'Continuous ceiling linear micro-prismatic optics'
-        ]
-      },
-      {
-        id: 'executive-cabin',
-        name: "Director's Suite",
-        tag: 'Private Executive Office',
-        capacity: 'Executive Sanctuary & Meeting Lounge',
-        image: '/projects/commercial-office/executive-cabin.webp',
-        title: "Director's Private Executive Suite",
-        desc: 'Refined executive suite tailored for leadership focus, featuring a bespoke cantilevered desk in smoked oak, private four-seat consultation lounge, and integrated bookmatched marble display cabinetry.',
-        features: [
-          'Cantilevered executive desk with integrated modesty panel',
-          'Private en-suite client consultation lounge',
-          'Smoked acoustic glass partition with switchable privacy'
-        ]
-      },
-      {
-        id: 'reception',
-        name: 'Arrival Foyer',
-        tag: 'Client Welcome Lounge',
-        capacity: 'Corporate Greeting & Hospitality',
-        image: '/projects/commercial-office/reception-lounge.webp',
-        title: 'Client Reception & Hospitality Lounge',
-        desc: 'Sculptural arrival foyer featuring a monolithic fluted stone reception desk, custom brand identity backlight wall, and hospitality-grade lounge seating for visiting dignitaries and clients.',
-        features: [
-          'Bookmatched quartzite monolithic reception desk',
-          'Acoustic slatted timber baffle ceiling with brass accents',
-          'Warm 3000K hospitality-grade ambient illumination'
-        ]
-      },
-      {
-        id: 'acoustic-booth',
-        name: 'Focus Pods',
-        tag: 'Acoustic Privacy',
-        capacity: 'Single & Dual Privacy Pods',
-        image: '/projects/commercial-office/acoustic-booth.webp',
-        title: 'Acoustic Focus & Private Call Pods',
-        desc: 'Sound-dampened individual sprint booths engineered for confidential teleconferencing, video interviews, and high-concentration deep work free from ambient office noise.',
-        features: [
-          'Class A acoustic absorption internal felt panels',
-          'Integrated silent ventilation and airflow system',
-          'Individual task brightness controls & fast USB-C PD'
-        ]
-      },
-      {
-        id: 'conference-suite',
-        name: 'Strategy Suite',
-        tag: 'Mid-Scale Collaboration',
-        capacity: '8-Person Strategy Hub',
-        image: '/projects/commercial-office/conference-suite.webp',
-        title: 'Strategy Conference & Presentation Suite',
-        desc: 'Mid-scale agile meeting hub enclosed in acoustic double-glazed glass, equipped with interactive digital presentation wall and circular table layout fostering egalitarian team collaboration.',
-        features: [
-          'Interactive touch whiteboard & video conference array',
-          'Frameless double-glazed soundproof glass walls',
-          'Warm diffused circular halo pendant lighting'
+          'Pantry counter with microwave, refrigerator, and sink provisions',
+          'Durable stain-resistant dining tables and comfortable seating',
+          'Easy-to-clean anti-skid flooring and cheerful warm lighting'
         ]
       }
     ],
     images: [
-      '/projects/commercial-office/hero-boardroom.webp',
-      '/projects/commercial-office/open-workstations.webp',
-      '/projects/commercial-office/executive-cabin.webp',
-      '/projects/commercial-office/reception-lounge.webp',
-      '/projects/commercial-office/acoustic-booth.webp',
-      '/projects/commercial-office/conference-suite.webp'
+      '/projects/selected/office/01-reception-area.webp',
+      '/projects/selected/office/02-manager-cabin-01.webp',
+      '/projects/selected/office/03-manager-cabin-02.webp',
+      '/projects/selected/office/04-vp-cabin-01.webp',
+      '/projects/selected/office/05-vp-cabin-02.webp',
+      '/projects/selected/office/06-training-room-01.webp',
+      '/projects/selected/office/07-training-room-02.webp',
+      '/projects/selected/office/08-board-room-01.webp',
+      '/projects/selected/office/09-board-room-02.webp',
+      '/projects/selected/office/10-pantry-dining-01.webp',
+      '/projects/selected/office/11-pantry-dining-02.webp'
     ],
     description: [
-      "A 14,500 sq ft corporate office interior layout in Bangalore planned for 45 open workstations, 4 executive cabins, a 12-seater conference boardroom, acoustic phone booths, and a central cafeteria lounge.",
-      "The design balances efficient desk density with acoustic privacy and low-glare task lighting, ready for mechanical, electrical, and plumbing (MEP) execution."
+      "A complete commercial interior design and 3D visualization commission for First Advantage corporate office in Trichy. Planned across 8,500 sq ft to balance private leadership cabins with active collaborative zones.",
+      "The layout details six functional departments: a welcoming front reception, focused manager cabins, executive VP suite, a 24-seat training room, main conference boardroom, and a bright employee dining cafeteria. Every space was planned with practical materials (commercial laminates, vitrified flooring, acoustic ceiling baffles) and contractor-ready working drawings."
     ]
   },
 
