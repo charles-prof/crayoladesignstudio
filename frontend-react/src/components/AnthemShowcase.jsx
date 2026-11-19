@@ -38,7 +38,7 @@ export default function AnthemShowcase({ project, openLightbox }) {
             <div className="cinema-badge-bar">
               <span className="cinema-status-dot" />
               <span className="cinema-tag">OFFICIAL ARCHITECTURAL FILM · CRAYOLA DESIGN STUDIO</span>
-              <span className="cinema-duration">03:52 · 1080P FULL HD</span>
+              <span className="cinema-duration">03:32 · 1080P FULL HD</span>
             </div>
             <video
               ref={videoRef}
@@ -48,7 +48,7 @@ export default function AnthemShowcase({ project, openLightbox }) {
               preload="metadata"
               poster={project.thumbnail}
             >
-              <source src={`${project.videoWalkthrough}?v=20261119_v5`} type="video/mp4" />
+              <source src={`${project.videoWalkthrough}?v=20261119_v6`} type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </div>
