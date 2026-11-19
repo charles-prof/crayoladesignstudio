@@ -998,7 +998,143 @@ img { display: block; max-width: 100%; }
   color: var(--mid);
 }
 
-/* ---- Services Page ---- */
+/* ---- Services Page Showcase ---- */
+.service-showcase-item {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* 1. Horizontal Widescreen Layout (Eyebrow on top -> Widescreen Media -> Editorial H2 & P) */
+.service-horizontal {
+  display: flex;
+  flex-direction: column;
+}
+.service-horizontal .service-content-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.service-horizontal .service-content-num:before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  background: var(--gold);
+}
+.service-media-widescreen {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 16px 45px -12px rgba(0, 0, 0, 0.16);
+  margin-bottom: 2.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.service-media-widescreen img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+.service-horizontal-content {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 4.5rem;
+  align-items: start;
+}
+.service-horizontal-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  font-weight: 700;
+  color: var(--fg);
+}
+.service-horizontal-content p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--mid);
+}
+
+/* 2. Vertical Side-by-Side Layout */
+.service-vertical {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.service-media-vertical {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 16px 45px -12px rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.service-media-vertical img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  display: block;
+}
+.service-vertical .service-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.service-vertical .service-content-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.service-vertical .service-content-num:before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  background: var(--gold);
+}
+.service-vertical .service-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  font-weight: 700;
+  color: var(--fg);
+}
+.service-vertical .service-content p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--mid);
+}
+
+/* Video inside widescreen wrapper */
+.service-media-widescreen .service-video-container {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  min-height: unset;
+  border-radius: 8px;
+  box-shadow: none;
+  margin-bottom: 0;
+}
+
 .service-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3784,7 +3920,27 @@ img { display: block; max-width: 100%; }
     font-size: 1.35rem !important;
   }
 
-  /* Services Page */
+  /* Services Page Responsive Showcase */
+  .service-showcase-item {
+    padding: 3rem 0 !important;
+  }
+  .service-horizontal-content {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+  .service-vertical {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    direction: ltr !important;
+  }
+  .service-media-widescreen {
+    margin-bottom: 1.75rem !important;
+  }
+  .service-media-vertical img {
+    aspect-ratio: 4 / 5 !important;
+    max-height: 60vh !important;
+  }
+
   .service-row {
     grid-template-columns: 1fr !important;
     gap: 2rem !important;
