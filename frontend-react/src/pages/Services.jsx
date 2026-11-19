@@ -44,7 +44,7 @@ export default function Services() {
   };
 
   useGSAP(() => {
-    gsap.fromTo('.reveal', 
+    gsap.fromTo('.reveal',
       { opacity: 0, y: 30 },
       { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 }
     );
@@ -59,10 +59,10 @@ export default function Services() {
 
       <section className="section container">
         <div className="service-row">
-          <img 
-            src="/projects/mr-amar/hero-living.webp" 
-            alt="Interior Design — Mr. Amar Residence" 
-            style={{ objectPosition: 'center 50%' }} 
+          <img
+            src="/projects/mr-amar/kitchen-dining.webp"
+            alt="Interior Design — Mr. Amar Residence"
+            loading="lazy"
           />
           <div className="service-content">
             <p className="service-content-num reveal">01 — {content.services.interiorDesign.heading}</p>
@@ -74,10 +74,10 @@ export default function Services() {
 
       <section className="section-sm container">
         <div className="service-row">
-          <img 
-            src="/projects/yk-builders/hero-aaron.webp" 
-            alt="Exterior Architecture — YK Builders Chennai" 
-            style={{ objectPosition: 'center 45%' }} 
+          <img
+            src="/projects/selected/exterior/mrs-sridevi-illam.webp"
+            alt="Exterior Architecture — Mrs. Sridevi Illam"
+            loading="lazy"
           />
           <div className="service-content">
             <p className="service-content-num reveal">02 — {content.services.exteriorDesign.heading}</p>
@@ -90,18 +90,18 @@ export default function Services() {
       <section className="section-sm container">
         <div className="service-row">
           <div className="service-video-container reveal">
-            <video 
+            <video
               ref={videoRef}
-              src="/videos/services-3d-walkthrough.mp4" 
+              src="/videos/services-3d-walkthrough.mp4"
               poster="/videos/services-3d-walkthrough-poster.webp"
-              autoPlay 
-              loop 
-              muted 
-              playsInline 
+              autoPlay
+              loop
+              muted
+              playsInline
               className="service-video"
               onClick={togglePlay}
             />
-            
+
             {/* Live Video Pill Badge */}
             <div className="service-video-badge">
               <span className="live-dot"></span>
@@ -110,9 +110,9 @@ export default function Services() {
 
             {/* Floating Action Controls */}
             <div className="service-video-controls">
-              <button 
-                type="button" 
-                className="service-video-btn" 
+              <button
+                type="button"
+                className="service-video-btn"
                 onClick={toggleAudio}
                 title={isMuted ? "Unmute Sound" : "Mute Sound"}
                 aria-label={isMuted ? "Unmute Sound" : "Mute Sound"}
@@ -132,9 +132,9 @@ export default function Services() {
                 <span>{isMuted ? "AUDIO OFF" : "AUDIO ON"}</span>
               </button>
 
-              <button 
-                type="button" 
-                className="service-video-btn" 
+              <button
+                type="button"
+                className="service-video-btn"
                 onClick={togglePlay}
                 title={isPlaying ? "Pause" : "Play"}
                 aria-label={isPlaying ? "Pause" : "Play"}
@@ -151,9 +151,9 @@ export default function Services() {
                 )}
               </button>
 
-              <button 
-                type="button" 
-                className="service-video-btn expand-btn" 
+              <button
+                type="button"
+                className="service-video-btn expand-btn"
                 onClick={openFullscreen}
                 title="Expand Fullscreen"
                 aria-label="Expand Fullscreen"
@@ -190,8 +190,8 @@ export default function Services() {
 
         <div className="scope-grid">
           {content.scopeMatrix?.tiers?.map((tier, idx) => (
-            <div 
-              key={tier.id} 
+            <div
+              key={tier.id}
               className={`scope-card reveal reveal-delay-${idx + 1} ${tier.isAdvanced ? 'advanced-card' : ''}`}
             >
               <div className="scope-card-top">
