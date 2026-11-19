@@ -215,19 +215,19 @@ export default function Contact() {
 
             {/* Studio Commitment Badge */}
             <div className="contact-trust-box reveal reveal-delay-2">
-              <h4 className="trust-box-title">THE CRAYOLA STANDARD</h4>
+              <h4 className="trust-box-title">OUR DELIVERY COMMITMENT</h4>
               <ul className="trust-box-list">
                 <li>
                   <span className="trust-check">✓</span>
-                  <span><strong>Zero Guesswork:</strong> 4K digital twins and cinematic walkthroughs before breaking ground.</span>
+                  <span><strong>Zero Guesswork:</strong> Realistic 3D views and working drawings so contractors build exactly what you approved.</span>
                 </li>
                 <li>
                   <span className="trust-check">✓</span>
-                  <span><strong>Material Integrity:</strong> Bespoke fluting, natural stone, smoked wood, and architectural lighting.</span>
+                  <span><strong>Transparent Pricing:</strong> Clear per-sq-ft rates for architectural plans and fixed packages for 3D elevations and interiors.</span>
                 </li>
                 <li>
                   <span className="trust-check">✓</span>
-                  <span><strong>Direct Architect Access:</strong> Direct collaboration with senior principals from initial brief to handoff.</span>
+                  <span><strong>Direct Collaboration:</strong> Work directly with our design team from initial floor plans to site execution.</span>
                 </li>
               </ul>
             </div>

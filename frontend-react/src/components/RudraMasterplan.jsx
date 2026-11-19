@@ -43,10 +43,10 @@ export default function RudraMasterplan({ project }) {
       {/* Viewport Control Bar */}
       <div className="masterplan-header">
         <div className="masterplan-title-block">
-          <span className="masterplan-badge">Curated 8K Architectural Renders</span>
+          <span className="masterplan-badge">TOWNSHIP MASTERPLAN & 3D RENDERS</span>
           <h3 className="masterplan-title">24-Acre Township Exploration</h3>
           <p className="masterplan-subtitle">
-            Click any pin on the master layout or select a zone below to inspect ground-level architectural renders.
+            Select any zone on the map or click the pins below to view 3D designs for the entrance arch, clubhouse, swimming pool, central park, and residential avenues.
           </p>
         </div>
 

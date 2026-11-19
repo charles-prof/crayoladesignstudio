@@ -27,17 +27,17 @@ export default function AnthemShowcase({ project, openLightbox }) {
       {project.videoWalkthrough && (
         <section className="container anthem-cinema-section">
           <div className="cinema-header reveal">
-            <span className="cinema-eyebrow">CINEMATIC ARCHITECTURAL FILM · 4K WALKTHROUGH</span>
-            <h2 className="cinema-title">A Journey Through Anthem Villa</h2>
+            <span className="cinema-eyebrow">OFFICIAL 3D WALKTHROUGH FILM · 1080P FULL HD</span>
+            <h2 className="cinema-title">Anthem Villa: Complete Walkthrough & Space Tour</h2>
             <p className="cinema-subtitle">
-              Experience the spatial flow, monumental cantilevered geometry, and twilight lighting transitions across interior and exterior entertaining zones in continuous motion.
+              A full walkthrough covering the ground-floor living salon, open dining area, upper bedrooms, home cinema, and outdoor terrace. Designed to visualize every room layout before civil construction.
             </p>
           </div>
 
           <div className="cinema-player-wrapper reveal reveal-delay-1">
             <div className="cinema-badge-bar">
               <span className="cinema-status-dot" />
-              <span className="cinema-tag">OFFICIAL ARCHITECTURAL FILM · CRAYOLA DESIGN STUDIO</span>
+              <span className="cinema-tag">OFFICIAL 3D FILM · CRAYOLA DESIGN STUDIO</span>
               <span className="cinema-duration">03:32 · 1080P FULL HD</span>
             </div>
             <video
@@ -58,10 +58,10 @@ export default function AnthemShowcase({ project, openLightbox }) {
       {/* 2. Dual-Genre Architectural Gallery */}
       <section className="container anthem-gallery-section" style={{ marginTop: '6rem', marginBottom: '8rem' }}>
         <div className="gallery-section-header reveal">
-          <span className="section-eyebrow">DUAL-GENRE ARCHITECTURAL PORTFOLIO</span>
-          <h2 className="gallery-section-title">Comprehensive Spatial & Detail Gallery</h2>
+          <span className="section-eyebrow">PROJECT DESIGN GALLERY</span>
+          <h2 className="gallery-section-title">Room Perspectives & Material Details</h2>
           <p className="gallery-section-sub">
-            Toggle between broad spatial perspectives and macro material craftsmanship to explore every facet of the residence.
+            Switch between full room perspectives and close-up carpentry, tile, and lighting details.
           </p>
 
           {/* Genre Switcher Pills */}

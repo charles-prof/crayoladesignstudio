@@ -167,8 +167,8 @@ export const projects = [
       '/projects/selected/anthem-villa/closeup-tactile-materials.webp'
     ],
     description: [
-      "Commissioned by N Studios, Anthem Villa represents an architectural synthesis of monumental white rectilinear planes, warm timber soffits, and tropical indoor-outdoor fluidity.",
-      "The residence unfolds across two distinct architectural narratives: broad spatial living volumes — from the sunset sunken lounge and double-height entertaining salon to the private screening theater and serene pooja sanctum — complemented by intimate macro craftsmanship capturing bespoke joinery, fluted acoustic paneling, and indirect twilight lighting."
+      "A 9,500 sq ft contemporary residence in Bangalore. Features a double-height living room with natural stone cladding, open dining overlooking an internal courtyard, four bedroom suites, a private home cinema, and an outdoor terrace pool deck.",
+      "Every space was modeled to scale to verify furniture circulation, ceiling heights, and window openings before civil construction, giving the homeowners and contractor complete clarity on materials and lighting."
     ]
   },
 
@@ -326,8 +326,8 @@ export const projects = [
       '/projects/selected/rudra/street-view-05.webp'
     ],
     description: [
-      "A monumental 24-acre integrated township masterplan visualised for Rudra Developers, balancing density, human-scaled avenues, and world-class communal amenities.",
-      "Crayola Design Studio developed the complete spatial narrative — from the iconic 'SRIVATSA' entrance arch and 5 distinct residential streetscapes to the civic temple gardens, recreation sports pavilion, box cricket turf, and residential apartment towers."
+      "A 24-acre residential township masterplan designed for Rudra Developers. Covers complete 3D visualization for all community amenities, entry zones, and street layouts.",
+      "Deliverables included the main 'SRIVATSA' entrance arch, 5 streetscape angles with row villas, community clubhouse, swimming pool deck, sports courts (tennis and box cricket), central park, and apartment blocks used for investor approvals and homebuyer marketing."
     ]
   },
 
@@ -357,8 +357,8 @@ export const projects = [
       '/projects/selected/santhosh/exterior-side-angle.webp'
     ],
     description: [
-      "An organic contemporary residence balancing understated architectural facades with masterfully crafted interior living spaces.",
-      "The design highlights curved walnut archways, floating illuminated joinery, textured marble paneling, and sheer floor-to-ceiling drapery that filters natural daylight across peaceful entertaining zones."
+      "A 4,800 sq ft contemporary family villa in Chennai featuring clean geometric elevations, open-canopy outdoor seating, and integrated garden planters.",
+      "The design focuses on practical space planning, natural daylight through full-height sliding glass doors, and durable exterior materials suited for coastal weather."
     ]
   },
 
@@ -417,9 +417,8 @@ export const projects = [
       '/projects/selected/exterior/mr-bala-raja-residence.webp'
     ],
     description: [
-      "A prestigious portfolio of commissioned exterior architecture and bespoke residential elevations developed by Crayola Design Studio for discerning private clients and developers across Bangalore and Trichy.",
-      "Synthesizing bioclimatic tropical design with crisp rectilinear modernism, the collection articulates monumental cantilevered roof planes, textured Statuario marble accents, deep timber-slatted soffits, acoustic jaali screening, and warm architectural cove illumination tailored for equatorial daylight and twilight drama.",
-      "From sculptural curved-ribbon multi-tier residences and the monumental parametric commercial pavilion to private family sanctuaries such as Mrs. Sridevi Illam, each elevation balances human scale, private greenery, and photorealistic spatial clarity."
+      "A curated showcase of residential and commercial elevations designed across Bangalore, Trichy, and Chennai.",
+      "Features practical facade solutions including weather-resistant texture paints, wooden louvers, natural granite highlights, and exterior LED lighting that local contractors can execute easily from our 2D working drawings."
     ]
   },
 
@@ -449,8 +448,8 @@ export const projects = [
       '/projects/selected/jonathan/kids-bedroom.webp'
     ],
     description: [
-      "A tailored private interior commission crafted around modern entertaining and serene domestic warmth.",
-      "Rich fluted wood paneling, backlit marble bar counters, plush sectional seating, and delicate brass architectural accents transform the space into an enduring retreat of refined elegance."
+      "A 3,200 sq ft modern apartment interior in Bangalore planned for easy entertaining and comfortable family living.",
+      "Includes a fluted wooden bar counter, custom TV partition wall, modular kitchen, and spacious bedroom storage tailored with durable laminate and quartz finishes."
     ]
   },
 
@@ -508,8 +507,8 @@ export const projects = [
       '/projects/selected/prithviraj/bedroom-three-baywindow.webp'
     ],
     description: [
-      "Commissioned for Mr. Prithviraj, this 5,200 sq ft contemporary residence showcases an architectural interplay of monumental double-height living volumes, warm organic materials, and refined bespoke joinery.",
-      "The ground level centers on a soaring double-height salon crowned by a cascading multi-tier ring chandelier, transitioning seamlessly through an artisanal sculptural room divider into a solid walnut dining suite and gourmet island kitchen. The upper level features a serene mezzanine family lounge overlooking the architectural void, complemented by three distinct luxury bedroom suites tailored with fluted acoustic paneling, integrated ambient LED channels, floating study desks, and private backlit vanity lounges."
+      "A 5,200 sq ft family residence designed for Mr. Prithviraj in Trichy. Planned around a central double-height living room with custom wood-and-metal partitions, an open island kitchen, and three spacious bedroom suites with attached dressing areas.",
+      "Complete 3D visual mockups and detailed carpentry drawings were provided for all wardrobes, study desks, and TV units to ensure smooth execution on site within budget."
     ]
   },
 
@@ -625,8 +624,8 @@ export const projects = [
       '/projects/commercial-office/conference-suite.webp'
     ],
     description: [
-      "Commissioned for a premier enterprise headquarters, Nexus Corporate Headquarters synthesizes corporate efficiency with hospitality-grade architectural warmth, creating an inspiring workplace ecosystem.",
-      "Crayola Design Studio delivered the full interior visualization narrative — structuring agile collaborative workstation wings, acoustic telepresence boardrooms, private executive sanctuaries, and sound-dampened focus pods into a cohesive, productivity-driven corporate environment."
+      "A 14,500 sq ft corporate office interior layout in Bangalore planned for 45 open workstations, 4 executive cabins, a 12-seater conference boardroom, acoustic phone booths, and a central cafeteria lounge.",
+      "The design balances efficient desk density with acoustic privacy and low-glare task lighting, ready for mechanical, electrical, and plumbing (MEP) execution."
     ]
   },
 
@@ -749,8 +748,8 @@ export const projects = [
       '/projects/selected/salzgitter/cabin-commercial.webp'
     ],
     description: [
-      'Industrial 3D digital twins and photorealistic product marketing assets developed for Salzgitter Lifts. We engineered exact CAD-to-CGI material shaders, ambient illuminated elevator cabin enclosures, and macro operating component renderings for global architectural catalogs.',
-      'To drive client engagement across B2B sales lounges and digital marketing channels, we produced a cinematic 9:16 vertical commercial reel showcasing high-speed cabin movement, PVD metal reflections, and architectural lobby integration.'
+      "Commercial 3D product visualization and vertical video reels for Salzgitter Lifts. We converted production CAD engineering drawings into realistic elevator cabin renders and 9:16 mobile reels for sales demonstrations and Instagram marketing.",
+      "Showcases practical cabin interior finishes in Rose Gold, Mirror Steel, and Textured Wood to help buyers choose finishes without needing physical showroom visits."
     ]
   },
 
@@ -787,8 +786,8 @@ export const projects = [
       '/projects/yk-builders/aaron-elevation-04.webp'
     ],
     description: [
-      "A comprehensive multi-project exterior visualization commission for prominent Chennai developer YK Builders, encompassing 12 distinct luxury residential elevations and multi-unit contemporary developments.",
-      "The portfolio showcases Crayola Design Studio's B2B delivery capability across diverse architectural vocabularies: from the minimalist cantilevered Aaron Villa series and Mr. Manu luxury estate to Mrs. Sruthi's tropical residence and modern multi-storey residential urban facades."
+      "Exterior 3D elevation designs for 12 residential and multi-unit developments by YK Builders across Chennai. Each elevation was delivered within 4 to 6 business days for municipal approvals and client marketing brochures.",
+      "Encompasses modern duplex villas, tropical residences with balcony planters, and contemporary multi-storey residential facades with clear material specifications for builders."
     ]
   },
 
@@ -830,8 +829,8 @@ export const projects = [
       '/projects/mr-amar/ensuite-bathroom.webp'
     ],
     description: [
-      "Commissioned for Mr. Amar, this bespoke 4,600 sq ft private residence embodies contemporary Indian luxury, seamlessly blending monumental spatial volumes with refined bespoke joinery, warm ambient lighting, and rich organic materials.",
-      "The residence unfolds across a grand double-height living salon with Statuario marble feature claddings, an open gourmet kitchen with fluted breakfast bar, dedicated home executive office, sacred artisanal pooja sanctum, cantilevered floating staircase, and lavish master retreats."
+      "A 4,600 sq ft modern home for Mr. Amar in Bangalore. Optimized for natural cross-ventilation and daylight, featuring a floating staircase, courtyard garden view, and durable low-maintenance interior finishes.",
+      "Includes complete carpentry details for the modular kitchen, breakfast counter, executive study, pooja room, and master bedroom suite."
     ]
   },
 

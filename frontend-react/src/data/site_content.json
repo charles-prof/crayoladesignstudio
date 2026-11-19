@@ -2,16 +2,16 @@
   "home": {
     "hero": {
       "headline": "Designing spaces that breathe.",
-      "subheadline": "Architectural Design, Interior Styling & Photorealistic 3D Visualization across South India.",
+      "subheadline": "Architectural planning, 3D elevations, and interior design ready for site execution across Bangalore and Trichy.",
       "cities": "Bangalore · Trichy"
     },
     "intro": {
       "heading": "Our Approach",
-      "text": "At Crayola Design Studio, every space begins with how light moves through volume. We craft environments grounded in sensory warmth, material integrity, and architectural precision."
+      "text": "We design practical, cost-conscious homes and commercial spaces. Every project comes with complete 2D working drawings, realistic 3D views, and material specifications so your contractor builds exactly what you approved."
     },
     "servicesTeaser": {
       "heading": "What We Craft",
-      "text": "From architectural concepts to photorealistic realization — every detail resolved."
+      "text": "Clear plans, realistic 3D views, and zero guesswork on site."
     },
     "cta": {
       "heading": "Ready to bring your vision to life?",
@@ -21,56 +21,56 @@
   "about": {
     "whoWeAre": {
       "heading": "Who We Are",
-      "text": "Crayola Design Studio is an architectural, interior design, and ArchViz practice operating across Bangalore and Trichy. We partner with homeowners, developers, and architects to visualize and build spaces that balance aesthetic grandeur with quiet daily livability."
+      "text": "Crayola Design Studio is an architecture and interior design practice based in Trichy and Bangalore. We handle everything from 2D municipal approval drawings and 3D elevations to turnkey interior layouts and on-site contractor coordination."
     },
     "philosophy": {
       "heading": "Our Philosophy",
-      "text": "We believe luxury is not excess — it is restraint, proportion, and the unhurried beauty of authentic materials. From custom-milled louvered entries and fluted acoustic headboards to natural stone facades, we design spaces that stand with timeless poise."
+      "text": "We focus on smart space planning, natural ventilation, durable local materials, and realistic budgets so your home looks premium without ballooning construction costs."
     },
     "process": [
       {
         "step": "01",
-        "title": "Discovery & Space Planning",
-        "description": "We analyze your lifestyle rhythm, spatial flow, and site orientation to establish precise functional zoning and circulation plans."
+        "title": "Site Visit & Floor Plan",
+        "description": "We review your plot dimensions, vastu preferences, and room requirements to deliver a functional 2D floor plan within 3 to 5 business days."
       },
       {
         "step": "02",
-        "title": "3D Massing & Elevation Study",
-        "description": "We translate programmatic needs into sculptural volumes, facade detailing, and daylight studies using photorealistic 3D digital twins."
+        "title": "3D Exterior & Elevation Design",
+        "description": "We develop 2 to 3 exterior design options showing exact paint codes, tile cladding, and lighting, so you can see your finished house before breaking ground."
       },
       {
         "step": "03",
-        "title": "Materialization & Lighting Design",
-        "description": "We select authentic textures — brushed limestone, smoked oak, natural linen, and bespoke fluting — layered with indirect architectural illumination."
+        "title": "Interior Layout & Material Selection",
+        "description": "We design your kitchen, wardrobes, TV units, and false ceilings, complete with material choices that fit your budget (plywood grades, laminates, quartz, and hardware)."
       },
       {
         "step": "04",
-        "title": "Photoreal Walkthrough & Execution",
-        "description": "Clients experience 4K ArchViz and interactive 360° virtual tours before construction begins, ensuring uncompromising execution on site."
+        "title": "Working Drawings & Site Coordination",
+        "description": "You receive complete structural, electrical, and plumbing drawings. We coordinate directly with your site supervisor and contractor to make sure execution matches the drawings."
       }
     ]
   },
   "services": {
     "interiorDesign": {
       "heading": "Interior Design",
-      "oneLiner": "Custom space planning and aesthetic detailing for rooms and luxury homes.",
-      "description": "Tailored interior atmospheres crafted for quiet living. We engineer custom joinery, acoustic fluting, and warm layered lighting to turn every room into an architectural haven."
+      "oneLiner": "Functional modular kitchens, custom wardrobes, and smart storage tailored to your daily routine.",
+      "description": "Functional modular kitchens, custom wardrobes, and smart storage tailored to your daily routine. We provide detailed carpentry drawings and material boards to keep interior execution within budget."
     },
     "exteriorDesign": {
       "heading": "Exterior Design",
-      "oneLiner": "Elevation options, facade detailing, and color schemes before construction begins.",
-      "description": "We define the boundary between your home and the world. Sculptural portal frames, curvilinear balcony profiles, and integrated facade lighting establish unforgettable street presence."
+      "oneLiner": "Modern elevations designed specifically for your plot orientation and local climate.",
+      "description": "Modern elevations designed specifically for your plot orientation and local climate. We give you clear material palettes (granite, texture paints, louvers, and lighting) that local builders can execute easily."
     },
     "archViz": {
       "heading": "3D Visualizations",
-      "oneLiner": "Cinematic 3D visualizations — walk through your future space before it is built.",
-      "description": "Experience accurate sunlight behavior, material reflections, and spatial depth. Our 4K cinematic walkthroughs and 360° virtual tours eliminate guesswork before a single brick is laid."
+      "oneLiner": "High-resolution 3D views and animated walkthroughs for homeowners and builders.",
+      "description": "High-resolution 3D views and animated walkthroughs for homeowners and builders. Perfect for finalizing colors, reviewing room sizes, or marketing residential projects before construction."
     }
   },
   "scopeMatrix": {
-    "eyebrow": "COMPREHENSIVE STUDIO SCOPE",
-    "heading": "From 2D Drafting to Immersive Virtual Worlds.",
-    "subheading": "Whether laying the technical foundations for statutory municipal approvals or engineering real-time Unreal Engine 5 walkthroughs for township developers, our studio delivers uncompromising architectural precision across every project phase.",
+    "eyebrow": "COMPLETE DESIGN DELIVERABLES",
+    "heading": "From 2D Approvals to Realistic 3D Walkthroughs.",
+    "subheading": "From municipal approval drawings and contractor blueprints to realistic 3D exterior renders and interactive property tours, our studio delivers clear, site-ready documentation at every stage.",
     "tiers": [
       {
         "id": "2d",
@@ -92,7 +92,7 @@
         "id": "3d",
         "badge": "PHASE 01 · SPATIAL REALIZATION",
         "title": "3D Architectural Design",
-        "tagline": "Photorealistic digital twins, tactile material palettes & 4K cinematic animation.",
+        "tagline": "Photorealistic 3D elevations, interior views & video walkthroughs.",
         "deliverables": [
           "3D Elevation Design",
           "3D Interior Design",
@@ -100,7 +100,7 @@
           "3D Walkthrough Animation",
           "Exterior & Interior Rendering",
           "Landscape 3D Design",
-          "Product Visualization & Digital Twins (Industrial CGI)"
+          "Product Visualization & Commercial 3D Renders"
         ],
         "proofLabel": "Explore 3D Renderings →",
         "proofLink": "/portfolio",
@@ -115,17 +115,17 @@
         "badge": "PHASE 02 · ENTERPRISE LAB",
         "isAdvanced": true,
         "title": "Advanced Immersive Tech",
-        "tagline": "Real-time Unreal Engine simulations, headset-ready VR & interactive property tours.",
+        "tagline": "Interactive 360° property walkthroughs and virtual tours for developers & NRI clients.",
         "deliverables": [
           "Architectural VR (Virtual Reality)",
           "360° VR Walkthrough",
-          "Unreal Engine Visualization",
+          "Real-Time 3D Visualization",
           "Virtual Property Tours"
         ],
         "proofLabel": "Experience 360° Master Tour →",
         "proofLink": "/project/anthem-villa",
-        "ctaText": "Inquire for Phase 2 / Enterprise Scope",
-        "whatsappPrompt": "Hello Crayola Design Studio, I would like to inquire about your Phase 2 Advanced Services (Architectural VR / Unreal Engine Visualization) for our upcoming project."
+        "ctaText": "Inquire for Enterprise / Township Scope",
+        "whatsappPrompt": "Hello Crayola Design Studio, I would like to inquire about your 360° VR and Interactive Walkthrough services for our upcoming project."
       }
     ]
   },
@@ -138,7 +138,7 @@
     "instagramUrl": "https://www.instagram.com/crayola_design_studio/",
     "cities": "Bangalore · Trichy",
     "hours": "Mon – Sat: 9:00 AM – 8:00 PM IST",
-    "responseGuarantee": "Detailed design brief review within 24 hours.",
+    "responseGuarantee": "Share your requirements or floor plans on WhatsApp. We review and respond with initial layout thoughts and quotes within 24 hours.",
     "offices": [
       {
         "id": "trichy",
@@ -164,8 +164,8 @@
       }
     ],
     "intro": {
-      "heading": "Begin Your Project",
-      "text": "Operating across Bangalore and Trichy. Connect with our principal designers to start shaping your next space."
+      "heading": "Start Your Project",
+      "text": "Operating across Trichy, Bangalore, and Tamil Nadu. Connect with our design team to discuss your plot, review existing floor plans, or get a clear project quote."
     }
   }
 }

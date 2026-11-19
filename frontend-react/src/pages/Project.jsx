@@ -164,9 +164,9 @@ export default function Project() {
         /* Default Project Gallery Perspectives */
         <section className="container project-gallery-section" style={{ marginBottom: '8rem' }}>
           <div className="gallery-section-header reveal">
-            <span className="section-eyebrow">ARCHITECTURAL PERSPECTIVES</span>
-            <h2 className="gallery-section-title">FULL COMPOSITION GALLERY</h2>
-            <p className="gallery-section-sub">Original high-fidelity 3D digital renders — click any view to inspect architectural details</p>
+            <span className="section-eyebrow">PROJECT GALLERY</span>
+            <h2 className="gallery-section-title">3D Elevations & Interior Views</h2>
+            <p className="gallery-section-sub">Click any image to view full high-resolution renders and room details</p>
           </div>
 
           <div className="project-images">

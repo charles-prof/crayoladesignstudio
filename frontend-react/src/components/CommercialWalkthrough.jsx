@@ -18,10 +18,10 @@ export default function CommercialWalkthrough({ project }) {
       {/* Walkthrough Header */}
       <div className="commercial-header">
         <div className="commercial-title-block">
-          <span className="commercial-badge">INTERACTIVE SPATIAL EXPLORATION</span>
+          <span className="commercial-badge">INTERACTIVE OFFICE LAYOUT</span>
           <h3 className="commercial-title">Corporate Workspace Zones</h3>
           <p className="commercial-subtitle">
-            Explore the multi-functional commercial interior layout — select any workspace zone below to inspect architectural details, materials, and acoustic design.
+            Click any zone below to inspect the reception desk, executive cabins, boardrooms, open workstations, and pantry.
           </p>
         </div>
       </div>

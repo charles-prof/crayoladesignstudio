@@ -103,7 +103,7 @@ export default function WhatsAppWidget() {
           <div className="cds-wa-card-body">
             <div className="cds-wa-bubble">
               <p>
-                Hello! 👋 Planning a luxury villa, interior transformation, or 4K ArchViz project?
+                Hello! 👋 Have a floor plan, elevation, or interior project in mind? Share your requirements with us.
               </p>
               <span className="cds-wa-time">Direct studio line: {studioPhone}</span>
             </div>

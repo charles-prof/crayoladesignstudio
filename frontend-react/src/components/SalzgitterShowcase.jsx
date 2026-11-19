@@ -75,13 +75,13 @@ export default function SalzgitterShowcase({ project, openLightbox }) {
           <div className="reel-narrative-col reveal">
             <div className="reel-category-badge">
               <span className="live-sparkle-dot" />
-              <span>B2B COMMERCIAL REEL · 9:16 VERTICAL SPOTLIGHT</span>
+              <span>COMMERCIAL PRODUCT REEL · 9:16 MOBILE FORMAT</span>
             </div>
             <h2 className="reel-heading">
-              Cinematic Product Motion & Digital Identity.
+              Commercial 3D Product Renders & Video Reels
             </h2>
             <p className="reel-description">
-              Engineered for high-impact social marketing, luxury manufacturer showrooms, and international architectural trade pavilions. We transform industrial CAD engineering files into photorealistic motion digital twins with real-time lighting physics and material reflections.
+              3D product renderings and commercial video reels created directly from Salzgitter's factory CAD files. Delivered for customer brochures, social media ads, and trade expos across South India.
             </p>
 
             <div className="reel-specs-grid">
@@ -186,10 +186,10 @@ export default function SalzgitterShowcase({ project, openLightbox }) {
       {/* ========================================================= */}
       <section className="container product-finishes-section">
         <div className="finishes-header reveal">
-          <span className="section-eyebrow">CABIN FINISH CUSTOMIZATION · INDUSTRIAL DIGITAL TWIN</span>
-          <h2 className="finishes-title">Interactive Materiality Explorer</h2>
+          <span className="section-eyebrow">ELEVATOR CABIN FINISHES</span>
+          <h2 className="finishes-title">Explore Cabin Finishes</h2>
           <p className="finishes-subtitle">
-            Toggle between custom architectural cabin finishes. We calibrate physically based shaders (PBR) to emulate exact surface micro-roughness, specular sheen, and ambient lighting diffusion.
+            Explore cabin finishes in Brushed Rose Gold, Mirror Metal, and Warm Wood. Each render accurately matches real-world elevator finishes so clients can choose options without physical samples.
           </p>
         </div>
 
@@ -392,12 +392,12 @@ export default function SalzgitterShowcase({ project, openLightbox }) {
       <section className="container product-b2b-cta-section">
         <div className="product-b2b-card reveal">
           <div className="b2b-card-content">
-            <span className="b2b-card-eyebrow">B2B COMMERCIAL VISUALIZATION</span>
+            <span className="b2b-card-eyebrow">COMMERCIAL PRODUCT 3D VISUALIZATION</span>
             <h3 className="b2b-card-title">
-              Ready to elevate your manufactured product catalog?
+              Need 3D renders or video reels for your products?
             </h3>
             <p className="b2b-card-text">
-              We partner with industrial manufacturers, luxury hardware brands, elevator companies, and architectural fixture designers across South India and international markets to produce photorealistic 3D digital twins, commercial social reels, and high-converting marketing imagery.
+              We help elevator companies, hardware manufacturers, and builders showcase products before manufacturing. Send us your CAD drawings or sketches, and we deliver marketing-ready 3D images and reels in 5 to 7 days.
             </p>
           </div>
 
