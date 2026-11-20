@@ -14,9 +14,8 @@ export default function WhatsAppWidget() {
   const quickStarters = [
     { id: 'villa', label: '🏛️ Luxury Villa & Elevation', service: 'Luxury Villa & Architecture' },
     { id: 'interior', label: '🛋️ Interior Styling & Fitout', service: 'Interior Design & Styling' },
-    { id: 'walkthrough', label: '🎥 4K Cinematic Walkthrough', service: '3D ArchViz & Walkthrough' },
-    { id: 'vr-unreal', label: '🥽 VR & Unreal Engine Viz', service: 'Advanced VR & Unreal Engine Visualization (Phase 2)' },
-    { id: 'planning', label: '📐 2D Working Drawings & Plan', service: '2D Architectural Drawings & Statutory Approvals' },
+    { id: 'walkthrough', label: '🎥 3D ArchViz & Walkthrough', service: '3D ArchViz & Walkthrough' },
+    { id: 'planning', label: '📐 2D Plans & Approvals', service: '2D Architectural Drawings & Statutory Approvals' },
   ];
 
   // Close widget on outside click or Escape key
@@ -82,10 +81,10 @@ export default function WhatsAppWidget() {
               </div>
               <div className="cds-wa-brand-details">
                 <h4 className="cds-wa-brand-title">Crayola Design Studio</h4>
-                <p className="cds-wa-brand-sub">Principal Design & 3D ArchViz Desk</p>
+                <p className="cds-wa-brand-sub">Bangalore · Trichy</p>
                 <div className="cds-wa-online-tag">
                   <span className="cds-wa-pulse-indicator" />
-                  <span>Online now · Bangalore · Trichy · Hyd · Cbe</span>
+                  <span>Online now</span>
                 </div>
               </div>
             </div>
@@ -103,9 +102,8 @@ export default function WhatsAppWidget() {
           <div className="cds-wa-card-body">
             <div className="cds-wa-bubble">
               <p>
-                Hello! 👋 Have a floor plan, elevation, or interior project in mind? Share your requirements with us.
+                Hello! 👋 Have an architectural or interior project in mind? Share your requirements with us.
               </p>
-              <span className="cds-wa-time">Direct studio line: {studioPhone}</span>
             </div>
 
             {/* Quick Service Starters */}
