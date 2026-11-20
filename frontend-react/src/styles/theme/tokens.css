@@ -78,6 +78,18 @@
   --container-max: 1440px;
   --gutter: clamp(1.5rem, 5vw, 4.5rem);
 
+  /* ==========================================================================
+     BREAKPOINT TOKENS (Canonical Architectural Viewport Continuum)
+     Reference for JS matchMedia and site-wide responsive grid collapse.
+     ========================================================================== */
+  --bp-xs:       480px;  /* Compact Smartphones (iPhone SE, Galaxy Fold unfolded) */
+  --bp-sm:       640px;  /* Large Smartphones & Phablets */
+  --bp-md:       768px;  /* Tablets Portrait (iPad Mini / iPad 9.7) */
+  --bp-nav:      900px;  /* Studio Architectural Nav Collapse & Mobile Grid Pivot */
+  --bp-lg:       1024px; /* Landscape Tablets & Small Laptops */
+  --bp-xl:       1280px; /* Standard Desktop & Studio Workstations */
+  --bp-2xl:      1440px; /* Maximum Container Boundary */
+
   /* Animation & Motion */
   --ease-out:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
