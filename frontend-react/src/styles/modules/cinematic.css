@@ -72,6 +72,7 @@
 /* ---- Pure Immersive Visual Banner Section ---- */
 .immersive-banner-section {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -89,10 +90,11 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.9);
   transition: color 0.3s ease, transform 0.3s ease;
   padding: 0.5rem 1rem;
   pointer-events: auto;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
 }
 .banner-scroll-indicator:hover {
   color: #F5A800;

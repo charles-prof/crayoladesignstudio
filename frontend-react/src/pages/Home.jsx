@@ -39,9 +39,9 @@ export default function Home() {
               const el = document.getElementById('studio-statement');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            aria-label="Scroll down to studio statement"
+            aria-label="Scroll down to explore"
           >
-            <span className="scroll-indicator-text">EXPLORE ARCHITECTURE</span>
+            <span className="scroll-indicator-text">EXPLORE</span>
             <span className="scroll-indicator-arrow">↓</span>
           </button>
         </section>
