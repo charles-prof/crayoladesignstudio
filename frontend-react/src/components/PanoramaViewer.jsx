@@ -4,14 +4,12 @@ const TOURS = [
   {
     id: 'full-tour',
     name: 'Complete Tour (44 Rooms)',
-    badge: 'Cloud Hosted',
     url: 'https://strong-dodol-2aa1be.netlify.app/',
     desc: 'Full estate walkthrough featuring all 44 interior and exterior living areas with seamless interactive navigation',
   },
   {
     id: 'villa3',
     name: 'Villa 03 — 3D Virtual Tour',
-    badge: 'Self-Hosted 360°',
     url: '/tour/villa3/index.html',
     desc: 'High-definition 33-scene architectural walkthrough with interactive dollhouse and room transitions',
   },
@@ -86,20 +84,9 @@ export default function PanoramaViewer() {
                   transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '0.5rem',
                 }}
               >
                 <span>{t.name}</span>
-                <span style={{
-                  fontSize: '0.6rem',
-                  padding: '0.15rem 0.45rem',
-                  borderRadius: '2px',
-                  background: isActive ? '#c5a059' : 'rgba(255, 255, 255, 0.1)',
-                  color: isActive ? '#000' : '#aaa',
-                  fontWeight: 700,
-                }}>
-                  {t.badge}
-                </span>
               </button>
             );
           })}
