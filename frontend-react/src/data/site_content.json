@@ -145,11 +145,11 @@
         "city": "Trichy",
         "tag": "Registered Studio Office",
         "name": "Trichy Studio",
-        "building": "Vishwa Homes",
+        "building": "",
         "addressLine1": "No. 10/D2, Radha Krishnan Colony 5th Cross",
         "addressLine2": "Sasdri Road, Tennur",
         "location": "Trichy - 620017, Tamil Nadu",
-        "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Vishwa+homes+Radha+krishnan+colony+5th+cross+Sasdri+road+Tennur+Trichy+620017"
+        "mapsUrl": "https://www.google.com/maps/search/?api=1&query=No.+10%2FD2%2C+Radha+Krishnan+Colony+5th+Cross%2C+Sasdri+Road%2C+Tennur%2C+Trichy+-+620017"
       },
       {
         "id": "bangalore",

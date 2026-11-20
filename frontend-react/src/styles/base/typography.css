@@ -1,0 +1,21 @@
+/* ==========================================================================
+   CRAYOLA DESIGN STUDIO — ELEMENT TYPOGRAPHY BASE (SMACSS: BASE)
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: inherit;
+}
+
+p {
+  font-family: var(--font-body);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-relaxed);
+  color: inherit;
+}
+
+code, kbd, samp, pre {
+  font-family: var(--font-mono);
+}

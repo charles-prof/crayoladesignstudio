@@ -1,0 +1,140 @@
+/* ---- Header ---- */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem clamp(1.5rem, 5vw, 4.5rem);
+  z-index: 1000;
+  color: #ffffff;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.3) 65%, transparent 100%);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: all;
+  box-sizing: border-box;
+}
+.site-header.scrolled {
+  background: rgba(14, 14, 14, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.1rem clamp(1.5rem, 5vw, 4.5rem);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+.site-header.solid {
+  color: var(--fg);
+  background: rgba(247, 245, 242, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 1.1rem clamp(1.5rem, 5vw, 4.5rem);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.logo a {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  height: 42px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.logo a:hover img {
+  transform: scale(1.04);
+}
+/* On solid/scrolled (light background) headers, show subtle crisp shadow */
+.site-header.solid .logo img,
+.site-header.scrolled .logo img {
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.08));
+}
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  position: relative;
+  text-decoration: none;
+  transition: color 0.25s, opacity 0.25s;
+}
+.site-header.solid .nav-links a {
+  color: var(--fg);
+  text-shadow: none;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: #F5A800;
+  transition: width 0.3s var(--ease-out);
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: #F5A800;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* Header Direct WhatsApp Button */
+.header-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(37, 211, 102, 0.12);
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  color: #25D366 !important;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  transition: all 0.3s ease;
+  margin-left: 0.5rem;
+  text-decoration: none;
+}
+.header-wa-btn::after {
+  display: none !important;
+}
+.site-header.solid .header-wa-btn {
+  background: rgba(37, 211, 102, 0.15);
+  border-color: rgba(37, 211, 102, 0.45);
+  color: #179344 !important;
+}
+.header-wa-btn:hover {
+  background: #25D366 !important;
+  color: #0D0D0D !important;
+  border-color: #25D366 !important;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+  transform: translateY(-1px);
+}
+.header-wa-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #25D366;
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8);
+  animation: waPulse 2s infinite;
+}
+.header-wa-svg {
+  flex-shrink: 0;
+}

@@ -1,0 +1,85 @@
+/* ==========================================================================
+   CRAYOLA DESIGN STUDIO — DESIGN SYSTEM TOKENS & TYPE SCALE (SMACSS: THEME)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  /* ==========================================================================
+     COLOR TOKENS (Architectural Limestone & Obsidian Palette)
+     ========================================================================== */
+  --bg:          #F7F5F2; /* Travertine Limestone Canvas */
+  --fg:          #141414; /* Deep Obsidian Charcoal */
+  --mid:         #7A756D; /* Warm Architectural Slate */
+  --white:       #FFFFFF; /* Pure White Surface */
+  --border:      #E0DDD8; /* Stone Masonry Grout */
+  --gold:        #F5A800; /* Signature Crayola Architectural Amber */
+  --gold-glow:   rgba(245, 168, 0, 0.45);
+  --dark-stage:  #0E0E0E; /* Cinematic Kiosk & Stage Black */
+  --dark-card:   #161616;
+  --dark-border: rgba(255, 255, 255, 0.1);
+
+  /* ==========================================================================
+     TYPOGRAPHY TOKENS (4 Functional Families & Scale Hierarchy)
+     ========================================================================== */
+  --font-display:         'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display-refined: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body:            'Inter', system-ui, sans-serif;
+  --font-mono:            'Space Mono', monospace;
+
+  /* Font Weights */
+  --weight-light:    300;
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* Line Heights (Leading) */
+  --leading-none:    0.92; /* Monumental Page Heroes */
+  --leading-tight:   1.05; /* Section Titles */
+  --leading-snug:    1.25; /* Card Headings */
+  --leading-normal:  1.50; /* UI Controls & Intros */
+  --leading-relaxed: 1.70; /* Editorial Body Copy */
+
+  /* Letter Spacing (Tracking) */
+  --tracking-tighter: -0.03em;
+  --tracking-tight:   -0.015em;
+  --tracking-normal:  0em;
+  --tracking-wide:    0.04em;
+  --tracking-wider:   0.12em; /* Badges & Technical Chips */
+  --tracking-widest:  0.22em; /* Eyebrows & Space Mono Tags */
+
+  /* Standardized Fluid Type Scale (clamp: mobile min -> desktop max) */
+  --text-micro: 0.62rem;                        /* Micro tags & small badges */
+  --text-badge: 0.68rem;                        /* Technical spec badges */
+  --text-xs:    0.75rem;                        /* Eyebrows, mono chips, button tags */
+  --text-sm:    0.85rem;                        /* Sub-captions & meta */
+  --text-base:  1.00rem;                        /* Standard body copy */
+  --text-md:    clamp(1.05rem, 1.35vw, 1.25rem);/* Lead paragraph intros */
+  --text-lg:    1.50rem;                        /* Card titles & sub-headings */
+  --text-xl:    clamp(1.8rem, 2.5vw, 2.4rem);   /* Medium section headings */
+  --text-2xl:   clamp(2.2rem, 4.2vw, 3.8rem);   /* Hero statement & sub-hero */
+  --text-3xl:   clamp(2.8rem, 6.5vw, 5.5rem);   /* Primary section headlines */
+  --text-hero:  clamp(3.6rem, 9.5vw, 7.8rem);   /* Monumental page title */
+
+  /* ==========================================================================
+     SPACING & LAYOUT TOKENS
+     ========================================================================== */
+  --space-1:  0.25rem;  /* 4px */
+  --space-2:  0.50rem;  /* 8px */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1.00rem;  /* 16px */
+  --space-6:  1.50rem;  /* 24px */
+  --space-8:  2.00rem;  /* 32px */
+  --space-12: 3.00rem;  /* 48px */
+  --space-16: 4.50rem;  /* 72px */
+  --space-24: 7.00rem;  /* 112px */
+
+  --container-max: 1440px;
+  --gutter: clamp(1.5rem, 5vw, 4.5rem);
+
+  /* Animation & Motion */
+  --ease-out:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}

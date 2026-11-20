@@ -206,12 +206,11 @@ export default function Layout() {
         <div className="footer-offices-row">
           <div className="footer-office-col">
             <span className="footer-office-badge">TRICHY STUDIO</span>
-            <p className="footer-office-name">Vishwa Homes</p>
             <p className="footer-office-desc">
               No. 10/D2, Radha Krishnan Colony 5th Cross, Sasdri Road, Tennur, Trichy - 620017
             </p>
             <a 
-              href="https://www.google.com/maps/search/?api=1&query=Vishwa+homes+Radha+krishnan+colony+5th+cross+Sasdri+road+Tennur+Trichy+620017" 
+              href="https://www.google.com/maps/search/?api=1&query=No.+10%2FD2%2C+Radha+Krishnan+Colony+5th+Cross%2C+Sasdri+Road%2C+Tennur%2C+Trichy+-+620017" 
               target="_blank" 
               rel="noreferrer" 
               className="footer-maps-link"
