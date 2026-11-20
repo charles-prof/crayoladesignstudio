@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Large Media & Video Files (exceeds GitHub 100MB limit; deployed directly via FTPS)
+*.mp4
+*.mov
+*.avi
+*.wmv
+*.mkv
+*.webm
+public/*.mp4
+public/**/*.mp4
+

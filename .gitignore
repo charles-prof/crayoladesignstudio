@@ -27,3 +27,14 @@ image_classification.json
 site_content.json
 resources/
 sprint/deploy.py
+
+# Large Media & Video Files (exceeds GitHub 100MB limit; deployed directly via FTPS)
+*.mp4
+*.mov
+*.avi
+*.wmv
+*.mkv
+*.webm
+frontend-react/public/*.mp4
+frontend-react/public/**/*.mp4
+
