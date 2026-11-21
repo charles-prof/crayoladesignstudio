@@ -263,8 +263,12 @@
   .commercial-header {
     padding: 1.5rem;
   }
+  .commercial-stage {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
   .commercial-view-card {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
   .commercial-details-drawer {
     padding: 1.5rem;
@@ -287,7 +291,13 @@
     padding: 1.25rem 1.2rem;
   }
   .commercial-zone-pills {
-    padding: 1rem 1.2rem;
+    padding: 0.85rem 1.2rem;
+  }
+  .commercial-stage {
+    padding: 0.85rem 1rem 1.2rem;
+  }
+  .commercial-view-card {
+    gap: 1rem;
   }
   .commercial-image-wrap {
     min-height: 240px;
@@ -296,7 +306,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 1.4rem 1.2rem 1.1rem;
+    padding: 1.2rem 1.1rem 1rem;
     gap: 0.35rem;
   }
   .zone-overlay-title {
@@ -321,21 +331,117 @@
     margin-bottom: 0.75rem;
   }
   .commercial-details-drawer {
-    padding: 1.4rem 1.2rem;
+    padding: 1.2rem 1.1rem 1.4rem;
   }
 }
 
 @media (max-width: 480px) {
+  .commercial-walkthrough-container {
+    margin: 1.25rem auto 2.5rem;
+    border-radius: 6px;
+  }
   .commercial-header {
-    padding: 1.15rem 1rem;
+    padding: 1.1rem 0.85rem;
+  }
+  .commercial-title {
+    font-size: 1.45rem;
+  }
+  .commercial-subtitle {
+    font-size: 0.82rem;
+    line-height: 1.5;
   }
   .commercial-zone-pills {
-    padding: 0.85rem 1rem;
+    padding: 0.65rem 0.85rem;
+    gap: 0.45rem;
+  }
+  .zone-pill-btn {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.68rem;
+  }
+  .commercial-stage {
+    padding: 0.5rem 0.5rem 0.85rem;
+  }
+  .commercial-view-card {
+    gap: 0;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
   }
   .commercial-image-wrap {
-    min-height: 210px;
+    min-height: unset;
+    height: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 6px 6px 0 0;
+  }
+  .commercial-stage-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+  /* Bring text and buttons totally below the image for --bp-xs (<= 480px) */
+  .commercial-image-overlay {
+    position: static;
+    background: #141414;
+    padding: 0.95rem 0.85rem 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+  .zone-indicator {
+    font-size: 0.62rem;
+  }
+  .zone-overlay-title {
+    font-size: 1.2rem;
+    margin-top: 0.1rem;
+    margin-bottom: 0.4rem;
+    width: 100%;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+  .zone-angle-switcher {
+    position: static;
+    display: flex;
+    gap: 0.45rem;
+    width: 100%;
+    margin-top: 0.35rem;
+  }
+  .zone-angle-btn {
+    flex: 1;
+    text-align: center;
+    padding: 0.55rem 0.5rem;
+    font-size: 0.68rem;
   }
   .commercial-details-drawer {
-    padding: 1.25rem 1rem;
+    padding: 1.1rem 0.85rem 1.4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .drawer-meta-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    margin-bottom: 0.6rem;
+  }
+  .drawer-zone-title {
+    font-size: 1.35rem;
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+  }
+  .drawer-zone-desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 1.1rem;
+  }
+  .drawer-features-list {
+    padding-top: 0.85rem;
+    gap: 0.45rem;
+  }
+  .drawer-feature-item {
+    font-size: 0.82rem;
   }
 }

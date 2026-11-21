@@ -727,6 +727,11 @@
 }
 
 @media (max-width: 480px) {
+  /* Container decompression for compact smartphones (--bp-xs) */
+  .container {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
   .hero-headline {
     font-size: 1.85rem !important;
     line-height: 1.2 !important;
@@ -746,15 +751,79 @@
     gap: 1.5rem !important;
   }
   .masterplan-header {
-    padding: 1.15rem 1rem !important;
+    padding: 1.15rem 0.85rem !important;
+  }
+  .masterplan-zone-pills-bar {
+    padding: 0.75rem 0.85rem !important;
+  }
+  .commercial-walkthrough-container {
+    margin: 1.25rem auto 2.5rem !important;
+    border-radius: 6px !important;
   }
   .commercial-header {
-    padding: 1.15rem 1rem !important;
+    padding: 1.1rem 0.85rem !important;
+  }
+  .commercial-zone-pills {
+    padding: 0.65rem 0.85rem !important;
+  }
+  .commercial-stage {
+    padding: 0.5rem 0.5rem 0.85rem !important;
+  }
+  .commercial-view-card {
+    gap: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border-radius: 6px !important;
   }
   .commercial-image-wrap {
-    min-height: 210px !important;
+    min-height: unset !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border-radius: 6px 6px 0 0 !important;
+  }
+  .commercial-stage-img {
+    aspect-ratio: 16 / 10 !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: cover !important;
+  }
+  /* Text and buttons flow completely below the image for --bp-xs */
+  .commercial-image-overlay {
+    position: static !important;
+    background: #141414 !important;
+    padding: 0.95rem 0.85rem 0.75rem !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  .zone-overlay-title {
+    font-size: 1.2rem !important;
+    margin-top: 0.1rem !important;
+    margin-bottom: 0.4rem !important;
+    width: 100% !important;
+  }
+  .zone-angle-switcher {
+    position: static !important;
+    display: flex !important;
+    gap: 0.45rem !important;
+    width: 100% !important;
+    margin-top: 0.35rem !important;
+  }
+  .zone-angle-btn {
+    flex: 1 !important;
+    text-align: center !important;
+    padding: 0.55rem 0.5rem !important;
   }
   .commercial-details-drawer {
-    padding: 1.25rem 1rem !important;
+    padding: 1.1rem 0.85rem 1.4rem !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  }
+  .drawer-meta-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.25rem !important;
+    margin-bottom: 0.6rem !important;
   }
 }
