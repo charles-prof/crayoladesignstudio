@@ -147,7 +147,22 @@
 .footer-email-link:hover {
   color: #FFFFFF;
 }
+.footer-crafted,
 .footer-copyright {
   color: rgba(255, 255, 255, 0.35);
   font-size: 0.7rem;
+  margin: 0;
+}
+.footer-crafted {
+  margin-top: 1.5rem;
+  margin-bottom: 0.35rem;
+}
+.footer-crafted a {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+.footer-crafted a:hover {
+  color: #F5A800;
 }

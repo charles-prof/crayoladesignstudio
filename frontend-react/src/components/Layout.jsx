@@ -235,6 +235,9 @@ export default function Layout() {
           </div>
         </div>
         
+        <p className="footer-crafted">
+          Crafted by <a href="https://charnithi.com" target="_blank" rel="noopener noreferrer">Charnithi Software</a>
+        </p>
         <p className="footer-copyright">© 2026 Crayola Design Studio · Bangalore · Trichy</p>
       </footer>
 
