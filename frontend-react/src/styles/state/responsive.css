@@ -361,6 +361,31 @@
   .masterplan-canvas-wrapper {
     min-height: unset !important;
     height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: visible !important;
+  }
+  .masterplan-drawer {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    border-top: 1px solid rgba(245, 168, 0, 0.35) !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    padding: 1.5rem 1.4rem !important;
+    box-shadow: none !important;
+    overflow-y: visible !important;
+    animation: none !important;
+  }
+  .drawer-visual-frame {
+    height: clamp(180px, 45vw, 280px) !important;
   }
   .commercial-walkthrough-container {
     margin: 2rem auto 3.5rem !important;
