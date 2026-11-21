@@ -5,7 +5,6 @@
 # 1. Force UTF-8 and Set Default Directory Index ONLY to index.html (NEVER PHP)
 AddDefaultCharset UTF-8
 DirectoryIndex index.html
-ErrorDocument 404 /index.html
 
 # 2. TOTAL BAN ON PHP & EXECUTABLE SCRIPTS
 # This site is a pure static React application. No PHP or executable scripts are allowed.
@@ -32,10 +31,13 @@ ErrorDocument 404 /index.html
 
 # 3. MIME TYPES
 <IfModule mod_mime.c>
+  AddType application/javascript .js .mjs
   AddType text/javascript .js .mjs
   AddType text/css .css
   AddType image/svg+xml .svg
   AddType audio/mpeg .mp3
+  AddType video/mp4 .mp4
+  AddType image/webp .webp
 </IfModule>
 
 # 4. SECURITY & CACHING HEADERS
@@ -46,12 +48,12 @@ ErrorDocument 404 /index.html
   Header set Referrer-Policy "strict-origin-when-cross-origin"
 
   <FilesMatch "\.(html)$">
-    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
     Header set Pragma "no-cache"
-    Header set Expires 0
+    Header set Expires "0"
   </FilesMatch>
 
-  <FilesMatch "\.(js|css|svg|png|jpg|jpeg|mp3)$">
+  <FilesMatch "\.(js|css|svg|png|jpg|jpeg|mp3|mp4|webp)$">
     Header set Cache-Control "max-age=2592000, public"
   </FilesMatch>
 </IfModule>
@@ -74,9 +76,11 @@ ErrorDocument 404 /index.html
   RewriteCond %{THE_REQUEST} (admin\.php|wp-admin|wp-login|wp-signup|wp-cron|wp-blog-header|filefuns|quper|install\.php) [NC]
   RewriteRule .* - [F,L]
 
-  # React SPA Routing: send non-file / non-dir requests to index.html
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  # 1. Existing file or directory: serve directly as-is!
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 2. React SPA Routing: send all client-side page paths (e.g. /portfolio, /services) to index.html
+  RewriteRule ^ index.html [L]
 </IfModule>
