@@ -282,12 +282,58 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .commercial-header {
-    padding: 1.25rem 1rem;
+    padding: 1.25rem 1.2rem;
+  }
+  .commercial-zone-pills {
+    padding: 1rem 1.2rem;
   }
   .commercial-image-wrap {
-    min-height: 220px;
+    min-height: 240px;
+  }
+  .commercial-image-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.4rem 1.2rem 1.1rem;
+    gap: 0.35rem;
+  }
+  .zone-overlay-title {
+    font-size: 1.25rem;
+    margin-top: 0.15rem;
+    margin-bottom: 0.4rem;
+    width: 100%;
+  }
+  .zone-angle-switcher {
+    position: static;
+    margin-top: 0.25rem;
+    align-self: flex-start;
+  }
+  .drawer-meta-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+  }
+  .drawer-zone-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .commercial-details-drawer {
+    padding: 1.4rem 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .commercial-header {
+    padding: 1.15rem 1rem;
+  }
+  .commercial-zone-pills {
+    padding: 0.85rem 1rem;
+  }
+  .commercial-image-wrap {
+    min-height: 210px;
   }
   .commercial-details-drawer {
     padding: 1.25rem 1rem;

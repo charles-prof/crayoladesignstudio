@@ -672,6 +672,60 @@
   }
 }
 
+@media (max-width: 640px) {
+  /* Interactive Showcase Controls & Anti-Squeeze Protection (--bp-sm) */
+  .masterplan-header {
+    padding: 1.25rem 1.2rem !important;
+    gap: 1rem !important;
+  }
+  .masterplan-view-toggles {
+    width: 100% !important;
+    display: flex !important;
+  }
+  .view-toggle-btn {
+    flex: 1 !important;
+    text-align: center !important;
+    padding: 0.6rem 0.5rem !important;
+    font-size: 0.68rem !important;
+  }
+  .commercial-header {
+    padding: 1.25rem 1.2rem !important;
+  }
+  .commercial-zone-pills {
+    padding: 1rem 1.2rem !important;
+  }
+  .commercial-image-wrap {
+    min-height: 240px !important;
+  }
+  .commercial-image-overlay {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 1.4rem 1.2rem 1.1rem !important;
+    gap: 0.35rem !important;
+  }
+  .zone-overlay-title {
+    font-size: 1.25rem !important;
+    margin-top: 0.15rem !important;
+    margin-bottom: 0.4rem !important;
+    width: 100% !important;
+  }
+  .zone-angle-switcher {
+    position: static !important;
+    margin-top: 0.25rem !important;
+    align-self: flex-start !important;
+  }
+  .drawer-meta-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.35rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .commercial-details-drawer {
+    padding: 1.4rem 1.2rem !important;
+  }
+}
+
 @media (max-width: 480px) {
   .hero-headline {
     font-size: 1.85rem !important;
@@ -692,24 +746,13 @@
     gap: 1.5rem !important;
   }
   .masterplan-header {
-    padding: 1.25rem 1rem !important;
-    gap: 1rem !important;
-  }
-  .masterplan-view-toggles {
-    width: 100% !important;
-    display: flex !important;
-  }
-  .view-toggle-btn {
-    flex: 1 !important;
-    text-align: center !important;
-    padding: 0.6rem 0.5rem !important;
-    font-size: 0.68rem !important;
+    padding: 1.15rem 1rem !important;
   }
   .commercial-header {
-    padding: 1.25rem 1rem !important;
+    padding: 1.15rem 1rem !important;
   }
   .commercial-image-wrap {
-    min-height: 220px !important;
+    min-height: 210px !important;
   }
   .commercial-details-drawer {
     padding: 1.25rem 1rem !important;

@@ -604,16 +604,16 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .masterplan-header {
-    padding: 1.25rem 1rem;
+    padding: 1.25rem 1.2rem;
     gap: 1rem;
   }
   .masterplan-title {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
   .masterplan-subtitle {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
   }
   .masterplan-view-toggles {
     width: 100%;
@@ -626,6 +626,24 @@
     font-size: 0.68rem;
   }
   .drawer-visual-frame {
-    height: 150px;
+    height: 160px;
+  }
+  .masterplan-zone-pills-bar {
+    padding: 0.85rem 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .masterplan-header {
+    padding: 1.15rem 1rem;
+  }
+  .masterplan-title {
+    font-size: 1.4rem;
+  }
+  .masterplan-subtitle {
+    font-size: 0.82rem;
+  }
+  .drawer-visual-frame {
+    height: 140px;
   }
 }
