@@ -334,6 +334,50 @@
     font-size: 0.95rem !important;
     line-height: 1.8 !important;
   }
+  /* Interactive Showcase Components Responsive Collapse */
+  .rudra-masterplan-container {
+    margin: 2rem auto 3.5rem !important;
+  }
+  .masterplan-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 1.25rem !important;
+    padding: 1.5rem !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+  .masterplan-title-block {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+  }
+  .masterplan-view-toggles {
+    width: auto !important;
+    margin-top: 0 !important;
+    align-self: flex-start !important;
+  }
+  .masterplan-canvas-wrapper {
+    min-height: unset !important;
+    height: auto !important;
+  }
+  .commercial-walkthrough-container {
+    margin: 2rem auto 3.5rem !important;
+  }
+  .commercial-header {
+    padding: 1.5rem !important;
+  }
+  .commercial-view-card {
+    grid-template-columns: 1fr !important;
+  }
+  .commercial-details-drawer {
+    padding: 1.5rem !important;
+  }
+  .commercial-image-wrap {
+    min-height: 280px !important;
+  }
+
   .project-gallery-section {
     padding-top: 1rem !important;
   }
@@ -646,5 +690,28 @@
   .philosophy-meta {
     grid-template-columns: 1fr !important;
     gap: 1.5rem !important;
+  }
+  .masterplan-header {
+    padding: 1.25rem 1rem !important;
+    gap: 1rem !important;
+  }
+  .masterplan-view-toggles {
+    width: 100% !important;
+    display: flex !important;
+  }
+  .view-toggle-btn {
+    flex: 1 !important;
+    text-align: center !important;
+    padding: 0.6rem 0.5rem !important;
+    font-size: 0.68rem !important;
+  }
+  .commercial-header {
+    padding: 1.25rem 1rem !important;
+  }
+  .commercial-image-wrap {
+    min-height: 220px !important;
+  }
+  .commercial-details-drawer {
+    padding: 1.25rem 1rem !important;
   }
 }

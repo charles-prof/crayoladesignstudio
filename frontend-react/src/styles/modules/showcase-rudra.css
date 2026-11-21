@@ -24,7 +24,8 @@
 }
 
 .masterplan-title-block {
-  flex: 1 1 500px;
+  flex: 1 1 450px;
+  min-width: 0;
 }
 
 .masterplan-badge {
@@ -547,13 +548,32 @@
 
 /* Mobile Responsiveness for Masterplan */
 @media (max-width: 900px) {
+  .rudra-masterplan-container {
+    margin: 2rem auto 3.5rem;
+  }
   .masterplan-header {
     flex-direction: column;
     align-items: flex-start;
+    justify-content: flex-start;
+    gap: 1.25rem;
     padding: 1.5rem;
+    height: auto;
+    min-height: auto;
+  }
+  .masterplan-title-block {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    min-height: auto;
+  }
+  .masterplan-view-toggles {
+    width: auto;
+    margin-top: 0;
+    align-self: flex-start;
   }
   .masterplan-canvas-wrapper {
-    min-height: 420px;
+    min-height: unset;
+    height: auto;
   }
   .masterplan-drawer {
     top: auto;
@@ -562,17 +582,50 @@
     bottom: 0;
     width: 100%;
     max-width: 100%;
-    max-height: 60vh;
+    max-height: 70vh;
     border-radius: 14px 14px 0 0;
     border-left: none;
     border-right: none;
     border-bottom: none;
     padding: 1.2rem;
+    overflow-y: auto;
   }
   .drawer-visual-frame {
-    height: 160px;
+    height: 180px;
   }
   .masterplan-zone-pills-bar {
-    padding: 1rem;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .masterplan-zone-pills-bar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .masterplan-header {
+    padding: 1.25rem 1rem;
+    gap: 1rem;
+  }
+  .masterplan-title {
+    font-size: 1.5rem;
+  }
+  .masterplan-subtitle {
+    font-size: 0.85rem;
+  }
+  .masterplan-view-toggles {
+    width: 100%;
+    display: flex;
+  }
+  .view-toggle-btn {
+    flex: 1;
+    text-align: center;
+    padding: 0.6rem 0.5rem;
+    font-size: 0.68rem;
+  }
+  .drawer-visual-frame {
+    height: 150px;
   }
 }

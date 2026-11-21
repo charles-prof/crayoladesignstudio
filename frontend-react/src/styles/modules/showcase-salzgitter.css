@@ -972,7 +972,12 @@
     gap: 1.5rem;
     padding: 1.5rem;
   }
+  .widescreen-header-group {
+    flex: unset;
+    width: 100%;
+  }
   .widescreen-specs-group {
+    flex: unset;
     flex-direction: column;
     width: 100%;
     gap: 0.75rem;
