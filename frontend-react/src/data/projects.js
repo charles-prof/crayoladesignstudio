@@ -829,7 +829,7 @@ export const projects = [
     location: 'Bangalore, India',
     area: '4,600 sq ft',
     year: '2026',
-    thumbnail: '/projects/mr-amar/hero-living.webp',
+    thumbnail: '/projects/mr-amar/kitchen-dining.webp',
     heroPosition: 'center 50%',
     cardPosition: 'center 50%',
     fullWidthIndexes: [0, 3, 6, 9, 12, 15, 18],
