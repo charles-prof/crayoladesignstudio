@@ -4,7 +4,8 @@ import posthog from 'posthog-js';
  * Crayola Design Studio — Universal Analytics Dispatcher
  * 
  * Routes custom interaction events (pin clicks, zone switches, dwell time, TTFI)
- * directly into PostHog with session replay, heatmaps, and buyer funnel tracking.
+ * directly into PostHog with session replay, heatmaps, and buyer funnel tracking,
+ * and maintains a real-time local event stream for the Sales Intelligence Dashboard.
  * 
  * Project: Crayola Design Studio (ID: 758824)
  * Region: US Cloud (https://us.i.posthog.com)
@@ -59,7 +60,18 @@ export const trackEvent = (eventName, properties = {}) => {
     }
   }
 
-  // 3. In-browser DOM event bus
+  // 3. Local buffer for Live Sales Intelligence Dashboard
+  try {
+    const raw = localStorage.getItem('cds_recent_events');
+    const list = raw ? JSON.parse(raw) : [];
+    list.unshift({ eventName, properties: payload, time: Date.now() });
+    if (list.length > 50) list.pop();
+    localStorage.setItem('cds_recent_events', JSON.stringify(list));
+  } catch {
+    // Ignore storage errors
+  }
+
+  // 4. In-browser DOM event bus
   try {
     window.dispatchEvent(new CustomEvent('cds:analytics', { detail: { eventName, properties: payload } }));
   } catch {

@@ -7,6 +7,7 @@ import About from './pages/About';
 import Services from './pages/Services';
 import Contact from './pages/Contact';
 import Project from './pages/Project';
+import SalesIntelligence from './pages/SalesIntelligence';
 import { projects } from './data/projects';
 
 function RouteMetaManager() {
@@ -27,6 +28,8 @@ function RouteMetaManager() {
       document.title = 'Architecture, Interior & 3D ArchViz Services | Crayola Design Studio';
     } else if (pathname === '/contact') {
       document.title = 'Direct Studio Concierge & Consultations | Crayola Design Studio';
+    } else if (pathname === '/sales-intelligence' || pathname === '/portal' || pathname === '/insights') {
+      document.title = 'Sales Intelligence & Buyer Intent Portal | Crayola Design Studio';
     } else if (pathname.startsWith('/project/')) {
       const slug = pathname.replace('/project/', '');
       const project = projects.find(p => p.id === slug || (p.aliases && p.aliases.includes(slug)));
@@ -53,6 +56,9 @@ function App() {
           <Route path="about" element={<About />} />
           <Route path="services" element={<Services />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="sales-intelligence" element={<SalesIntelligence />} />
+          <Route path="portal" element={<SalesIntelligence />} />
+          <Route path="insights" element={<SalesIntelligence />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

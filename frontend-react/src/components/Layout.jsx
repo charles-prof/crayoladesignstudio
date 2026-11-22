@@ -197,6 +197,7 @@ export default function Layout() {
             <NavLink to="/services">Services</NavLink>
             <NavLink to="/about">About</NavLink>
             <NavLink to="/contact">Contact</NavLink>
+            <NavLink to="/sales-intelligence">Sales Portal</NavLink>
             <a href={`https://wa.me/${whatsappNum}`} target="_blank" rel="noreferrer">WhatsApp ↗</a>
             <a href={content.contact?.instagramUrl || "https://www.instagram.com/crayola_design_studio/"} target="_blank" rel="noreferrer">Instagram ↗</a>
           </div>
