@@ -1,36 +1,45 @@
 import { useState, useEffect } from 'react';
+import { NavLink } from 'react-router-dom';
 
 /**
  * SalesIntelligence — Proprietary Live Lead & Buyer Intent Portal
  * 
  * Translates interactive 3D spatial exploration into high-converting sales calls
  * for real estate developers and commercial leasing agencies.
+ * 
+ * Features:
+ * - Real-time browser telemetry capture (shows the actual user session)
+ * - AI Sales Call Pitch Strategy dynamically generated based on top dwell time
+ * - One-click WhatsApp pitch & CRM note generation
+ * - Township / Office Hot Zone rankings
  */
 export default function SalesIntelligence() {
   const [activeShowcase, setActiveShowcase] = useState('rudra'); // 'rudra' | 'workspace'
   const [copiedId, setCopiedId] = useState(null);
-  const [liveEvents, setLiveEvents] = useState([]);
+  const [liveSession, setLiveSession] = useState(null);
 
-  // Load real-time events captured in this browser session
+  // Load real-time session captured in this browser
   useEffect(() => {
-    const loadEvents = () => {
+    const loadSession = () => {
       try {
-        const raw = localStorage.getItem('cds_recent_events');
-        if (raw) setLiveEvents(JSON.parse(raw));
+        const raw = localStorage.getItem('cds_live_session');
+        if (raw) setLiveSession(JSON.parse(raw));
       } catch {
         // Ignore
       }
     };
-    loadEvents();
+    loadSession();
 
-    const handleCustomEvent = (e) => {
-      if (e.detail) {
-        setLiveEvents((prev) => [e.detail, ...prev.slice(0, 49)]);
-      }
+    const handleUpdate = (e) => {
+      if (e.detail) setLiveSession(e.detail);
     };
 
-    window.addEventListener('cds:analytics', handleCustomEvent);
-    return () => window.removeEventListener('cds:analytics', handleCustomEvent);
+    window.addEventListener('cds:live_session_update', handleUpdate);
+    window.addEventListener('storage', loadSession);
+    return () => {
+      window.removeEventListener('cds:live_session_update', handleUpdate);
+      window.removeEventListener('storage', loadSession);
+    };
   }, []);
 
   const handleCopy = (text, id) => {
@@ -39,7 +48,89 @@ export default function SalesIntelligence() {
     setTimeout(() => setCopiedId(null), 2500);
   };
 
-  // Rudra Township Leads
+  const handleResetLiveSession = () => {
+    try {
+      localStorage.removeItem('cds_live_session');
+      setLiveSession(null);
+    } catch {
+      // Ignore
+    }
+  };
+
+  // Check if live interactions exist in this browser
+  const hasLiveInteractions = Boolean(
+    liveSession && (
+      (liveSession.pinsClicked && liveSession.pinsClicked.length > 0) ||
+      (liveSession.zoneDwells && Object.keys(liveSession.zoneDwells).length > 0) ||
+      liveSession.viewSwitches > 0 ||
+      liveSession.fullscreenCount > 0
+    )
+  );
+
+  // Derive dynamic real live card data from real browser telemetry
+  let liveCardData = null;
+  if (hasLiveInteractions) {
+    const totalDwellSeconds = Object.values(liveSession.zoneDwells || {}).reduce((acc, s) => acc + s, 0) || 12;
+
+    const sortedZones = Object.entries(liveSession.zoneDwells || {})
+      .sort((a, b) => b[1] - a[1])
+      .map(([name, sec]) => ({
+        name,
+        time: sec >= 60 ? `${Math.floor(sec / 60)}m ${sec % 60}s` : `${sec}s`,
+        pct: Math.min(100, Math.round((sec / totalDwellSeconds) * 100)),
+      }));
+
+    const dwellBars = sortedZones.length > 0
+      ? sortedZones
+      : (liveSession.pinsClicked || []).map((p) => ({
+          name: p.name,
+          time: `${p.count} click${p.count > 1 ? 's' : ''}`,
+          pct: Math.round(100 / (liveSession.pinsClicked.length || 1)),
+        }));
+
+    // Dynamic Intent Score
+    let score = 65;
+    if (liveSession.ttfi && liveSession.ttfi < 3) score += 10;
+    if (liveSession.pinsClicked && liveSession.pinsClicked.length >= 3) score += 15;
+    if (liveSession.viewSwitches >= 2) score += 10;
+    if (liveSession.fullscreenCount >= 1) score += 15;
+    if (totalDwellSeconds > 40) score += 10;
+    score = Math.min(98, score);
+
+    const intent = score >= 85 ? 'high' : (score >= 70 ? 'warm' : 'cool');
+    const topZoneName = sortedZones[0]?.name || liveSession.pinsClicked[0]?.name || 'the primary layout';
+    const totalDwellText = totalDwellSeconds >= 60 
+      ? `${Math.floor(totalDwellSeconds / 60)}m ${totalDwellSeconds % 60}s` 
+      : `${totalDwellSeconds}s`;
+
+    const pitch = `Real-time Telemetry: Prospect spent ${totalDwellText} actively inspecting ${topZoneName}${liveSession.viewSwitches > 0 ? ` (switched angles ${liveSession.viewSwitches} times)` : ''}${liveSession.fullscreenCount > 0 ? ' and expanded into fullscreen visual immersion' : ''}. Sales Recommendation: Open the call focusing specifically on ${topZoneName} architectural finishes and lifestyle connectivity. Offer to share full-resolution elevation drawings for this specific zone.`;
+
+    const whatsapp = `Hello! Thank you for inspecting the ${liveSession.showcase || 'interactive 3D presentation'} on our site. I noticed you spent significant time examining ${topZoneName}. We have exclusive high-resolution renders and dimensioned layout plans for this exact space. When would be a great time for a brief 5-minute call?`;
+
+    const crm = `Live Session Lead: Primary interest in ${topZoneName} (${totalDwellText} dwell time, ${liveSession.pinsClicked?.length || 0} pins inspected, ${liveSession.viewSwitches} angle switches). Intent Score: ${score}/100. Pitch ${topZoneName}.`;
+
+    liveCardData = {
+      id: liveSession.sessionId || 'LEAD-LIVE',
+      location: `Your Active Device (${liveSession.device || 'Browser'})`,
+      timeAgo: 'Just now · Live Telemetry',
+      score,
+      intent,
+      stats: {
+        duration: totalDwellText,
+        pins: liveSession.pinsClicked?.length || 0,
+        views: liveSession.viewSwitches || 0,
+        fullscreen: (liveSession.fullscreenCount || 0) > 0,
+        ttfi: liveSession.ttfi ? `${liveSession.ttfi}s` : 'Instant',
+      },
+      dwellBars,
+      pitch,
+      whatsapp,
+      crm,
+      isRealLive: true,
+    };
+  }
+
+  // Pre-loaded Demonstration Leads (Rudra Township)
   const rudraLeads = [
     {
       id: 'LEAD-8492',
@@ -92,7 +183,7 @@ export default function SalesIntelligence() {
     },
   ];
 
-  // Corporate Workspace Leads
+  // Pre-loaded Demonstration Leads (Corporate Workspace)
   const workspaceLeads = [
     {
       id: 'LEAD-3912',
@@ -128,7 +219,9 @@ export default function SalesIntelligence() {
     },
   ];
 
-  const currentLeads = activeShowcase === 'rudra' ? rudraLeads : workspaceLeads;
+  const demoLeads = activeShowcase === 'rudra' ? rudraLeads : workspaceLeads;
+  // If real live session exists, put it right at the top of the feed!
+  const currentLeads = liveCardData ? [liveCardData, ...demoLeads] : demoLeads;
 
   // Hot Zones Ranking
   const rudraHotZones = [
@@ -237,82 +330,119 @@ export default function SalesIntelligence() {
               </h2>
             </div>
 
+            {/* Prompt to Test Live Browser Telemetry if none recorded yet */}
+            {!hasLiveInteractions && (
+              <div className="live-empty-prompt" style={{ marginBottom: '1.5rem' }}>
+                <p className="live-prompt-text">
+                  ⚡ <strong>Test Live Telemetry:</strong> Open the 24-Acre Rudra Masterplan or Corporate Workspace in your browser and click any 2 pins. Return here to see your <strong>real-time visitor card and AI pitch strategy</strong> generated live!
+                </p>
+                <NavLink to="/project/rudra-township" className="live-prompt-link">
+                  Open Rudra Masterplan →
+                </NavLink>
+              </div>
+            )}
+
             <div className="leads-list">
-              {currentLeads.map((lead) => (
-                <div key={lead.id} className="lead-card">
-                  {/* Lead Header */}
-                  <div className="lead-card-header">
-                    <div className="lead-id-group">
-                      <span className="lead-id">
-                        {lead.id}
-                        <span className={`intent-badge intent-${lead.intent}`}>
-                          {lead.intent === 'high' ? '🔥 High Intent' : '⚡ Warm Intent'} ({lead.score}/100)
+              {currentLeads.map((lead) => {
+                const isReal = Boolean(lead.isRealLive);
+                return (
+                  <div key={lead.id} className={`lead-card ${isReal ? 'real-live-lead' : ''}`}>
+                    {/* Lead Header */}
+                    <div className="lead-card-header">
+                      <div className="lead-id-group">
+                        <span className="lead-id">
+                          {lead.id}
+                          {isReal && (
+                            <span className="real-live-badge">
+                              <span className="live-indicator" style={{ width: '6px', height: '6px' }} />
+                              Real-Time Browser Session
+                            </span>
+                          )}
+                          <span className={`intent-badge intent-${lead.intent}`}>
+                            {lead.intent === 'high' ? '🔥 High Intent' : '⚡ Warm Intent'} ({lead.score}/100)
+                          </span>
                         </span>
-                      </span>
-                      <span className="lead-meta">{lead.location} · {lead.timeAgo}</span>
-                    </div>
-                  </div>
-
-                  {/* Stat Chips */}
-                  <div className="lead-stat-chips">
-                    <span className="stat-chip">⏱ Total Dwell: {lead.stats.duration}</span>
-                    <span className="stat-chip">📍 Pins Inspected: {lead.stats.pins}</span>
-                    <span className="stat-chip">👁 Angles Cycled: {lead.stats.views}</span>
-                    {lead.stats.fullscreen && <span className="stat-chip">⛶ Fullscreen Immersion</span>}
-                    <span className="stat-chip">⚡ TTFI: {lead.stats.ttfi}</span>
-                  </div>
-
-                  {/* Attention Breakdown Bars */}
-                  <div className="dwell-breakdown">
-                    <div className="breakdown-title">Amenity Attention Breakdown</div>
-                    {lead.dwellBars.map((bar, bIdx) => (
-                      <div key={bIdx} className="dwell-bar-item">
-                        <div className="dwell-bar-meta">
-                          <span>{bar.name}</span>
-                          <span>{bar.time} ({bar.pct}%)</span>
-                        </div>
-                        <div className="dwell-bar-track">
-                          <div className="dwell-bar-fill" style={{ width: `${bar.pct}%` }} />
-                        </div>
+                        <span className="lead-meta">{lead.location} · {lead.timeAgo}</span>
                       </div>
-                    ))}
-                  </div>
 
-                  {/* Pitch Strategy Box (The Cheat Sheet) */}
-                  <div className="pitch-strategy-box">
-                    <div className="strategy-header">
-                      <span>🎯 Recommended Sales Call Strategy</span>
+                      {isReal && (
+                        <button
+                          type="button"
+                          className="reset-session-btn"
+                          onClick={handleResetLiveSession}
+                          title="Clear current local session to test fresh"
+                        >
+                          Clear Session ↺
+                        </button>
+                      )}
                     </div>
-                    <p className="strategy-text">{lead.pitch}</p>
-                  </div>
 
-                  {/* Action Buttons */}
-                  <div className="lead-actions">
-                    <button
-                      type="button"
-                      className={`action-btn ${copiedId === `wa-${lead.id}` ? 'copied' : ''}`}
-                      onClick={() => handleCopy(lead.whatsapp, `wa-${lead.id}`)}
-                    >
-                      {copiedId === `wa-${lead.id}` ? '✓ Copied Pitch' : '💬 Copy WhatsApp Pitch'}
-                    </button>
-                    <button
-                      type="button"
-                      className={`action-btn ${copiedId === `crm-${lead.id}` ? 'copied' : ''}`}
-                      onClick={() => handleCopy(lead.crm, `crm-${lead.id}`)}
-                    >
-                      {copiedId === `crm-${lead.id}` ? '✓ Copied CRM' : '📋 Copy CRM Note'}
-                    </button>
-                    <a
-                      href="https://us.posthog.com/project/758824/replay"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="action-btn btn-call"
-                    >
-                      🎬 Watch Session Replay ↗
-                    </a>
+                    {/* Stat Chips */}
+                    <div className="lead-stat-chips">
+                      <span className="stat-chip">⏱ Total Dwell: {lead.stats.duration}</span>
+                      <span className="stat-chip">📍 Pins Inspected: {lead.stats.pins}</span>
+                      <span className="stat-chip">👁 Angles Cycled: {lead.stats.views}</span>
+                      {lead.stats.fullscreen && <span className="stat-chip">⛶ Fullscreen Immersion</span>}
+                      <span className="stat-chip">⚡ TTFI: {lead.stats.ttfi}</span>
+                    </div>
+
+                    {/* Attention Breakdown Bars */}
+                    <div className="dwell-breakdown">
+                      <div className="breakdown-title">
+                        {isReal ? 'Your Real Amenity Dwell Breakdown' : 'Amenity Attention Breakdown'}
+                      </div>
+                      {lead.dwellBars.map((bar, bIdx) => (
+                        <div key={bIdx} className="dwell-bar-item">
+                          <div className="dwell-bar-meta">
+                            <span>{bar.name}</span>
+                            <span>{bar.time} ({bar.pct}%)</span>
+                          </div>
+                          <div className="dwell-bar-track">
+                            <div
+                              className={`dwell-bar-fill ${isReal ? 'live-fill' : ''}`}
+                              style={{ width: `${bar.pct}%` }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Pitch Strategy Box (The Cheat Sheet) */}
+                    <div className={`pitch-strategy-box ${isReal ? 'live-strategy' : ''}`}>
+                      <div className={`strategy-header ${isReal ? 'live-header' : ''}`}>
+                        <span>🎯 {isReal ? 'Live Generated Sales Call Strategy' : 'Recommended Sales Call Strategy'}</span>
+                      </div>
+                      <p className="strategy-text">{lead.pitch}</p>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="lead-actions">
+                      <button
+                        type="button"
+                        className={`action-btn ${copiedId === `wa-${lead.id}` ? 'copied' : ''}`}
+                        onClick={() => handleCopy(lead.whatsapp, `wa-${lead.id}`)}
+                      >
+                        {copiedId === `wa-${lead.id}` ? '✓ Copied Pitch' : '💬 Copy WhatsApp Pitch'}
+                      </button>
+                      <button
+                        type="button"
+                        className={`action-btn ${copiedId === `crm-${lead.id}` ? 'copied' : ''}`}
+                        onClick={() => handleCopy(lead.crm, `crm-${lead.id}`)}
+                      >
+                        {copiedId === `crm-${lead.id}` ? '✓ Copied CRM' : '📋 Copy CRM Note'}
+                      </button>
+                      <a
+                        href="https://us.posthog.com/project/758824/replay"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="action-btn btn-call"
+                      >
+                        🎬 Watch Session Replay ↗
+                      </a>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 

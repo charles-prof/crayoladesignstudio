@@ -5,7 +5,7 @@ import posthog from 'posthog-js';
  * 
  * Routes custom interaction events (pin clicks, zone switches, dwell time, TTFI)
  * directly into PostHog with session replay, heatmaps, and buyer funnel tracking,
- * and maintains a real-time local event stream for the Sales Intelligence Dashboard.
+ * and maintains a real-time local session stream for the Sales Intelligence Dashboard.
  * 
  * Project: Crayola Design Studio (ID: 758824)
  * Region: US Cloud (https://us.i.posthog.com)
@@ -32,6 +32,91 @@ if (typeof window !== 'undefined' && !window.__CDS_POSTHOG_INITIALIZED__) {
     console.warn('[Analytics:PostHog] Init error:', err);
   }
 }
+
+// Update persistent live session state for the local Sales Intelligence Dashboard
+const updateLiveSession = (eventName, payload) => {
+  if (typeof window === 'undefined') return;
+  try {
+    const raw = localStorage.getItem('cds_live_session');
+    let session = raw ? JSON.parse(raw) : null;
+
+    // Reset if expired (> 30 mins) or doesn't exist
+    if (!session || (Date.now() - session.lastActive > 30 * 60 * 1000)) {
+      session = {
+        sessionId: 'LEAD-' + Math.floor(1000 + Math.random() * 9000),
+        startedAt: Date.now(),
+        lastActive: Date.now(),
+        device: window.innerWidth < 640 ? 'Mobile' : (window.innerWidth < 900 ? 'Tablet' : 'Desktop'),
+        showcase: payload.showcase || 'Rudra Township Masterplan',
+        pinsClicked: [],
+        zoneDwells: {},
+        viewSwitches: 0,
+        fullscreenCount: 0,
+        ttfi: null,
+        eventsCount: 0,
+      };
+    }
+
+    session.lastActive = Date.now();
+    session.eventsCount += 1;
+    if (payload.showcase) session.showcase = payload.showcase;
+
+    // 1. Spatial Pin Click
+    if (eventName === 'pin_click_through' && payload.feature_name) {
+      const existing = session.pinsClicked.find(p => p.name === payload.feature_name);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        session.pinsClicked.push({
+          number: payload.pin_number || 1,
+          name: payload.feature_name,
+          category: payload.category || 'Amenity',
+          count: 1,
+        });
+      }
+    }
+
+    // 2. Commercial Zone Click
+    if (eventName === 'zone_click_through' && payload.zone_name) {
+      const existing = session.pinsClicked.find(p => p.name === payload.zone_name);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        session.pinsClicked.push({
+          number: payload.zone_index || 1,
+          name: payload.zone_name,
+          category: payload.category || 'Workspace Zone',
+          count: 1,
+        });
+      }
+    }
+
+    // 3. Zone Dwell Time
+    if (eventName === 'zone_dwell_time' && payload.zone_name && payload.duration_seconds) {
+      session.zoneDwells[payload.zone_name] = (session.zoneDwells[payload.zone_name] || 0) + payload.duration_seconds;
+    }
+
+    // 4. View Angle Switch
+    if (eventName === 'view_switch') {
+      session.viewSwitches += 1;
+    }
+
+    // 5. Fullscreen Immersion
+    if (eventName === 'fullscreen_depth' && payload.action === 'expanded') {
+      session.fullscreenCount += 1;
+    }
+
+    // 6. Time To First Interaction
+    if (eventName === 'time_to_first_interaction' && !session.ttfi) {
+      session.ttfi = payload.duration_seconds;
+    }
+
+    localStorage.setItem('cds_live_session', JSON.stringify(session));
+    window.dispatchEvent(new CustomEvent('cds:live_session_update', { detail: session }));
+  } catch (err) {
+    console.warn('[Analytics] Failed to update live session:', err);
+  }
+};
 
 const isDev = import.meta.env.DEV;
 
@@ -60,16 +145,8 @@ export const trackEvent = (eventName, properties = {}) => {
     }
   }
 
-  // 3. Local buffer for Live Sales Intelligence Dashboard
-  try {
-    const raw = localStorage.getItem('cds_recent_events');
-    const list = raw ? JSON.parse(raw) : [];
-    list.unshift({ eventName, properties: payload, time: Date.now() });
-    if (list.length > 50) list.pop();
-    localStorage.setItem('cds_recent_events', JSON.stringify(list));
-  } catch {
-    // Ignore storage errors
-  }
+  // 3. Update persistent live session state for Sales Intelligence
+  updateLiveSession(eventName, payload);
 
   // 4. In-browser DOM event bus
   try {
