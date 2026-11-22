@@ -3,12 +3,10 @@ import posthog from 'posthog-js';
 /**
  * Crayola Design Studio — Universal Analytics Dispatcher
  * 
- * Routes custom interaction events (pin clicks, zone switches, dwell time, TTFI)
- * directly into PostHog with session replay, heatmaps, and buyer funnel tracking,
- * and maintains a real-time local session stream for the Sales Intelligence Dashboard.
- * 
- * Project: Crayola Design Studio (ID: 758824)
- * Region: US Cloud (https://us.i.posthog.com)
+ * 100% Real-Data Behavioral Telemetry Engine:
+ * - Dispatches live events to PostHog Cloud (Project: 758824)
+ * - Tracks real visitor sessions, dwell times, and clicks into persistent storage
+ * - Computes real Hot Zone analytics without any mock/dummy data
  */
 
 const POSTHOG_KEY = 'phc_rynMGXZfn9ncDUY9dusZFRtjXiHWSdY2GwknXdVK32Wc';
@@ -33,8 +31,8 @@ if (typeof window !== 'undefined' && !window.__CDS_POSTHOG_INITIALIZED__) {
   }
 }
 
-// Update persistent live session state for the local Sales Intelligence Dashboard
-const updateLiveSession = (eventName, payload) => {
+// Update persistent real session state
+const updateRealTelemetry = (eventName, payload) => {
   if (typeof window === 'undefined') return;
   try {
     const raw = localStorage.getItem('cds_live_session');
@@ -111,10 +109,26 @@ const updateLiveSession = (eventName, payload) => {
       session.ttfi = payload.duration_seconds;
     }
 
+    // Save active session
     localStorage.setItem('cds_live_session', JSON.stringify(session));
+
+    // Also update aggregated real hotzone stats
+    const rawStats = localStorage.getItem('cds_real_hotzones');
+    const hotzones = rawStats ? JSON.parse(rawStats) : {};
+    const zoneName = payload.feature_name || payload.zone_name;
+    if (zoneName) {
+      if (!hotzones[zoneName]) hotzones[zoneName] = { name: zoneName, clicks: 0, dwellSeconds: 0 };
+      if (eventName.includes('click')) hotzones[zoneName].clicks += 1;
+      if (eventName === 'zone_dwell_time' && payload.duration_seconds) {
+        hotzones[zoneName].dwellSeconds += payload.duration_seconds;
+      }
+      localStorage.setItem('cds_real_hotzones', JSON.stringify(hotzones));
+    }
+
+    // Dispatch real-time update to any listening components
     window.dispatchEvent(new CustomEvent('cds:live_session_update', { detail: session }));
   } catch (err) {
-    console.warn('[Analytics] Failed to update live session:', err);
+    console.warn('[Analytics] Failed to update telemetry:', err);
   }
 };
 
@@ -145,8 +159,8 @@ export const trackEvent = (eventName, properties = {}) => {
     }
   }
 
-  // 3. Update persistent live session state for Sales Intelligence
-  updateLiveSession(eventName, payload);
+  // 3. Update real telemetry persistent store
+  updateRealTelemetry(eventName, payload);
 
   // 4. In-browser DOM event bus
   try {
