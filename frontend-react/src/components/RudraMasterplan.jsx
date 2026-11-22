@@ -1,4 +1,6 @@
 import { useState, useRef } from 'react';
+import { trackEvent } from '../utils/analytics';
+import { useDwellTime, useTTFI } from '../hooks/useAnalytics';
 
 /**
  * RudraMasterplan — Interactive 3D Township Masterplan Explorer
@@ -6,6 +8,13 @@ import { useState, useRef } from 'react';
  * Allows visitors to explore the 24-acre Rudra township masterplan.
  * Clicking spatial pins reveals curated photorealistic renders in a 
  * non-intrusive side drawer (keeping the master layout in context).
+ * 
+ * Instrumented with engagement analytics:
+ * - Pin / Zone click-through (pins 01–09 & bottom pills)
+ * - Clean aerial toggle vs interactive pins
+ * - View-switch depth (multi-angle streetscapes 01–05)
+ * - Fullscreen visual immersion
+ * - Zone dwell time & Time-to-first-interaction (TTFI)
  */
 export default function RudraMasterplan({ project }) {
   const [selectedPin, setSelectedPin] = useState(project.masterplanPins?.[0] || null);
@@ -17,10 +26,31 @@ export default function RudraMasterplan({ project }) {
   const pins = project.masterplanPins || [];
   const currentMap = project.masterLayout3D || project.thumbnail;
 
+  // Engagement tracking hooks
+  const { recordInteraction } = useTTFI('Rudra Township Masterplan');
+  useDwellTime(selectedPin?.name, selectedPin?.category, 'Rudra Township Masterplan');
+
   // Helper to switch selected pin and reset any multi-image index
-  const handleSelectPin = (pin) => {
+  const handleSelectPin = (pin, source = 'canvas_pin') => {
+    recordInteraction('pin_click', pin.name);
+    trackEvent('pin_click_through', {
+      pin_number: pins.findIndex((p) => p.id === pin.id) + 1,
+      pin_id: pin.id,
+      feature_name: pin.name,
+      category: pin.category,
+      source,
+    });
     setSelectedPin(pin);
     setActiveImageIndex(0);
+  };
+
+  // View mode toggle handler
+  const handleToggleViewMode = (enablePins) => {
+    recordInteraction('view_mode_toggle', enablePins ? 'interactive_pins' : 'clean_aerial');
+    trackEvent('clean_aerial_toggle', {
+      mode: enablePins ? 'interactive_pins' : 'clean_aerial',
+    });
+    setShowPins(enablePins);
   };
 
   // Cycle to previous / next pin
@@ -30,7 +60,47 @@ export default function RudraMasterplan({ project }) {
     const nextIndex = direction === 'next'
       ? (currentIndex + 1) % pins.length
       : (currentIndex - 1 + pins.length) % pins.length;
-    handleSelectPin(pins[nextIndex]);
+    const nextPin = pins[nextIndex];
+
+    recordInteraction('sequential_nav', direction);
+    trackEvent('zone_sequential_nav', {
+      direction,
+      from_pin: selectedPin.name,
+      to_pin: nextPin.name,
+    });
+    handleSelectPin(nextPin, 'drawer_nav');
+  };
+
+  // Switch multi-angle street view
+  const handleSwitchView = (gIdx) => {
+    recordInteraction('view_switch', `View 0${gIdx + 1}`);
+    trackEvent('view_switch', {
+      showcase: 'Rudra Township Masterplan',
+      zone_name: selectedPin?.name,
+      view_number: gIdx + 1,
+      total_views: selectedPin?.gallery?.length || 1,
+    });
+    setActiveImageIndex(gIdx);
+  };
+
+  // Fullscreen lightbox triggers
+  const handleOpenLightbox = () => {
+    recordInteraction('fullscreen_expand', selectedPin?.name);
+    trackEvent('fullscreen_depth', {
+      showcase: 'Rudra Township Masterplan',
+      zone_name: selectedPin?.name,
+      action: 'expanded',
+    });
+    setIsLightboxOpen(true);
+  };
+
+  const handleCloseLightbox = () => {
+    trackEvent('fullscreen_depth', {
+      showcase: 'Rudra Township Masterplan',
+      zone_name: selectedPin?.name,
+      action: 'closed',
+    });
+    setIsLightboxOpen(false);
   };
 
   // Get current active render for the selected pin
@@ -55,14 +125,14 @@ export default function RudraMasterplan({ project }) {
           <button
             type="button"
             className={`view-toggle-btn ${showPins ? 'active' : ''}`}
-            onClick={() => setShowPins(true)}
+            onClick={() => handleToggleViewMode(true)}
           >
             ● Interactive Pins
           </button>
           <button
             type="button"
             className={`view-toggle-btn ${!showPins ? 'active' : ''}`}
-            onClick={() => setShowPins(false)}
+            onClick={() => handleToggleViewMode(false)}
           >
             Clean Aerial View
           </button>
@@ -91,7 +161,7 @@ export default function RudraMasterplan({ project }) {
                   left: `${pin.x}%`,
                   top: `${pin.y}%`,
                 }}
-                onClick={() => handleSelectPin(pin)}
+                onClick={() => handleSelectPin(pin, 'canvas_pin')}
                 aria-label={`Zone ${idx + 1}: ${pin.name}`}
               >
                 <span className="pin-pulse-ring" />
@@ -129,7 +199,7 @@ export default function RudraMasterplan({ project }) {
             </div>
 
             {/* Selected Zone Primary Render */}
-            <div className="drawer-visual-frame" onClick={() => setIsLightboxOpen(true)}>
+            <div className="drawer-visual-frame" onClick={handleOpenLightbox}>
               <img
                 src={activeImage}
                 alt={selectedPin.name}
@@ -151,7 +221,7 @@ export default function RudraMasterplan({ project }) {
                     key={gIdx}
                     type="button"
                     className={`mini-thumb-btn ${activeImageIndex === gIdx ? 'active' : ''}`}
-                    onClick={() => setActiveImageIndex(gIdx)}
+                    onClick={() => handleSwitchView(gIdx)}
                   >
                     <img src={imgUrl} alt={`Street View ${gIdx + 1}`} />
                     <span className="mini-thumb-label">View 0{gIdx + 1}</span>
@@ -198,7 +268,7 @@ export default function RudraMasterplan({ project }) {
                 key={pin.id}
                 type="button"
                 className={`zone-pill ${isSelected ? 'active' : ''}`}
-                onClick={() => handleSelectPin(pin)}
+                onClick={() => handleSelectPin(pin, 'bottom_pill')}
               >
                 <span className="zone-pill-num">0{idx + 1}</span>
                 <span className="zone-pill-name">{pin.name}</span>
@@ -210,7 +280,7 @@ export default function RudraMasterplan({ project }) {
 
       {/* Fullscreen Lightbox Modal */}
       {isLightboxOpen && (
-        <div className="masterplan-lightbox" onClick={() => setIsLightboxOpen(false)}>
+        <div className="masterplan-lightbox" onClick={handleCloseLightbox}>
           <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
             <img src={activeImage} alt={selectedPin?.name} className="lightbox-img" />
             <div className="lightbox-caption">
@@ -221,7 +291,7 @@ export default function RudraMasterplan({ project }) {
               <button
                 type="button"
                 className="lightbox-close"
-                onClick={() => setIsLightboxOpen(false)}
+                onClick={handleCloseLightbox}
               >
                 ✕ Close
               </button>
