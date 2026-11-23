@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "ai-pair-programming": {
+      "source": "charles-prof/agent-skills",
+      "commit": "1d9d985649224109e43dfb0524233cd5e3a7d431",
+      "sourceType": "github",
+      "skillPath": "skills/ai-pair-programming/SKILL.md",
+      "computedHash": "598da934f1eede75c41903d0e776b2f2bd1eae7db985e24c39210c2c584746b7"
+    },
+    "production-seo-performance": {
+      "source": "charles-prof/agent-skills",
+      "commit": "1d9d985649224109e43dfb0524233cd5e3a7d431",
+      "sourceType": "github",
+      "skillPath": "skills/production-seo-performance/SKILL.md",
+      "computedHash": "72379ddfc7b1068cde9350ec1a6e619288dba08e913f9633c64c2e2d831f6c9a"
+    }
+  }
+}
