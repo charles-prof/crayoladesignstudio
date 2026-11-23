@@ -10,6 +10,7 @@ export default defineConfig({
           if (id.includes('node_modules')) {
             if (id.includes('posthog-js')) return 'posthog';
             if (id.includes('gsap')) return 'gsap';
+            if (id.includes('hls.js')) return 'hls';
             return 'vendor';
           }
         }

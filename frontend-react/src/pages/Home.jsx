@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -10,10 +10,60 @@ import PanoramaViewer from '../components/PanoramaViewer';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Viewport-gated 360° Virtual Tour (mounts iframe only within 300px of viewport)
+function LazyPanoramaViewer() {
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const triggerRef = useRef(null);
+
+  useEffect(() => {
+    const el = triggerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '300px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={triggerRef} style={{ minHeight: shouldLoad ? 'auto' : '350px' }}>
+      {shouldLoad ? <PanoramaViewer /> : null}
+    </div>
+  );
+}
+
 export default function Home() {
   const container = useRef();
   const featuredProjects = projects.slice(0, 3);
   
+  // Idle-time background prefetching of gallery thumbnails after initial paint
+  useEffect(() => {
+    const prefetchAssets = () => {
+      featuredProjects.forEach((p) => {
+        if (p.thumbnail) {
+          const img = new Image();
+          img.src = p.thumbnail;
+        }
+      });
+    };
+
+    if ('requestIdleCallback' in window) {
+      const handle = window.requestIdleCallback(prefetchAssets, { timeout: 3500 });
+      return () => window.cancelIdleCallback(handle);
+    } else {
+      const timer = setTimeout(prefetchAssets, 2500);
+      return () => clearTimeout(timer);
+    }
+  }, [featuredProjects]);
+
   useGSAP(() => {
     gsap.utils.toArray('.cine-reveal').forEach((el) => {
       ScrollTrigger.create({
@@ -196,7 +246,7 @@ export default function Home() {
         </section>
 
         {/* Section 5: Interactive 360° Panorama Experience */}
-        <PanoramaViewer />
+        <LazyPanoramaViewer />
 
         {/* Section 6: Monumental Call to Action */}
         <section className="cinematic-section cta-section">

@@ -11,6 +11,57 @@ export default function CinematicExperience({ children }) {
   const audioRef = useRef();
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [showFullModal, setShowFullModal] = useState(false);
+  const [videoLoaded, setVideoLoaded] = useState(false);
+
+  // Universal Adaptive HLS Stream Loader
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let hlsInstance = null;
+    const hlsSource = '/hero-stream/master.m3u8';
+
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      // Native Apple HLS hardware pipeline (Safari on iOS & macOS)
+      video.src = hlsSource;
+      video.play().catch(() => {});
+    } else {
+      // Lightweight on-demand hls.js for Chrome, Firefox, Edge, Android
+      import('hls.js').then(({ default: Hls }) => {
+        if (Hls.isSupported()) {
+          hlsInstance = new Hls({
+            capLevelToPlayerSize: true, // Automatically select 720p or 1080p based on screen bounds
+            maxBufferLength: 6,         // Strict memory guard: buffer at most 2 segments (6s)
+            maxMaxBufferLength: 9,
+            enableWorker: true,
+          });
+          hlsInstance.loadSource(hlsSource);
+          hlsInstance.attachMedia(video);
+          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+            video.play().catch(() => {});
+          });
+          hlsInstance.on(Hls.Events.ERROR, (_, data) => {
+            if (data.fatal) {
+              // Fallback to MP4 on fatal decoding error
+              video.src = '/hero-reel.mp4?v=20261120_v7';
+              video.play().catch(() => {});
+            }
+          });
+        } else {
+          // Fallback for legacy browsers without Media Source Extensions
+          video.src = '/hero-reel.mp4?v=20261120_v7';
+        }
+      }).catch(() => {
+        video.src = '/hero-reel.mp4?v=20261120_v7';
+      });
+    }
+
+    return () => {
+      if (hlsInstance) {
+        hlsInstance.destroy();
+      }
+    };
+  }, []);
 
   // Toggle ambient audio
   const toggleAudio = () => {
@@ -79,10 +130,10 @@ export default function CinematicExperience({ children }) {
 
   return (
     <div ref={container} className="cinematic-wrapper">
-      {/* Background Ambient Audio (Versioned cache buster to guarantee fresh native soundtrack) */}
-      <audio ref={audioRef} loop src="/hero-audio-v2.mp3?v=20261120_v7" preload="auto" />
+      {/* Background Ambient Audio (Lazy-loaded with preload="none" to eliminate 2.92MB upfront penalty) */}
+      <audio ref={audioRef} loop src="/hero-audio-v2.mp3?v=20261120_v7" preload="none" />
 
-      {/* Background Video Reel */}
+      {/* Background Video Reel (Adaptive HLS Stream with instant WebP LCP poster) */}
       <div className="cinematic-bg">
         <video
           ref={videoRef}
@@ -94,9 +145,12 @@ export default function CinematicExperience({ children }) {
           webkit-playsinline="true"
           poster="/hero-poster.webp"
           onTimeUpdate={handleTimeUpdate}
-        >
-          <source src="/hero-reel.mp4?v=20261120_v7" type="video/mp4" />
-        </video>
+          onPlaying={() => setVideoLoaded(true)}
+          style={{
+            opacity: videoLoaded ? 1 : 0,
+            transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+          }}
+        />
         <div className="cinematic-overlay" />
       </div>
 

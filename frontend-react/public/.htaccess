@@ -38,6 +38,9 @@ DirectoryIndex index.html
   AddType audio/mpeg .mp3
   AddType video/mp4 .mp4
   AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType application/vnd.apple.mpegurl .m3u8
+  AddType video/mp2t .ts
 </IfModule>
 
 # 4. SECURITY & CACHING HEADERS
@@ -53,7 +56,7 @@ DirectoryIndex index.html
     Header set Expires "0"
   </FilesMatch>
 
-  <FilesMatch "\.(js|css|svg|png|jpg|jpeg|mp3|mp4|webp)$">
+  <FilesMatch "\.(js|css|svg|png|jpg|jpeg|mp3|mp4|webp|woff2|ts|m3u8)$">
     Header set Cache-Control "max-age=2592000, public"
   </FilesMatch>
 </IfModule>
