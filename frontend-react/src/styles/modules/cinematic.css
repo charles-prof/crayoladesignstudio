@@ -49,14 +49,22 @@
   background: #0a0a0a;
   overflow: hidden;
 }
+.cinematic-poster-element {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
 .cinematic-video-element {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.96;
-  transition: opacity 0.8s ease, filter 0.8s ease;
+  z-index: 2;
+  opacity: 0;
 }
 .cinematic-overlay {
   position: absolute;

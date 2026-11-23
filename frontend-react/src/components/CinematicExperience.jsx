@@ -13,13 +13,37 @@ export default function CinematicExperience({ children }) {
   const [showFullModal, setShowFullModal] = useState(false);
   const [videoLoaded, setVideoLoaded] = useState(false);
 
-  // Universal Adaptive HLS Stream Loader
+  // Universal Adaptive HLS Stream Loader & Guaranteed Loop Engine
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
     let hlsInstance = null;
     const hlsSource = '/hero-stream/master.m3u8';
+
+    // Loop handler for HLS VOD playlist end
+    const handleEnded = () => {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    };
+    video.addEventListener('ended', handleEnded);
+
+    // Scroll-to-top playback resurrection: always ensure video is playing when at hero
+    const handleScroll = () => {
+      if (window.scrollY < 400 && video.paused) {
+        video.play().catch(() => {});
+      }
+    };
+
+    // Tab visibility recovery
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible' && window.scrollY < 600) {
+        video.play().catch(() => {});
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibility);
 
     if (video.canPlayType('application/vnd.apple.mpegurl')) {
       // Native Apple HLS hardware pipeline (Safari on iOS & macOS)
@@ -42,13 +66,11 @@ export default function CinematicExperience({ children }) {
           });
           hlsInstance.on(Hls.Events.ERROR, (_, data) => {
             if (data.fatal) {
-              // Fallback to MP4 on fatal decoding error
               video.src = '/hero-reel.mp4?v=20261120_v7';
               video.play().catch(() => {});
             }
           });
         } else {
-          // Fallback for legacy browsers without Media Source Extensions
           video.src = '/hero-reel.mp4?v=20261120_v7';
         }
       }).catch(() => {
@@ -57,6 +79,9 @@ export default function CinematicExperience({ children }) {
     }
 
     return () => {
+      video.removeEventListener('ended', handleEnded);
+      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('visibilitychange', handleVisibility);
       if (hlsInstance) {
         hlsInstance.destroy();
       }
@@ -114,13 +139,19 @@ export default function CinematicExperience({ children }) {
   }, [showFullModal]);
 
   useGSAP(() => {
-    // Cinematic scroll dimmer
-    gsap.to('.cinematic-video-element', {
+    // Cinematic scroll dimmer: dims video and poster as user explores content
+    gsap.to('.cinematic-video-element, .cinematic-poster-element', {
       scrollTrigger: {
         trigger: '.cinematic-track',
         start: 'top top',
         end: 'bottom bottom',
-        scrub: true
+        scrub: true,
+        onLeaveBack: () => {
+          // Guaranteed instant playback restart when scrolling back to the top
+          if (videoRef.current && videoRef.current.paused) {
+            videoRef.current.play().catch(() => {});
+          }
+        }
       },
       opacity: 0.25,
       filter: 'blur(8px)',
@@ -133,8 +164,18 @@ export default function CinematicExperience({ children }) {
       {/* Background Ambient Audio (Lazy-loaded with preload="none" to eliminate 2.92MB upfront penalty) */}
       <audio ref={audioRef} loop src="/hero-audio-v2.mp3?v=20261120_v7" preload="none" />
 
-      {/* Background Video Reel (Adaptive HLS Stream with instant WebP LCP poster) */}
+      {/* Background Video Reel (Instant WebP LCP poster + smooth HLS overlay) */}
       <div className="cinematic-bg">
+        {/* Layer 1: Pristine WebP poster rendered at 0.0s for instant sub-1.5s LCP (eliminates black screen) */}
+        <img
+          src="/hero-poster.webp"
+          alt="Crayola Design Studio Architectural Walkthrough"
+          className="cinematic-poster-element"
+          fetchpriority="high"
+          decoding="async"
+        />
+
+        {/* Layer 2: Adaptive HLS video fading smoothly over poster once decoded */}
         <video
           ref={videoRef}
           className="cinematic-video-element"
@@ -143,12 +184,10 @@ export default function CinematicExperience({ children }) {
           muted
           playsInline
           webkit-playsinline="true"
-          poster="/hero-poster.webp"
           onTimeUpdate={handleTimeUpdate}
-          onPlaying={() => setVideoLoaded(true)}
-          style={{
-            opacity: videoLoaded ? 1 : 0,
-            transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+          onPlaying={() => {
+            setVideoLoaded(true);
+            gsap.to(videoRef.current, { opacity: 0.96, duration: 0.5, ease: 'power2.out' });
           }}
         />
         <div className="cinematic-overlay" />

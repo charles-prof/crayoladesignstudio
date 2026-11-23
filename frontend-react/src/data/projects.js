@@ -345,13 +345,13 @@ export const projects = [
     location: 'Chennai, India',
     area: '4,800 sq ft',
     year: '2026',
-    thumbnail: '/projects/selected/santhosh/luxury-open-canopy-night.jpg',
+    thumbnail: '/projects/selected/santhosh/luxury-open-canopy-night.webp',
     heroPosition: 'center 50%',
     cardPosition: 'center 50%',
     images: [
-      '/projects/selected/santhosh/luxury-open-canopy-night.jpg',
-      '/projects/selected/santhosh/luxury-open-canopy.jpg',
-      '/projects/selected/santhosh/tropical-luxury-villa.jpg',
+      '/projects/selected/santhosh/luxury-open-canopy-night.webp',
+      '/projects/selected/santhosh/luxury-open-canopy.webp',
+      '/projects/selected/santhosh/tropical-luxury-villa.webp',
       // '/projects/selected/santhosh/lounge-seating.webp',
       '/projects/selected/santhosh/exterior-elevation.webp',
       '/projects/selected/santhosh/exterior-side-angle.webp'

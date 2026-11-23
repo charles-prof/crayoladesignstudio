@@ -56,8 +56,14 @@ DirectoryIndex index.html
     Header set Expires "0"
   </FilesMatch>
 
-  <FilesMatch "\.(js|css|svg|png|jpg|jpeg|mp3|mp4|webp|woff2|ts|m3u8)$">
-    Header set Cache-Control "max-age=2592000, public"
+  # Long-term 1-year immutable cache for fingerprinted scripts, fonts, images and video segments
+  <FilesMatch "\.(js|css|svg|png|jpg|jpeg|mp3|mp4|webp|woff2|ts)$">
+    Header set Cache-Control "max-age=31536000, public, immutable"
+  </FilesMatch>
+
+  # 1-day cache for adaptive HLS playlist manifests
+  <FilesMatch "\.(m3u8)$">
+    Header set Cache-Control "max-age=86400, public"
   </FilesMatch>
 </IfModule>
 

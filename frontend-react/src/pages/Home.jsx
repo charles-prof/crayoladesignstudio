@@ -43,26 +43,6 @@ function LazyPanoramaViewer() {
 export default function Home() {
   const container = useRef();
   const featuredProjects = projects.slice(0, 3);
-  
-  // Idle-time background prefetching of gallery thumbnails after initial paint
-  useEffect(() => {
-    const prefetchAssets = () => {
-      featuredProjects.forEach((p) => {
-        if (p.thumbnail) {
-          const img = new Image();
-          img.src = p.thumbnail;
-        }
-      });
-    };
-
-    if ('requestIdleCallback' in window) {
-      const handle = window.requestIdleCallback(prefetchAssets, { timeout: 3500 });
-      return () => window.cancelIdleCallback(handle);
-    } else {
-      const timer = setTimeout(prefetchAssets, 2500);
-      return () => clearTimeout(timer);
-    }
-  }, [featuredProjects]);
 
   useGSAP(() => {
     gsap.utils.toArray('.cine-reveal').forEach((el) => {
