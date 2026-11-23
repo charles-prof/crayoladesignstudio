@@ -3,14 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
+
+    <!-- Priority-0 Staging Environment Guard: Non-production domains permanently de-indexed -->
+    <script>
+      (function() {
+        var host = window.location.hostname;
+        var is_staging = (host.indexOf('staging') !== -1 || host.indexOf('preview') !== -1 || host === 'localhost' || host === '127.0.0.1' || (host !== 'crayoladesignstudio.com' && host !== 'www.crayoladesignstudio.com' && host !== ''));
+        if (is_staging) {
+          var metaRobots = document.createElement('meta');
+          metaRobots.name = 'robots';
+          metaRobots.content = 'noindex, nofollow, noarchive, nosnippet';
+          document.head.appendChild(metaRobots);
+          var metaGoogle = document.createElement('meta');
+          metaGoogle.name = 'googlebot';
+          metaGoogle.content = 'noindex, nofollow';
+          document.head.appendChild(metaGoogle);
+        }
+      })();
+    </script>
+
     <title>Crayola Design Studio | Architectural & Interior Design Visualization</title>
     <meta name="description" content="Premier architectural visualization, luxury residential & commercial interior design, and interactive 3D virtual walkthroughs across Bangalore and Trichy." />
     <meta name="keywords" content="Architectural Visualization, 3D Rendering, Interior Design, Luxury Villa, Township Masterplan, Bangalore, Trichy, Crayola Design Studio" />
     <meta name="author" content="Crayola Design Studio" />
     <link rel="canonical" href="https://crayoladesignstudio.com/" />
+
+    <!-- Critical Typography & LCP Preloading (100% Self-Hosted Zero-FOUC Pipeline) -->
+    <link rel="preload" href="/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="/hero-poster.webp" fetchpriority="high" type="image/webp" />
 
     <!-- Open Graph / WhatsApp / Facebook / LinkedIn / iMessage -->
     <meta property="og:type" content="website" />
@@ -39,6 +61,112 @@
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0e0e0e" />
+
+    <!-- Schema.org Interconnected Entity Knowledge Graph -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["LocalBusiness", "ProfessionalService"],
+          "@id": "https://crayoladesignstudio.com/#business",
+          "name": "Crayola Design Studio",
+          "alternateName": "CDS Architecture & Visualization",
+          "url": "https://crayoladesignstudio.com/",
+          "logo": "https://crayoladesignstudio.com/favicon.svg",
+          "image": "https://crayoladesignstudio.com/og-preview.jpg",
+          "description": "Premier architectural visualization studio, luxury residential & commercial interior design, and interactive 3D virtual walkthroughs across South India.",
+          "priceRange": "$$$",
+          "telephone": "+919566372132",
+          "email": "contact@crayoladesignstudio.com",
+          "address": [
+            {
+              "@type": "PostalAddress",
+              "@id": "https://crayoladesignstudio.com/#address-bangalore",
+              "streetAddress": "Whitefield & Indiranagar",
+              "addressLocality": "Bangalore",
+              "addressRegion": "Karnataka",
+              "postalCode": "560066",
+              "addressCountry": "IN"
+            },
+            {
+              "@type": "PostalAddress",
+              "@id": "https://crayoladesignstudio.com/#address-trichy",
+              "streetAddress": "Thillai Nagar",
+              "addressLocality": "Tiruchirappalli",
+              "addressRegion": "Tamil Nadu",
+              "postalCode": "620018",
+              "addressCountry": "IN"
+            }
+          ],
+          "founder": {
+            "@type": "Person",
+            "@id": "https://crayoladesignstudio.com/#founder",
+            "name": "CharNithi",
+            "jobTitle": "Principal Architect & Visualization Director",
+            "worksFor": { "@id": "https://crayoladesignstudio.com/#business" }
+          },
+          "areaServed": [
+            { "@type": "City", "name": "Bangalore" },
+            { "@type": "City", "name": "Tiruchirappalli" },
+            { "@type": "City", "name": "Chennai" },
+            { "@type": "City", "name": "Coimbatore" },
+            { "@type": "City", "name": "Hyderabad" },
+            { "@type": "Country", "name": "India" }
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Architectural Design & Visualization Services",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "@id": "https://crayoladesignstudio.com/#service-arch-viz",
+                  "name": "Photorealistic Architectural 3D Visualization",
+                  "description": "Ultra-realistic 3D exterior rendering and cinematic architectural storytelling for townships and luxury residences."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "@id": "https://crayoladesignstudio.com/#service-interior-design",
+                  "name": "Luxury Residential & Commercial Interior Design",
+                  "description": "Turnkey spatial planning, lighting simulation, and material design for premium villas and corporate offices."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "@id": "https://crayoladesignstudio.com/#service-interactive-3d",
+                  "name": "Interactive Real-Time 3D Masterplans",
+                  "description": "Interactive WebGL township masterplans, kiosk interactive walkthroughs, and spatial sales enablement portals."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://crayoladesignstudio.com/#website",
+          "url": "https://crayoladesignstudio.com/",
+          "name": "Crayola Design Studio",
+          "publisher": { "@id": "https://crayoladesignstudio.com/#business" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://crayoladesignstudio.com/#webpage",
+          "url": "https://crayoladesignstudio.com/",
+          "name": "Crayola Design Studio | Architectural & Interior Design Visualization",
+          "isPartOf": { "@id": "https://crayoladesignstudio.com/#website" },
+          "about": { "@id": "https://crayoladesignstudio.com/#business" },
+          "description": "Premier architectural visualization, luxury residential & commercial interior design, and interactive 3D virtual walkthroughs across Bangalore and Trichy."
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

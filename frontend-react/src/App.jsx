@@ -1,13 +1,16 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, lazy } from 'react';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import Work from './pages/Work';
-import About from './pages/About';
-import Services from './pages/Services';
-import Contact from './pages/Contact';
-import Project from './pages/Project';
-import SalesIntelligence from './pages/SalesIntelligence';
+
+// Lazy-loaded secondary routes for minimal landing payload & accelerated FCP/LCP
+const Work = lazy(() => import('./pages/Work'));
+const About = lazy(() => import('./pages/About'));
+const Services = lazy(() => import('./pages/Services'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Project = lazy(() => import('./pages/Project'));
+const SalesIntelligence = lazy(() => import('./pages/SalesIntelligence'));
+
 import { projects } from './data/projects';
 
 function RouteMetaManager() {

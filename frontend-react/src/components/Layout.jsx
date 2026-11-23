@@ -1,5 +1,5 @@
 import { Outlet, NavLink, useLocation } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import WhatsAppWidget from './WhatsAppWidget';
 import content from '../data/site_content.json';
 
@@ -168,7 +168,9 @@ export default function Layout() {
 
       {/* Main Content */}
       <main>
-        <Outlet />
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </main>
 
       {/* Footer */}

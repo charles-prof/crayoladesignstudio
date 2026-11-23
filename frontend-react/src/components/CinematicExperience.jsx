@@ -92,7 +92,7 @@ export default function CinematicExperience({ children }) {
           muted
           playsInline
           webkit-playsinline="true"
-          poster="/hero-poster.jpg"
+          poster="/hero-poster.webp"
           onTimeUpdate={handleTimeUpdate}
         >
           <source src="/hero-reel.mp4?v=20261120_v7" type="video/mp4" />
@@ -153,7 +153,7 @@ export default function CinematicExperience({ children }) {
                 webkit-playsinline="true"
                 className="full-tour-video"
                 src="/full-walkthrough.mp4?v=20261120_v7"
-                poster="/hero-poster.jpg"
+                poster="/hero-poster.webp"
               >
                 Your browser does not support the video tag.
               </video>
