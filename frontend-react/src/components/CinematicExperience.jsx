@@ -89,8 +89,8 @@ export default function CinematicExperience({ children }) {
     };
     userIntentEvents.forEach(evt => window.addEventListener(evt, handleUserIntent, { passive: true, once: true }));
 
-    // Gentle 2.5s fallback so passive clients still get automatic playback without blocking initial LCP/TTI
-    const fallbackTimer = setTimeout(startHlsEngine, 2500);
+    // Gentle 3.5s fallback so passive clients still get automatic playback without blocking initial LCP/TTI
+    const fallbackTimer = setTimeout(startHlsEngine, 3500);
 
     return () => {
       clearTimeout(fallbackTimer);

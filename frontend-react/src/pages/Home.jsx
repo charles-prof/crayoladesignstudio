@@ -81,14 +81,14 @@ export default function Home() {
     };
     window.addEventListener('scroll', handleFirstScroll, { passive: true, once: true });
 
-    // Yield execution to browser idle time to ensure 0ms TBT during mount
+    // Yield execution to browser idle time or first scroll to ensure 0ms TBT during mount
     let idleHandle = null;
     let timerHandle = null;
 
     if ('requestIdleCallback' in window) {
-      idleHandle = window.requestIdleCallback(initScrollTriggers, { timeout: 350 });
+      idleHandle = window.requestIdleCallback(initScrollTriggers, { timeout: 3500 });
     } else {
-      timerHandle = setTimeout(initScrollTriggers, 80);
+      timerHandle = setTimeout(initScrollTriggers, 3000);
     }
 
     return () => {
@@ -111,7 +111,7 @@ export default function Home() {
         <section className="cinematic-section immersive-banner-section">
           <button 
             type="button" 
-            className="banner-scroll-indicator cine-reveal"
+            className="banner-scroll-indicator"
             onClick={() => {
               const el = document.getElementById('studio-statement');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -125,20 +125,20 @@ export default function Home() {
 
         {/* Section 2: Studio Statement & Direct Action (Moved down from banner for immersive visual) */}
         <section id="studio-statement" className="cinematic-section hero-section statement-section">
-          <div className="hero-eyebrow cine-reveal">
+          <div className="hero-eyebrow">
             <span className="studio-pill">CRAYOLA DESIGN STUDIO</span>
             <span className="cities-badge">BANGALORE · TRICHY</span>
           </div>
 
-          <h1 className="cine-reveal hero-headline">
+          <h1 className="hero-headline">
             {content.home.hero.headline}
           </h1>
 
-          <p className="cine-reveal hero-subline" style={{ transitionDelay: '0.15s' }}>
+          <p className="hero-subline">
             {content.home.hero.subheadline}
           </p>
 
-          <div className="hero-actions cine-reveal" style={{ transitionDelay: '0.25s' }}>
+          <div className="hero-actions">
             <Link to="/portfolio" className="btn-hero-primary">
               EXPLORE WORKS
             </Link>
