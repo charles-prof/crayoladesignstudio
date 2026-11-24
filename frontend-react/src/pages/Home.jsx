@@ -44,17 +44,62 @@ export default function Home() {
   const container = useRef();
   const featuredProjects = projects.slice(0, 3);
 
-  useGSAP(() => {
-    gsap.utils.toArray('.cine-reveal').forEach((el) => {
-      ScrollTrigger.create({
-        trigger: el,
-        start: 'top 80%',
-        onEnter: () => gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }),
-        once: true
+  useEffect(() => {
+    let triggers = [];
+    let isInitialized = false;
+
+    const initScrollTriggers = () => {
+      if (isInitialized) return;
+      isInitialized = true;
+
+      // Register ScrollTriggers in an unblocked idle task
+      const elements = gsap.utils.toArray('.cine-reveal');
+      elements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.9) {
+          // If in or near initial viewport, reveal smoothly without heavy ScrollTrigger observer
+          gsap.to(el, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' });
+        } else {
+          gsap.set(el, { opacity: 0, y: 40 });
+          const st = ScrollTrigger.create({
+            trigger: el,
+            start: 'top 85%',
+            onEnter: () => gsap.to(el, { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out' }),
+            once: true
+          });
+          triggers.push(st);
+        }
       });
-      gsap.set(el, { opacity: 0, y: 40 });
-    });
-  }, { scope: container });
+    };
+
+    // Eagerly flush on first user scroll so no reveal animation is missed
+    const handleFirstScroll = () => {
+      initScrollTriggers();
+      window.removeEventListener('scroll', handleFirstScroll);
+    };
+    window.addEventListener('scroll', handleFirstScroll, { passive: true, once: true });
+
+    // Yield execution to browser idle time to ensure 0ms TBT during mount
+    let idleHandle = null;
+    let timerHandle = null;
+
+    if ('requestIdleCallback' in window) {
+      idleHandle = window.requestIdleCallback(initScrollTriggers, { timeout: 350 });
+    } else {
+      timerHandle = setTimeout(initScrollTriggers, 80);
+    }
+
+    return () => {
+      window.removeEventListener('scroll', handleFirstScroll);
+      if (idleHandle && 'cancelIdleCallback' in window) {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timerHandle) {
+        clearTimeout(timerHandle);
+      }
+      triggers.forEach((st) => st.kill());
+    };
+  }, []);
 
   return (
     <CinematicExperience>

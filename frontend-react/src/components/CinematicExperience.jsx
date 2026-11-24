@@ -45,40 +45,54 @@ export default function CinematicExperience({ children }) {
     window.addEventListener('scroll', handleScroll, { passive: true });
     document.addEventListener('visibilitychange', handleVisibility);
 
-    if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      // Native Apple HLS hardware pipeline (Safari on iOS & macOS)
-      video.src = hlsSource;
-      video.play().catch(() => {});
-    } else {
-      // Lightweight on-demand hls.js for Chrome, Firefox, Edge, Android
-      import('hls.js').then(({ default: Hls }) => {
-        if (Hls.isSupported()) {
-          hlsInstance = new Hls({
-            capLevelToPlayerSize: true, // Automatically select 720p or 1080p based on screen bounds
-            maxBufferLength: 6,         // Strict memory guard: buffer at most 2 segments (6s)
-            maxMaxBufferLength: 9,
-            enableWorker: true,
-          });
-          hlsInstance.loadSource(hlsSource);
-          hlsInstance.attachMedia(video);
-          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
-            video.play().catch(() => {});
-          });
-          hlsInstance.on(Hls.Events.ERROR, (_, data) => {
-            if (data.fatal) {
-              video.src = '/hero-reel.mp4?v=20261120_v7';
+    const startHlsEngine = () => {
+      if (!video) return;
+      if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        // Native Apple HLS hardware pipeline (Safari on iOS & macOS)
+        video.src = hlsSource;
+        video.play().catch(() => {});
+      } else {
+        // Yielded on-demand hls.js for Chrome, Firefox, Edge, Android
+        import('hls.js').then(({ default: Hls }) => {
+          if (Hls.isSupported()) {
+            hlsInstance = new Hls({
+              capLevelToPlayerSize: true, // Automatically select 720p or 1080p based on screen bounds
+              maxBufferLength: 6,         // Strict memory guard: buffer at most 2 segments (6s)
+              maxMaxBufferLength: 9,
+              enableWorker: true,
+            });
+            hlsInstance.loadSource(hlsSource);
+            hlsInstance.attachMedia(video);
+            hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
               video.play().catch(() => {});
-            }
-          });
-        } else {
+            });
+            hlsInstance.on(Hls.Events.ERROR, (_, data) => {
+              if (data.fatal) {
+                video.src = '/hero-reel.mp4?v=20261120_v7';
+                video.play().catch(() => {});
+              }
+            });
+          } else {
+            video.src = '/hero-reel.mp4?v=20261120_v7';
+          }
+        }).catch(() => {
           video.src = '/hero-reel.mp4?v=20261120_v7';
-        }
-      }).catch(() => {
-        video.src = '/hero-reel.mp4?v=20261120_v7';
-      });
+        });
+      }
+    };
+
+    // Yield HLS loading to browser idle time so initial React mount incurs 0ms TBT
+    let hlsTimer = null;
+    let hlsIdle = null;
+    if ('requestIdleCallback' in window) {
+      hlsIdle = window.requestIdleCallback(startHlsEngine, { timeout: 400 });
+    } else {
+      hlsTimer = setTimeout(startHlsEngine, 100);
     }
 
     return () => {
+      if (hlsIdle && 'cancelIdleCallback' in window) window.cancelIdleCallback(hlsIdle);
+      if (hlsTimer) clearTimeout(hlsTimer);
       video.removeEventListener('ended', handleEnded);
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('visibilitychange', handleVisibility);
