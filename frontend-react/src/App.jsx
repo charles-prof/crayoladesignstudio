@@ -22,7 +22,7 @@ function RouteMetaManager() {
 
     // Dynamic browser tab title and meta sync
     if (pathname === '/') {
-      document.title = 'Crayola Design Studio | Architectural & Interior Design Visualization';
+      document.title = 'Crayola Design Studio | Architectural Visualization';
     } else if (pathname === '/portfolio' || pathname === '/work' || pathname === '/projects') {
       document.title = 'Selected Works — Architectural Portfolio | Crayola Design Studio';
     } else if (pathname === '/about') {

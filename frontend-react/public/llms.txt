@@ -1,0 +1,31 @@
+# Crayola Design Studio
+
+> Premier architectural visualization, luxury residential & commercial interior design, and real-time interactive 3D virtual walkthroughs across South India.
+
+## Studio Overview
+Crayola Design Studio is an elite spatial design and architectural visualization practice headquartered in Trichy with a premier design innovation hub in HSR Layout, Bangalore. Founded and directed by Principal Architect CharNithi, the studio bridges the gap between visionary architectural concepts and on-site construction reality. Every project combines photorealistic 3D CGI rendering with comprehensive 2D execution blueprints, carpentry schedules, and material boards.
+
+## Core Capabilities
+- **Photorealistic Architectural 3D Visualization:** 4K ultra-realistic exterior renderings, dusk and daylight atmospheric simulations, landscape articulation, and cinematic 3D walkthroughs for residential townships, commercial towers, and private luxury estates.
+- **Bespoke Interior Design & Space Planning:** Turnkey spatial planning for luxury villas, corporate offices, and penthouses. Complete working details for custom modular kitchens, fluted wall paneling, acoustic ceilings, and integrated architectural lighting.
+- **Interactive Real-Time 3D Masterplans:** WebGL-based real-time 3D masterplan explorers and kiosk walkthrough portals enabling developers and real estate enterprises to showcase spatial assets interactively.
+- **Contractor Execution Detailing:** Comprehensive 2D architectural working drawings, electrical layouts, structural schedules, and bill of materials (BOM) ensuring zero ambiguity for on-site civil and interior contractors.
+
+## Signature Portfolio Projects
+- **Rudra 24-Acre Township (Trichy, Tamil Nadu):** Masterplan visualization, grand entrance arch, clubhouse swimming pool, temple avenue, park promenade, and sports arena.
+- **Santhosh Luxury Residence (Chennai, Tamil Nadu):** 4,800 sq ft tropical luxury canopy villa with cantilever architecture, acoustic lounge seating, and private dining suite.
+- **Anthem Villa (Bangalore, Karnataka):** 5,200 sq ft contemporary residence with stone-clad facade louvers, fluted master headboard, and acoustic linen finishes.
+- **Corporate Workspace Zones (Bangalore):** Executive boardrooms, interactive training theaters, and VP leadership suites with acoustic ceiling baffles and presentation infrastructure.
+
+## Studio Locations & Official Contacts
+- **Registered Office:** No. 10/D2, Radha Krishnan Colony 5th Cross, Sasdri Road, Tennur, Tiruchirappalli (Trichy) - 620017, Tamil Nadu, India.
+- **Design Studio & Innovation Hub:** Hustlehub Tech Park, 36/5, Somasundarapalya, 27th Main Rd, Sector 2, HSR Layout, Bengaluru (Bangalore) - 560102, Karnataka, India.
+- **Direct Telephone & WhatsApp:** +91 96987 53213
+- **Secondary Contact:** +91 95663 72132
+- **Official Email:** crayoladesignstudio@gmail.com
+- **Website:** https://crayoladesignstudio.com/
+- **Instagram:** https://www.instagram.com/crayola_design_studio/
+- **Hours:** Monday – Saturday: 9:00 AM – 8:00 PM IST
+
+## Geographic Service Coverage
+Bangalore, Tiruchirappalli (Trichy), Chennai, Coimbatore, Hyderabad, Madurai, and throughout South India.
