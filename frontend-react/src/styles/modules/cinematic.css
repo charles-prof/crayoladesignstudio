@@ -65,6 +65,10 @@
   object-fit: cover;
   z-index: 2;
   opacity: 0;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cinematic-video-element.is-loaded {
+  opacity: 0.96;
 }
 .cinematic-overlay {
   position: absolute;

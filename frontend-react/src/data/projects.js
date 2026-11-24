@@ -24,6 +24,7 @@ export const projects = [
     area: '9,500 sq ft',
     year: '2026',
     thumbnail: '/projects/selected/anthem-villa/hero-facade.webp',
+    cardThumbnail: '/projects/selected/anthem-villa/hero-facade-card.webp',
     heroPosition: 'center 45%',
     cardPosition: 'center 45%',
     anthemShowcase: true,
@@ -187,6 +188,7 @@ export const projects = [
     area: '24 Acres Masterplan',
     year: '2026',
     thumbnail: '/projects/selected/rudra/master-layout-3d.webp',
+    cardThumbnail: '/projects/selected/rudra/master-layout-3d-card.webp',
     heroPosition: 'center 50%',
     cardPosition: 'center 50%',
     masterLayout3D: '/projects/selected/rudra/master-layout-3d.webp',
@@ -346,6 +348,7 @@ export const projects = [
     area: '4,800 sq ft',
     year: '2026',
     thumbnail: '/projects/selected/santhosh/luxury-open-canopy-night.webp',
+    cardThumbnail: '/projects/selected/santhosh/luxury-open-canopy-night-card.webp',
     heroPosition: 'center 50%',
     cardPosition: 'center 50%',
     images: [

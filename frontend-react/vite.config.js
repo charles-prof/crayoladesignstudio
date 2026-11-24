@@ -18,6 +18,12 @@ function nonBlockingCss() {
 export default defineConfig({
   plugins: [react(), nonBlockingCss()],
   build: {
+    modulePreload: {
+      resolveDependencies(filename, deps) {
+        // Exclude heavy libraries (GSAP, PostHog, HLS) from initial page load modulepreload
+        return deps.filter(dep => !dep.includes('gsap') && !dep.includes('posthog') && !dep.includes('hls'));
+      }
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {

@@ -31,7 +31,6 @@
     <!-- Critical Typography & LCP Preloading (100% Self-Hosted Zero-FOUC Pipeline) -->
     <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="/hero-poster.webp" fetchpriority="high" type="image/webp" />
-    <link rel="preload" as="image" href="/logo.png" type="image/png" />
 
     <!-- Inlined Critical CSS for Sub-1s FCP / Instant Visual Paint (Zero-FOUC) -->
     <style id="critical-css">
@@ -204,6 +203,91 @@
         font-size: 0.75rem;
         letter-spacing: 0.15em;
         cursor: pointer;
+      }
+      /* Statement Section Critical Layout Lock (Guaranteed CLS = 0.00) */
+      .statement-section {
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 6rem clamp(1.5rem, 5vw, 4.5rem);
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 10;
+      }
+      .hero-eyebrow {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .studio-pill {
+        padding: 0.35rem 0.85rem;
+        background: rgba(245, 168, 0, 0.12);
+        border: 1px solid rgba(245, 168, 0, 0.3);
+        border-radius: 9999px;
+        color: #F5A800;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+      .cities-badge {
+        font-family: 'Space Mono', monospace;
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.5);
+        letter-spacing: 0.08em;
+      }
+      .hero-headline {
+        font-family: 'Space Grotesk', system-ui, sans-serif;
+        font-size: clamp(2.5rem, 6vw, 5.5rem);
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        color: #fff;
+        margin-bottom: 1.75rem;
+        max-width: 900px;
+      }
+      .hero-subline {
+        font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.6;
+        max-width: 750px;
+        margin-bottom: 2.5rem;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 1.25rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .btn-hero-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.95rem 2.2rem;
+        background: #F5A800;
+        color: #141414;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        border-radius: 9999px;
+      }
+      .btn-hero-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.95rem 2.2rem;
+        background: transparent;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        border-radius: 9999px;
       }
       @media (max-width: 900px) {
         .nav-links.desktop-nav { display: none; }
@@ -397,7 +481,7 @@
       <!-- Site Header -->
       <header class="site-header" id="site-header">
         <div class="logo">
-          <a href="/"><img src="/logo.png" alt="Crayola Design Studio" width="419" height="295" fetchpriority="high" /></a>
+          <a href="/"><img src="/logo.png" alt="Crayola Design Studio" width="419" height="295" /></a>
         </div>
         <nav class="nav-links desktop-nav">
           <a href="/" class="active">Home</a>
@@ -453,7 +537,7 @@
             </div>
           </section>
 
-          <!-- Section 3: Studio Philosophy -->
+          <!-- Section 3: Studio Philosophy & Capabilities -->
           <section class="cinematic-section intro-section">
             <div class="section-container">
               <span class="section-badge">OUR PHILOSOPHY</span>
@@ -461,93 +545,6 @@
               <p class="section-lead">
                 We craft practical, cost-conscious homes and commercial developments. Every concept is engineered in parallel with comprehensive 2D working drawings, structural schedules, and precise material specifications—ensuring civil and interior contractors build exactly what you approved with zero ambiguity.
               </p>
-            </div>
-          </section>
-
-          <!-- Section 4: Signature Architectural Capabilities -->
-          <section class="cinematic-section services-preview-section">
-            <div class="section-container">
-              <span class="section-badge">CORE CAPABILITIES</span>
-              <h2 class="section-title">Photorealistic Renders, Turnkey Interiors & Interactive Masterplans</h2>
-              <div class="services-grid">
-                <article class="service-card">
-                  <h3 class="service-card-title">Photorealistic 3D Architectural Visualization</h3>
-                  <p class="service-card-desc">
-                    4K ultra-realistic exterior rendering, dusk and daylight atmospheric simulations, and cinematic 3D walkthroughs for residential townships, luxury villas, and commercial complexes.
-                  </p>
-                </article>
-                <article class="service-card">
-                  <h3 class="service-card-title">Luxury Residential & Commercial Interior Design</h3>
-                  <p class="service-card-desc">
-                    Turnkey spatial planning, custom modular kitchens, bespoke wardrobe detailing, acoustic wall paneling, and curated lighting plans for high-end residences and executive offices.
-                  </p>
-                </article>
-                <article class="service-card">
-                  <h3 class="service-card-title">Interactive Real-Time 3D WebGL Masterplans</h3>
-                  <p class="service-card-desc">
-                    Interactive township masterplans, kiosk virtual tours, and zone-based walkthrough explorers that empower developers and sales teams to showcase real estate assets with spatial clarity.
-                  </p>
-                </article>
-              </div>
-            </div>
-          </section>
-
-          <!-- Section 5: Signature Showcase Projects -->
-          <section class="cinematic-section projects-preview-section">
-            <div class="section-container">
-              <span class="section-badge">SIGNATURE WORKS</span>
-              <h2 class="section-title">Executed Real Estate & Private Residential Milestones</h2>
-              <div class="projects-grid">
-                <article class="project-card">
-                  <h3 class="project-title">Rudra 24-Acre Township</h3>
-                  <p class="project-meta">Trichy, Tamil Nadu · 24-Acre Masterplan & Township Visualization</p>
-                  <p class="project-desc">Complete spatial planning, grand entrance arch, clubhouse pool, temple avenue, and smart residential layouts.</p>
-                </article>
-                <article class="project-card">
-                  <h3 class="project-title">Santhosh Luxury Residence</h3>
-                  <p class="project-meta">Chennai, Tamil Nadu · 4,800 sq ft Tropical Luxury Villa</p>
-                  <p class="project-desc">Tropical cantilever architecture, open canopy living, fluted acoustic paneling, and bespoke dining suites.</p>
-                </article>
-                <article class="project-card">
-                  <h3 class="project-title">Anthem Villa & Corporate Suites</h3>
-                  <p class="project-meta">Bangalore, Karnataka · 5,200 sq ft Contemporary Architecture</p>
-                  <p class="project-desc">Limestone facade louvers, cantilever entrance canopy, executive boardrooms, and acoustic master suites.</p>
-                </article>
-              </div>
-            </div>
-          </section>
-
-          <!-- Section 6: Verified Industry FAQs -->
-          <section class="cinematic-section faq-preview-section">
-            <div class="section-container">
-              <span class="section-badge">COMMONLY ASKED QUESTIONS</span>
-              <h2 class="section-title">Architectural Planning & Visualization Queries</h2>
-              <div class="faq-list">
-                <details class="faq-item">
-                  <summary class="faq-question">What architectural and visualization services does Crayola Design Studio provide?</summary>
-                  <div class="faq-answer">
-                    <p>We provide photorealistic 3D exterior rendering, luxury villa and corporate interior design, 2D architectural working blueprints for on-site contractors, and interactive WebGL 3D virtual walkthroughs across Bangalore, Trichy, and South India.</p>
-                  </div>
-                </details>
-                <details class="faq-item">
-                  <summary class="faq-question">How does Crayola Design Studio guarantee site execution accuracy?</summary>
-                  <div class="faq-answer">
-                    <p>Every 3D render is backed by exhaustive 2D working drawings, structural layouts, carpentry details, electrical schedules, and real-world material boards. Local civil and carpentry contractors build directly from our specs with zero guesswork.</p>
-                  </div>
-                </details>
-                <details class="faq-item">
-                  <summary class="faq-question">What is the typical turnaround timeline for 3D renderings?</summary>
-                  <div class="faq-answer">
-                    <p>Initial draft angles and camera setups are delivered within 3 to 5 business days. Final high-resolution 4K photorealistic renders and cinematic walkthrough reels are delivered within 7 to 10 business days following plan approval.</p>
-                  </div>
-                </details>
-                <details class="faq-item">
-                  <summary class="faq-question">Where are your registered offices and design hubs?</summary>
-                  <div class="faq-answer">
-                    <p>Our registered studio is located in Tennur, Trichy, Tamil Nadu (620017) and our design innovation hub is at Hustlehub Tech Park, HSR Layout, Sector 2, Bangalore, Karnataka (560102).</p>
-                  </div>
-                </details>
-              </div>
             </div>
           </section>
         </div>

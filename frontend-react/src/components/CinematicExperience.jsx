@@ -1,9 +1,4 @@
 import { useState, useRef, useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function CinematicExperience({ children }) {
   const container = useRef();
@@ -19,6 +14,7 @@ export default function CinematicExperience({ children }) {
     if (!video) return;
 
     let hlsInstance = null;
+    let engineStarted = false;
     const hlsSource = '/hero-stream/master.m3u8';
 
     // Loop handler for HLS VOD playlist end
@@ -30,14 +26,14 @@ export default function CinematicExperience({ children }) {
 
     // Scroll-to-top playback resurrection: always ensure video is playing when at hero
     const handleScroll = () => {
-      if (window.scrollY < 400 && video.paused) {
+      if (window.scrollY < 400 && video.paused && engineStarted) {
         video.play().catch(() => {});
       }
     };
 
     // Tab visibility recovery
     const handleVisibility = () => {
-      if (document.visibilityState === 'visible' && window.scrollY < 600) {
+      if (document.visibilityState === 'visible' && window.scrollY < 600 && engineStarted) {
         video.play().catch(() => {});
       }
     };
@@ -46,7 +42,9 @@ export default function CinematicExperience({ children }) {
     document.addEventListener('visibilitychange', handleVisibility);
 
     const startHlsEngine = () => {
-      if (!video) return;
+      if (engineStarted || !video) return;
+      engineStarted = true;
+
       if (video.canPlayType('application/vnd.apple.mpegurl')) {
         // Native Apple HLS hardware pipeline (Safari on iOS & macOS)
         video.src = hlsSource;
@@ -57,9 +55,11 @@ export default function CinematicExperience({ children }) {
           if (Hls.isSupported()) {
             hlsInstance = new Hls({
               capLevelToPlayerSize: true, // Automatically select 720p or 1080p based on screen bounds
-              maxBufferLength: 6,         // Strict memory guard: buffer at most 2 segments (6s)
-              maxMaxBufferLength: 9,
+              maxBufferLength: 4,         // Strict memory guard: buffer at most 1-2 segments (4s)
+              maxMaxBufferLength: 6,
+              maxBufferSize: 2 * 1024 * 1024,
               enableWorker: true,
+              lowLatencyMode: false,
             });
             hlsInstance.loadSource(hlsSource);
             hlsInstance.attachMedia(video);
@@ -81,18 +81,20 @@ export default function CinematicExperience({ children }) {
       }
     };
 
-    // Yield HLS loading to browser idle time so initial React mount incurs 0ms TBT
-    let hlsTimer = null;
-    let hlsIdle = null;
-    if ('requestIdleCallback' in window) {
-      hlsIdle = window.requestIdleCallback(startHlsEngine, { timeout: 400 });
-    } else {
-      hlsTimer = setTimeout(startHlsEngine, 100);
-    }
+    // User intent triggers: Start video immediately upon first mousemove, touch, scroll, or keydown
+    const userIntentEvents = ['mousemove', 'scroll', 'touchstart', 'pointerdown', 'wheel', 'keydown'];
+    const handleUserIntent = () => {
+      userIntentEvents.forEach(evt => window.removeEventListener(evt, handleUserIntent));
+      startHlsEngine();
+    };
+    userIntentEvents.forEach(evt => window.addEventListener(evt, handleUserIntent, { passive: true, once: true }));
+
+    // Gentle 2.5s fallback so passive clients still get automatic playback without blocking initial LCP/TTI
+    const fallbackTimer = setTimeout(startHlsEngine, 2500);
 
     return () => {
-      if (hlsIdle && 'cancelIdleCallback' in window) window.cancelIdleCallback(hlsIdle);
-      if (hlsTimer) clearTimeout(hlsTimer);
+      clearTimeout(fallbackTimer);
+      userIntentEvents.forEach(evt => window.removeEventListener(evt, handleUserIntent));
       video.removeEventListener('ended', handleEnded);
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('visibilitychange', handleVisibility);
@@ -102,14 +104,31 @@ export default function CinematicExperience({ children }) {
     };
   }, []);
 
+  // Native rAF audio fader (Zero external bundle dependency)
+  const fadeAudio = (targetVol, durationMs, onDone) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    const startVol = audio.volume;
+    const startTime = performance.now();
+    const step = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / durationMs, 1);
+      audio.volume = startVol + (targetVol - startVol) * progress;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else if (onDone) {
+        onDone();
+      }
+    };
+    requestAnimationFrame(step);
+  };
+
   // Toggle ambient audio
   const toggleAudio = () => {
     if (!audioRef.current) return;
     if (isPlayingAudio) {
-      gsap.to(audioRef.current, {
-        volume: 0,
-        duration: 0.8,
-        onComplete: () => {
+      fadeAudio(0, 800, () => {
+        if (audioRef.current) {
           audioRef.current.pause();
           setIsPlayingAudio(false);
         }
@@ -124,7 +143,7 @@ export default function CinematicExperience({ children }) {
       audioRef.current.volume = 0;
       audioRef.current.play().then(() => {
         setIsPlayingAudio(true);
-        gsap.to(audioRef.current, { volume: 0.75, duration: 1.2 });
+        fadeAudio(0.75, 1200);
       }).catch(err => {
         console.warn('Audio play error:', err);
       });
@@ -152,26 +171,32 @@ export default function CinematicExperience({ children }) {
     }
   }, [showFullModal]);
 
-  useGSAP(() => {
-    // Cinematic scroll dimmer: dims video and poster as user explores content
-    gsap.to('.cinematic-video-element, .cinematic-poster-element', {
-      scrollTrigger: {
-        trigger: '.cinematic-track',
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: true,
-        onLeaveBack: () => {
-          // Guaranteed instant playback restart when scrolling back to the top
-          if (videoRef.current && videoRef.current.paused) {
-            videoRef.current.play().catch(() => {});
-          }
-        }
-      },
-      opacity: 0.25,
-      filter: 'blur(8px)',
-      scale: 1.05
-    });
-  }, { scope: container });
+  // High-performance passive scroll dimmer (Zero-TBT main-thread native scroll listener)
+  useEffect(() => {
+    const handleScrollDim = () => {
+      const scrollY = window.scrollY;
+      const viewportH = window.innerHeight;
+      const progress = Math.min(scrollY / (viewportH * 1.4), 1);
+      const opacity = Math.max(1 - progress * 0.75, 0.25);
+      const blur = progress * 8;
+      const scale = 1 + progress * 0.05;
+
+      const elements = document.querySelectorAll('.cinematic-video-element, .cinematic-poster-element');
+      elements.forEach((el) => {
+        el.style.opacity = opacity;
+        el.style.filter = blur > 0.5 ? `blur(${blur}px)` : 'none';
+        el.style.transform = `scale(${scale})`;
+      });
+
+      // Guaranteed instant playback restart when scrolling back to the top
+      if (scrollY < 400 && videoRef.current && videoRef.current.paused) {
+        videoRef.current.play().catch(() => {});
+      }
+    };
+
+    window.addEventListener('scroll', handleScrollDim, { passive: true });
+    return () => window.removeEventListener('scroll', handleScrollDim);
+  }, []);
 
   return (
     <div ref={container} className="cinematic-wrapper">
@@ -194,17 +219,14 @@ export default function CinematicExperience({ children }) {
         {/* Layer 2: Adaptive HLS video fading smoothly over poster once decoded */}
         <video
           ref={videoRef}
-          className="cinematic-video-element"
+          className={`cinematic-video-element ${videoLoaded ? 'is-loaded' : ''}`}
           autoPlay
           loop
           muted
           playsInline
           webkit-playsinline="true"
           onTimeUpdate={handleTimeUpdate}
-          onPlaying={() => {
-            setVideoLoaded(true);
-            gsap.to(videoRef.current, { opacity: 0.96, duration: 0.5, ease: 'power2.out' });
-          }}
+          onPlaying={() => setVideoLoaded(true)}
         />
         <div className="cinematic-overlay" />
       </div>

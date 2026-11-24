@@ -1,14 +1,9 @@
 import { useRef, useState, useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
 import content from '../data/site_content.json';
 import { projects } from '../data/projects';
 import { Link } from 'react-router-dom';
 import CinematicExperience from '../components/CinematicExperience';
 import PanoramaViewer from '../components/PanoramaViewer';
-
-gsap.registerPlugin(ScrollTrigger);
 
 // Viewport-gated 360° Virtual Tour (mounts iframe only within 300px of viewport)
 function LazyPanoramaViewer() {
@@ -48,9 +43,16 @@ export default function Home() {
     let triggers = [];
     let isInitialized = false;
 
-    const initScrollTriggers = () => {
+    const initScrollTriggers = async () => {
       if (isInitialized) return;
       isInitialized = true;
+
+      // Dynamically load GSAP only during idle or on first user scroll (Zero initial TBT)
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import('gsap'),
+        import('gsap/ScrollTrigger')
+      ]);
+      gsap.registerPlugin(ScrollTrigger);
 
       // Register ScrollTriggers in an unblocked idle task
       const elements = gsap.utils.toArray('.cine-reveal');
@@ -227,9 +229,12 @@ export default function Home() {
                 <Link key={p.id} to={`/project/${p.id}`} className="featured-card cine-reveal">
                   <div className="featured-image-wrap">
                     <img 
-                      src={p.thumbnail} 
+                      src={p.cardThumbnail || p.thumbnail} 
                       alt={p.title} 
+                      width="800"
+                      height="533"
                       loading="lazy" 
+                      decoding="async"
                       style={{ objectPosition: p.cardPosition || p.heroPosition || 'center 50%' }}
                     />
                     <span className="featured-category">
