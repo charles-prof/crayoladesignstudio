@@ -171,6 +171,8 @@ export default function CinematicExperience({ children }) {
           src="/hero-poster.webp"
           alt="Crayola Design Studio Architectural Walkthrough"
           className="cinematic-poster-element"
+          width="1920"
+          height="1080"
           fetchpriority="high"
           decoding="async"
         />

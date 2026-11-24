@@ -75,7 +75,11 @@ export default function WhatsAppWidget() {
                 <img 
                   src="/logo.png" 
                   alt="Crayola Design Studio" 
-                  className="cds-wa-avatar" 
+                  className="cds-wa-avatar"
+                  width="419"
+                  height="295"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span className="cds-wa-status-badge" title="Active on WhatsApp" />
               </div>

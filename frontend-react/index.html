@@ -33,6 +33,184 @@
     <link rel="preload" href="/fonts/plus-jakarta-sans-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="/hero-poster.webp" fetchpriority="high" type="image/webp" />
+    <link rel="preload" as="image" href="/logo.png" type="image/png" />
+
+    <!-- Inlined Critical CSS for Sub-1s FCP / Instant Visual Paint (Zero-FOUC) -->
+    <style id="critical-css">
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #0e0e0e;
+        color: #ffffff;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      #root {
+        min-height: 100vh;
+        background-color: #0e0e0e;
+      }
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.1rem clamp(1.5rem, 5vw, 4.5rem);
+        background: transparent;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .logo a {
+        display: flex;
+        align-items: center;
+      }
+      .logo img {
+        height: 42px;
+        width: auto;
+        aspect-ratio: 419 / 295;
+        display: block;
+        flex-shrink: 0;
+        filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35));
+      }
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        align-items: center;
+      }
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .nav-links a.active {
+        color: #F5A800;
+      }
+      .header-wa-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.38rem 0.85rem;
+        background: rgba(37, 211, 102, 0.12);
+        border: 1px solid rgba(37, 211, 102, 0.35);
+        border-radius: 9999px;
+        color: #25D366 !important;
+        font-size: 0.72rem !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.06em !important;
+      }
+      .header-wa-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: #25D366;
+      }
+      .cinematic-wrapper {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        background: #0a0a0a;
+        overflow: hidden;
+      }
+      .cinematic-bg {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        background: #0a0a0a;
+        overflow: hidden;
+      }
+      .cinematic-poster-element {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+        display: block;
+      }
+      .cinematic-video-element {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 2;
+        opacity: 0;
+      }
+      .cinematic-overlay {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at center, rgba(14,14,14,0.35) 0%, rgba(14,14,14,0.7) 100%), linear-gradient(180deg, rgba(14,14,14,0.4) 0%, rgba(14,14,14,0.1) 40%, rgba(14,14,14,0.6) 80%, #0e0e0e 100%);
+        z-index: 3;
+        pointer-events: none;
+      }
+      .cinematic-controls {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 30;
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+      }
+      .control-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: rgba(14,14,14,0.65);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 9999px;
+        backdrop-filter: blur(12px);
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+      }
+      .control-pill.tour-pill {
+        background: rgba(245, 168, 0, 0.15);
+        border-color: rgba(245, 168, 0, 0.4);
+        color: #F5A800;
+      }
+      .immersive-banner-section {
+        height: 100vh;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 3.5rem;
+        position: relative;
+        z-index: 10;
+      }
+      .banner-scroll-indicator {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.4rem;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.75);
+        font-family: 'Space Mono', monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        cursor: pointer;
+      }
+      @media (max-width: 900px) {
+        .nav-links.desktop-nav { display: none; }
+      }
+    </style>
 
     <!-- Open Graph / WhatsApp / Facebook / LinkedIn / iMessage -->
     <meta property="og:type" content="website" />
@@ -169,7 +347,47 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <header class="site-header" id="site-header">
+        <div class="logo">
+          <a href="/"><img src="/logo.png" alt="Crayola Design Studio" width="419" height="295" fetchpriority="high" /></a>
+        </div>
+        <nav class="nav-links desktop-nav">
+          <a href="/" class="active">Home</a>
+          <a href="/portfolio">Work</a>
+          <a href="/services">Services</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="https://wa.me/919566372132" class="header-wa-pill" target="_blank" rel="noreferrer">
+            <span class="header-wa-dot"></span>
+            <span class="header-wa-text">WhatsApp</span>
+          </a>
+        </nav>
+      </header>
+      <div class="cinematic-wrapper">
+        <div class="cinematic-bg">
+          <img src="/hero-poster.webp" alt="Crayola Design Studio Architectural Walkthrough" class="cinematic-poster-element" width="1920" height="1080" fetchpriority="high" />
+          <div class="cinematic-overlay"></div>
+        </div>
+        <div class="cinematic-controls">
+          <button class="control-pill" aria-label="Toggle ambient architectural sound">
+            <span class="pill-text">SOUND OFF</span>
+          </button>
+          <button class="control-pill tour-pill" aria-label="Watch full 3D architectural walkthrough">
+            <span class="play-icon">▶</span>
+            <span class="pill-text">WATCH FULL 3D TOUR</span>
+          </button>
+        </div>
+        <div class="page-wrapper" style="background: transparent;">
+          <section class="cinematic-section immersive-banner-section">
+            <button type="button" class="banner-scroll-indicator" aria-label="Scroll down to explore">
+              <span class="scroll-indicator-text">EXPLORE</span>
+              <span class="scroll-indicator-arrow">↓</span>
+            </button>
+          </section>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
