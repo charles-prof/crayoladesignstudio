@@ -57,10 +57,11 @@ export default function Layout() {
         <div className="logo">
           <NavLink to="/" onClick={closeMobileMenu}>
             <img 
-              src={isSolidHeader || isScrolled ? "/logo-dark.png" : "/logo.png"} 
+              src={isSolidHeader || isScrolled ? "/logo-dark.webp" : "/logo.webp"} 
               alt="Crayola Design Studio"
-              width="419"
-              height="295"
+              width="204"
+              height="144"
+              fetchpriority="high"
             />
           </NavLink>
         </div>
@@ -180,7 +181,7 @@ export default function Layout() {
         <div className="footer-main-row">
           <div className="footer-logo">
             <NavLink to="/">
-              <img src="/logo.png" alt="Crayola Design Studio" width="419" height="295" loading="lazy" decoding="async" />
+              <img src="/logo.webp" alt="Crayola Design Studio" width="204" height="144" loading="lazy" decoding="async" />
             </NavLink>
           </div>
           

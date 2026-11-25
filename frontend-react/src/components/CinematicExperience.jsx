@@ -228,6 +228,8 @@ export default function CinematicExperience({ children }) {
         {/* Layer 1: Pristine WebP poster rendered at 0.0s for instant sub-1.5s LCP (eliminates black screen) */}
         <img
           src="/hero-poster.webp"
+          srcSet="/hero-poster-mobile.webp 960w, /hero-poster.webp 1920w"
+          sizes="100vw"
           alt="Crayola Design Studio Architectural Walkthrough"
           className="cinematic-poster-element"
           width="1920"

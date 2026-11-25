@@ -54,12 +54,13 @@ export default function Home() {
       ]);
       gsap.registerPlugin(ScrollTrigger);
 
-      // Register ScrollTriggers in an unblocked idle task
+      // Batch geometry reads BEFORE GSAP DOM writes to prevent forced reflows
       const elements = gsap.utils.toArray('.cine-reveal');
-      elements.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.9) {
-          // If in or near initial viewport, reveal smoothly without heavy ScrollTrigger observer
+      const vhThreshold = window.innerHeight * 0.9;
+      const measured = elements.map((el) => ({ el, top: el.getBoundingClientRect().top }));
+
+      measured.forEach(({ el, top }) => {
+        if (top < vhThreshold) {
           gsap.to(el, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' });
         } else {
           gsap.set(el, { opacity: 0, y: 40 });
@@ -74,31 +75,24 @@ export default function Home() {
       });
     };
 
-    // Eagerly flush on first user scroll so no reveal animation is missed
+    // Load GSAP + ScrollTrigger strictly on scroll/navigation intent (zero forced reflow or initial critical path bloat)
+    const scrollIntentEvents = ['scroll', 'wheel', 'touchmove'];
     const handleFirstScroll = () => {
       initScrollTriggers();
-      window.removeEventListener('scroll', handleFirstScroll);
+      scrollIntentEvents.forEach((evt) => window.removeEventListener(evt, handleFirstScroll));
+      window.removeEventListener('keydown', handleKeyScroll);
     };
-    window.addEventListener('scroll', handleFirstScroll, { passive: true, once: true });
-
-    // Yield execution to browser idle time or first scroll to ensure 0ms TBT during mount
-    let idleHandle = null;
-    let timerHandle = null;
-
-    if ('requestIdleCallback' in window) {
-      idleHandle = window.requestIdleCallback(initScrollTriggers, { timeout: 3500 });
-    } else {
-      timerHandle = setTimeout(initScrollTriggers, 3000);
-    }
+    const handleKeyScroll = (e) => {
+      if (['ArrowDown', 'PageDown', 'Space', ' ', 'End'].includes(e.key)) {
+        handleFirstScroll();
+      }
+    };
+    scrollIntentEvents.forEach((evt) => window.addEventListener(evt, handleFirstScroll, { passive: true, once: true }));
+    window.addEventListener('keydown', handleKeyScroll, { passive: true });
 
     return () => {
-      window.removeEventListener('scroll', handleFirstScroll);
-      if (idleHandle && 'cancelIdleCallback' in window) {
-        window.cancelIdleCallback(idleHandle);
-      }
-      if (timerHandle) {
-        clearTimeout(timerHandle);
-      }
+      scrollIntentEvents.forEach((evt) => window.removeEventListener(evt, handleFirstScroll));
+      window.removeEventListener('keydown', handleKeyScroll);
       triggers.forEach((st) => st.kill());
     };
   }, []);

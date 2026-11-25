@@ -73,11 +73,11 @@ export default function WhatsAppWidget() {
             <div className="cds-wa-card-brand">
               <div className="cds-wa-avatar-wrap">
                 <img 
-                  src="/logo.png" 
+                  src="/logo.webp" 
                   alt="Crayola Design Studio" 
                   className="cds-wa-avatar"
-                  width="419"
-                  height="295"
+                  width="204"
+                  height="144"
                   loading="lazy"
                   decoding="async"
                 />

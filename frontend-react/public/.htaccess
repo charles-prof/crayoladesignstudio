@@ -39,6 +39,7 @@ DirectoryIndex index.html
   AddType video/mp4 .mp4
   AddType image/webp .webp
   AddType font/woff2 .woff2
+  AddType application/json .json
   AddType application/vnd.apple.mpegurl .m3u8
   AddType video/mp2t .ts
 </IfModule>
@@ -97,10 +98,11 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteBase /
 
-  # Allow Let's Encrypt / Plesk SSL ACME renewal
+  # Allow Let's Encrypt / Plesk SSL ACME renewal & Agentic Resource Discovery manifest
   RewriteRule ^\.well-known/acme-challenge - [L]
+  RewriteRule ^\.well-known/ard\.json$ - [L]
 
-  # Block hidden files and directories (except ACME)
+  # Block hidden files and directories (except ACME & ARD)
   RewriteCond %{SCRIPT_FILENAME} -d [OR]
   RewriteCond %{SCRIPT_FILENAME} -f
   RewriteRule (^|/)\. - [F]

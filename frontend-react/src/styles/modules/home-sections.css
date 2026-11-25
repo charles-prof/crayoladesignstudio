@@ -153,7 +153,7 @@
 .service-teaser-item h3 {
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 2.5vw, 2.4rem);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   margin-bottom: 1rem;

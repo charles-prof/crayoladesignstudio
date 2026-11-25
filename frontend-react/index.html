@@ -27,11 +27,15 @@
     <meta name="keywords" content="Architectural Visualization, 3D Rendering, Interior Design, Luxury Villa, Township Masterplan, 3D Walkthrough, Bangalore, Trichy, Crayola Design Studio" />
     <meta name="author" content="Crayola Design Studio" />
     <link rel="canonical" href="https://crayoladesignstudio.com/" />
+    <link rel="ard" href="/.well-known/ard.json" type="application/json" />
 
     <!-- Critical Typography & LCP Preloading (100% Self-Hosted Zero-FOUC Pipeline) -->
     <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" as="image" href="/hero-poster.webp" fetchpriority="high" type="image/webp" />
+    <link rel="preload" href="/fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="/logo.webp" fetchpriority="high" type="image/webp" />
+    <link rel="preload" as="image" href="/hero-poster.webp" imagesrcset="/hero-poster-mobile.webp 960w, /hero-poster.webp 1920w" imagesizes="100vw" fetchpriority="high" type="image/webp" />
 
     <!-- Inlined Critical CSS for Sub-1s FCP / Instant Visual Paint (Zero-FOUC) -->
     <style id="critical-css">
@@ -251,7 +255,7 @@
       .hero-headline {
         font-family: 'Space Grotesk', system-ui, sans-serif;
         font-size: clamp(2.5rem, 6vw, 5.5rem);
-        font-weight: 700;
+        font-weight: 400;
         line-height: 1.02;
         letter-spacing: -0.02em;
         color: #fff;
@@ -490,7 +494,7 @@
       <!-- Site Header -->
       <header class="site-header" id="site-header">
         <div class="logo">
-          <a href="/"><img src="/logo.png" alt="Crayola Design Studio" width="419" height="295" /></a>
+          <a href="/"><img src="/logo.webp" alt="Crayola Design Studio" width="204" height="144" fetchpriority="high" /></a>
         </div>
         <nav class="nav-links desktop-nav">
           <a href="/" class="active">Home</a>
@@ -508,7 +512,7 @@
       <!-- Cinematic Background & Reels -->
       <div class="cinematic-wrapper">
         <div class="cinematic-bg">
-          <img src="/hero-poster.webp" alt="Crayola Design Studio Architectural Walkthrough" class="cinematic-poster-element" width="1920" height="1080" fetchpriority="high" />
+          <img src="/hero-poster.webp" srcset="/hero-poster-mobile.webp 960w, /hero-poster.webp 1920w" sizes="100vw" alt="Crayola Design Studio Architectural Walkthrough" class="cinematic-poster-element" width="1920" height="1080" fetchpriority="high" />
           <div class="cinematic-overlay"></div>
         </div>
         <div class="cinematic-controls">
@@ -563,7 +567,7 @@
       <footer class="site-footer">
         <div class="footer-main-row">
           <div class="footer-logo">
-            <a href="/"><img src="/logo.png" alt="Crayola Design Studio" width="419" height="295" loading="lazy" decoding="async" /></a>
+            <a href="/"><img src="/logo.webp" alt="Crayola Design Studio" width="204" height="144" loading="lazy" decoding="async" /></a>
           </div>
           <div class="footer-contact-block">
             <span class="footer-contact-title">DIRECT INQUIRIES</span>

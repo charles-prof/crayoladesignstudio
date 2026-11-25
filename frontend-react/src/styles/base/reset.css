@@ -3,7 +3,7 @@
 html { scroll-behavior: auto; } /* GSAP controls scroll */
 body {
   font-family: var(--font-body);
-  font-weight: 300;
+  font-weight: 400;
   background: var(--bg);
   color: var(--fg);
   -webkit-font-smoothing: antialiased;

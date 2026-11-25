@@ -1,7 +1,7 @@
 /* ---- Footer ---- */
 .site-footer {
   background: var(--fg);
-  color: rgba(255,255,255,0.5);
+  color: rgba(255,255,255,0.72);
   padding: clamp(3.5rem, 5vw, 5rem) clamp(1.5rem, 5vw, 4.5rem);
   display: flex;
   flex-direction: column;
@@ -48,11 +48,11 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #F5A800;
-  font-weight: 600;
+  font-weight: 700;
 }
 .footer-office-name {
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 700;
   color: #FFFFFF;
   margin: 0;
 }
@@ -111,7 +111,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.72);
   margin-bottom: 0.25rem;
 }
 .footer-wa-link {
@@ -121,7 +121,7 @@
   color: #25D366;
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-decoration: none;
   transition: color 0.2s;
@@ -149,7 +149,7 @@
 }
 .footer-crafted,
 .footer-copyright {
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.68);
   font-size: 0.7rem;
   margin: 0;
 }
@@ -158,7 +158,7 @@
   margin-bottom: 0.35rem;
 }
 .footer-crafted a {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: underline;
   text-underline-offset: 2px;
   transition: color 0.2s ease;
