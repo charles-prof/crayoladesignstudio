@@ -53,13 +53,13 @@
         position: fixed;
         top: 0;
         left: 0;
-        width: 100%;
-        z-index: 100;
+        right: 0;
+        z-index: 1000;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 1.1rem clamp(1.5rem, 5vw, 4.5rem);
-        background: transparent;
+        padding: 1.4rem clamp(1.5rem, 5vw, 4.5rem);
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.3) 65%, transparent 100%);
       }
       .logo {
         display: flex;
@@ -69,6 +69,8 @@
       .logo a {
         display: flex;
         align-items: center;
+        color: transparent;
+        text-decoration: none;
       }
       .logo img {
         height: 42px;
@@ -76,6 +78,7 @@
         aspect-ratio: 419 / 295;
         display: block;
         flex-shrink: 0;
+        color: transparent;
         filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35));
       }
       .nav-links {
@@ -84,11 +87,12 @@
         align-items: center;
       }
       .nav-links a {
-        color: rgba(255, 255, 255, 0.85);
+        font-family: 'Space Mono', monospace;
+        color: rgba(255, 255, 255, 0.95);
         text-decoration: none;
-        font-size: 0.82rem;
-        font-weight: 500;
-        letter-spacing: 0.05em;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
         text-transform: uppercase;
       }
       .nav-links a.active {
@@ -137,6 +141,7 @@
         object-fit: cover;
         z-index: 1;
         display: block;
+        color: transparent;
       }
       .cinematic-video-element {
         position: absolute;
@@ -150,15 +155,16 @@
       .cinematic-overlay {
         position: absolute;
         inset: 0;
-        background: radial-gradient(circle at center, rgba(14,14,14,0.35) 0%, rgba(14,14,14,0.7) 100%), linear-gradient(180deg, rgba(14,14,14,0.4) 0%, rgba(14,14,14,0.1) 40%, rgba(14,14,14,0.6) 80%, #0e0e0e 100%);
+        background: radial-gradient(circle at center, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.52) 100%);
         z-index: 3;
         pointer-events: none;
       }
       .cinematic-controls {
         position: fixed;
         bottom: 2rem;
-        right: 2rem;
-        z-index: 30;
+        left: 2rem;
+        right: auto;
+        z-index: 900;
         display: flex;
         gap: 0.75rem;
         align-items: center;
@@ -166,16 +172,18 @@
       .control-pill {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.5rem 1rem;
-        background: rgba(14,14,14,0.65);
-        border: 1px solid rgba(255,255,255,0.12);
-        border-radius: 9999px;
+        gap: 0.6rem;
+        padding: 0.7rem 1.4rem;
+        background: rgba(18, 18, 18, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 999px;
         backdrop-filter: blur(12px);
         color: #fff;
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 0.05em;
+        font-family: 'Space Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
         cursor: pointer;
       }
       .control-pill.tour-pill {

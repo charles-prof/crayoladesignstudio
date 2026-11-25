@@ -4,6 +4,7 @@ export default function CinematicExperience({ children }) {
   const container = useRef();
   const videoRef = useRef();
   const audioRef = useRef();
+  const fadeRafRef = useRef(null);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [showFullModal, setShowFullModal] = useState(false);
   const [videoLoaded, setVideoLoaded] = useState(false);
@@ -104,28 +105,35 @@ export default function CinematicExperience({ children }) {
     };
   }, []);
 
-  // Native rAF audio fader (Zero external bundle dependency)
+  // Clamped native rAF audio fader (prevents Firefox IndexSizeError when rAF now < startTime)
   const fadeAudio = (targetVol, durationMs, onDone) => {
     const audio = audioRef.current;
     if (!audio) return;
-    const startVol = audio.volume;
+    if (fadeRafRef.current) {
+      cancelAnimationFrame(fadeRafRef.current);
+      fadeRafRef.current = null;
+    }
+    const startVol = Math.max(0, Math.min(1, Number.isFinite(audio.volume) ? audio.volume : 0));
+    const clampedTarget = Math.max(0, Math.min(1, targetVol));
     const startTime = performance.now();
     const step = (now) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / durationMs, 1);
-      audio.volume = startVol + (targetVol - startVol) * progress;
+      const elapsed = Math.max(0, now - startTime);
+      const progress = Math.max(0, Math.min(elapsed / durationMs, 1));
+      audio.volume = Math.max(0, Math.min(1, startVol + (clampedTarget - startVol) * progress));
       if (progress < 1) {
-        requestAnimationFrame(step);
-      } else if (onDone) {
-        onDone();
+        fadeRafRef.current = requestAnimationFrame(step);
+      } else {
+        fadeRafRef.current = null;
+        if (onDone) onDone();
       }
     };
-    requestAnimationFrame(step);
+    fadeRafRef.current = requestAnimationFrame(step);
   };
 
   // Toggle ambient audio
   const toggleAudio = () => {
-    if (!audioRef.current) return;
+    const audio = audioRef.current;
+    if (!audio) return;
     if (isPlayingAudio) {
       fadeAudio(0, 800, () => {
         if (audioRef.current) {
@@ -134,14 +142,13 @@ export default function CinematicExperience({ children }) {
         }
       });
     } else {
-      // Sync audio position to video playback position
-      if (videoRef.current && audioRef.current) {
-        try {
-          audioRef.current.currentTime = videoRef.current.currentTime;
-        } catch (_) {}
-      }
-      audioRef.current.volume = 0;
-      audioRef.current.play().then(() => {
+      audio.volume = 0;
+      audio.play().then(() => {
+        if (videoRef.current && Number.isFinite(audio.duration) && audio.duration > 0) {
+          try {
+            audio.currentTime = videoRef.current.currentTime % audio.duration;
+          } catch (_) {}
+        }
         setIsPlayingAudio(true);
         fadeAudio(0.75, 1200);
       }).catch(err => {
@@ -152,11 +159,14 @@ export default function CinematicExperience({ children }) {
 
   // Re-sync ambient audio if video loops or seeks
   const handleTimeUpdate = () => {
-    if (isPlayingAudio && audioRef.current && videoRef.current) {
-      const diff = Math.abs(audioRef.current.currentTime - videoRef.current.currentTime);
+    const audio = audioRef.current;
+    const video = videoRef.current;
+    if (isPlayingAudio && audio && video && audio.readyState >= 2 && Number.isFinite(audio.duration) && audio.duration > 0) {
+      const targetTime = video.currentTime % audio.duration;
+      const diff = Math.abs(audio.currentTime - targetTime);
       if (diff > 0.5) {
         try {
-          audioRef.current.currentTime = videoRef.current.currentTime;
+          audio.currentTime = targetTime;
         } catch (_) {}
       }
     }
@@ -181,12 +191,19 @@ export default function CinematicExperience({ children }) {
       const blur = progress * 8;
       const scale = 1 + progress * 0.05;
 
-      const elements = document.querySelectorAll('.cinematic-video-element, .cinematic-poster-element');
-      elements.forEach((el) => {
-        el.style.opacity = opacity;
-        el.style.filter = blur > 0.5 ? `blur(${blur}px)` : 'none';
-        el.style.transform = `scale(${scale})`;
-      });
+      const posterEl = document.querySelector('.cinematic-poster-element');
+      if (posterEl) {
+        posterEl.style.opacity = opacity;
+        posterEl.style.filter = blur > 0.5 ? `blur(${blur}px)` : 'none';
+        posterEl.style.transform = `scale(${scale})`;
+      }
+
+      const videoEl = document.querySelector('.cinematic-video-element');
+      if (videoEl) {
+        videoEl.style.opacity = videoEl.classList.contains('is-loaded') ? opacity : '';
+        videoEl.style.filter = blur > 0.5 ? `blur(${blur}px)` : 'none';
+        videoEl.style.transform = `scale(${scale})`;
+      }
 
       // Guaranteed instant playback restart when scrolling back to the top
       if (scrollY < 400 && videoRef.current && videoRef.current.paused) {
@@ -195,7 +212,10 @@ export default function CinematicExperience({ children }) {
     };
 
     window.addEventListener('scroll', handleScrollDim, { passive: true });
-    return () => window.removeEventListener('scroll', handleScrollDim);
+    return () => {
+      window.removeEventListener('scroll', handleScrollDim);
+      if (fadeRafRef.current) cancelAnimationFrame(fadeRafRef.current);
+    };
   }, []);
 
   return (
