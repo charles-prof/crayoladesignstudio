@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && npm run compress",
-    "compress": "find dist -type f \\( -name \"*.js\" -o -name \"*.css\" -o -name \"*.html\" -o -name \"*.svg\" -o -name \"*.json\" -o -name \"*.m3u8\" \\) -exec gzip -k -9 -f {} +",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "devDependencies": {
