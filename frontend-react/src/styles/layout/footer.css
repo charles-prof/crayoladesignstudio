@@ -1,5 +1,7 @@
 /* ---- Footer ---- */
 .site-footer {
+  position: relative;
+  z-index: 6;
   background: var(--fg);
   color: rgba(255,255,255,0.72);
   padding: clamp(3.5rem, 5vw, 5rem) clamp(1.5rem, 5vw, 4.5rem);
