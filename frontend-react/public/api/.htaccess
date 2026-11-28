@@ -1,0 +1,19 @@
+# Allow ONLY the read-only sales-intel.php PostHog analytics proxy inside /api/
+<Files "sales-intel.php">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Allow from all
+  </IfModule>
+  <IfModule mod_php.c>
+    php_flag engine on
+  </IfModule>
+  <IfModule mod_php7.c>
+    php_flag engine on
+  </IfModule>
+  <IfModule mod_php8.c>
+    php_flag engine on
+  </IfModule>
+</Files>

@@ -2,6 +2,7 @@
 wp-admin/
 wp-includes/
 *.php
+!frontend-react/public/api/sales-intel.php
 wp-config.php
 wp-config-sample.php
 readme.html
@@ -15,6 +16,8 @@ wp-content/themes/*
 !wp-content/themes/crayola-design/
 
 # Local Dev
+.posthog-secret
+.ftp-secret
 php-conf.d/
 node_modules/
 .DS_Store

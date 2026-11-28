@@ -1,55 +1,84 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { NavLink } from 'react-router-dom';
 
 /**
- * SalesIntelligence — 100% Real-Time Buyer Telemetry & Intent Feed
- * 
- * Zero dummy data:
- * - Listens directly to real browser sessions and PostHog telemetry
- * - Dynamically computes intent score and sales pitch strategy from actual clicks
- * - Provides immediate "Clear Telemetry" reset control
+ * SalesIntelligence — Multi-Visitor Buyer Intent & Hot Zone Dashboard
+ *
+ * Fetches anonymized, aggregated visitor telemetry across 24h / 7d / 30d
+ * from `/api/sales-intel.php` (server-side PostHog Query proxy).
+ * Strictly excludes Session Replay links, raw session IDs, and PII.
  */
+
+function formatRelativeTime(isoString) {
+  if (!isoString) return 'Recently';
+  const diffSec = Math.max(0, Math.floor((Date.now() - new Date(isoString).getTime()) / 1000));
+  if (diffSec < 60) return 'Just now';
+  if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+  if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+  const days = Math.floor(diffSec / 86400);
+  return `${days} day${days > 1 ? 's' : ''} ago`;
+}
+
+function formatDuration(seconds) {
+  if (!seconds || seconds <= 0) return '0s';
+  if (seconds < 60) return `${seconds}s`;
+  const mins = Math.floor(seconds / 60);
+  const rem = seconds % 60;
+  return rem > 0 ? `${mins}m ${rem}s` : `${mins}m`;
+}
+
+function buildLeadCopy(lead) {
+  const topZone = lead.zones?.[0]?.name;
+  const durationLabel = lead.dwellSeconds > 0 ? formatDuration(lead.dwellSeconds) : `${lead.pageviews || 1} pageviews`;
+  const focusSubject = topZone || lead.showcase || 'our architectural portfolio';
+
+  const pitch = topZone
+    ? `Buyer Telemetry (${lead.location}): Inspected ${focusSubject} for ${durationLabel}${lead.viewSwitches > 0 ? ` across ${lead.viewSwitches} angle switches` : ''}${lead.fullscreenCount > 0 ? ' with fullscreen immersion' : ''}. Recommendation: Open the conversation referencing ${focusSubject} finishes, spatial layout, and brochure specifications.`
+    : `Buyer Telemetry (${lead.location}): Explored ${lead.showcase} (${lead.paths?.join(', ') || 'portfolio'}) across ${lead.pageviews || 1} pageview${(lead.pageviews || 1) > 1 ? 's' : ''}. Recommendation: Share the tailored architectural walkthrough and offer a 1-on-1 design consultation for ${lead.showcase}.`;
+
+  const whatsapp = `Hello! Thank you for exploring ${lead.showcase} on Crayola Design Studio. Would you like our team to share detailed layout drawings and project specifications${topZone ? ` for ${topZone}` : ''}?`;
+
+  const crm = `${lead.id} (${lead.location}, ${lead.device}) — Showcase: ${lead.showcase}. Focus: ${focusSubject}. Intent Score: ${lead.score}/100.`;
+
+  return { pitch, whatsapp, crm };
+}
+
 export default function SalesIntelligence() {
-  const [activeShowcase, setActiveShowcase] = useState('rudra'); // 'rudra' | 'workspace'
+  const [days, setDays] = useState(7);
+  const [activeShowcase, setActiveShowcase] = useState('all'); // 'all' | 'rudra' | 'workspace'
   const [copiedId, setCopiedId] = useState(null);
-  const [liveSession, setLiveSession] = useState(null);
-  const [hotzones, setHotzones] = useState({});
+  const [intelData, setIntelData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  // Load real telemetry from storage
-  const loadTelemetry = () => {
+  const fetchIntel = useCallback(async (selectedDays, forceRefresh = false) => {
+    setLoading(true);
+    setErrorMsg('');
     try {
-      const rawSession = localStorage.getItem('cds_live_session');
-      if (rawSession) setLiveSession(JSON.parse(rawSession));
-      else setLiveSession(null);
-
-      const rawHotzones = localStorage.getItem('cds_real_hotzones');
-      if (rawHotzones) setHotzones(JSON.parse(rawHotzones));
-      else setHotzones({});
-    } catch {
-      // Ignore
+      const url = `/api/sales-intel.php?days=${selectedDays}${forceRefresh ? '&refresh=1' : ''}`;
+      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      if (data.error) {
+        throw new Error(data.error);
+      }
+      setIntelData(data);
+    } catch (err) {
+      setErrorMsg(
+        err.message === 'HTTP 404'
+          ? 'Live server proxy unavailable in local dev preview.'
+          : 'Unable to load multi-visitor telemetry right now.'
+      );
+    } finally {
+      setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    loadTelemetry();
-
-    const handleUpdate = (e) => {
-      if (e.detail) setLiveSession(e.detail);
-      try {
-        const rawHotzones = localStorage.getItem('cds_real_hotzones');
-        if (rawHotzones) setHotzones(JSON.parse(rawHotzones));
-      } catch {
-        // Ignore
-      }
-    };
-
-    window.addEventListener('cds:live_session_update', handleUpdate);
-    window.addEventListener('storage', loadTelemetry);
-    return () => {
-      window.removeEventListener('cds:live_session_update', handleUpdate);
-      window.removeEventListener('storage', loadTelemetry);
-    };
-  }, []);
+    fetchIntel(days);
+  }, [days, fetchIntel]);
 
   const handleCopy = (text, id) => {
     navigator.clipboard.writeText(text);
@@ -57,102 +86,24 @@ export default function SalesIntelligence() {
     setTimeout(() => setCopiedId(null), 2500);
   };
 
-  const handleClearSession = () => {
-    try {
-      localStorage.removeItem('cds_live_session');
-      localStorage.removeItem('cds_real_hotzones');
-      localStorage.removeItem('cds_recent_events');
-      setLiveSession(null);
-      setHotzones({});
-    } catch {
-      // Ignore
-    }
-  };
+  const leads = intelData?.leads || [];
+  const rawHotzones = intelData?.hotzones || [];
+  const summary = intelData?.summary || {};
 
-  // Check if real interactions exist in this browser
-  const hasRealSession = Boolean(
-    liveSession && (
-      (liveSession.pinsClicked && liveSession.pinsClicked.length > 0) ||
-      (liveSession.zoneDwells && Object.keys(liveSession.zoneDwells).length > 0) ||
-      liveSession.viewSwitches > 0 ||
-      liveSession.fullscreenCount > 0
-    )
-  );
+  const filteredHotzones = rawHotzones.filter((z) => {
+    if (activeShowcase === 'all') return true;
+    const sc = (z.showcase || '').toLowerCase();
+    return activeShowcase === 'rudra' ? sc.includes('rudra') : !sc.includes('rudra');
+  });
 
-  // Derive dynamic real lead card from actual interactions
-  let realLeadCard = null;
-  if (hasRealSession) {
-    const totalDwellSeconds = Object.values(liveSession.zoneDwells || {}).reduce((acc, s) => acc + s, 0) || 8;
-
-    const sortedZones = Object.entries(liveSession.zoneDwells || {})
-      .sort((a, b) => b[1] - a[1])
-      .map(([name, sec]) => ({
-        name,
-        time: sec >= 60 ? `${Math.floor(sec / 60)}m ${sec % 60}s` : `${sec}s`,
-        pct: Math.min(100, Math.round((sec / totalDwellSeconds) * 100)),
-      }));
-
-    const dwellBars = sortedZones.length > 0
-      ? sortedZones
-      : (liveSession.pinsClicked || []).map((p) => ({
-          name: p.name,
-          time: `${p.count} click${p.count > 1 ? 's' : ''}`,
-          pct: Math.round(100 / (liveSession.pinsClicked.length || 1)),
-        }));
-
-    // Dynamic Intent Score
-    let score = 65;
-    if (liveSession.ttfi && liveSession.ttfi < 3) score += 10;
-    if (liveSession.pinsClicked && liveSession.pinsClicked.length >= 3) score += 15;
-    if (liveSession.viewSwitches >= 2) score += 10;
-    if (liveSession.fullscreenCount >= 1) score += 15;
-    if (totalDwellSeconds > 40) score += 10;
-    score = Math.min(98, score);
-
-    const intent = score >= 85 ? 'high' : (score >= 70 ? 'warm' : 'cool');
-    const topZoneName = sortedZones[0]?.name || liveSession.pinsClicked[0]?.name || 'the master layout';
-    const totalDwellText = totalDwellSeconds >= 60 
-      ? `${Math.floor(totalDwellSeconds / 60)}m ${totalDwellSeconds % 60}s` 
-      : `${totalDwellSeconds}s`;
-
-    const pitch = `Real-time Telemetry: Prospect spent ${totalDwellText} actively inspecting ${topZoneName}${liveSession.viewSwitches > 0 ? ` (switched angles ${liveSession.viewSwitches} times)` : ''}${liveSession.fullscreenCount > 0 ? ' and toggled fullscreen visual immersion' : ''}. Sales Recommendation: Open the call focusing specifically on ${topZoneName} architectural finishes and lifestyle connectivity. Offer to share full-resolution elevation drawings for this specific zone.`;
-
-    const whatsapp = `Hello! Thank you for inspecting the ${liveSession.showcase || 'interactive 3D presentation'} on our site. I noticed you spent time examining ${topZoneName}. We have exclusive high-resolution renders and dimensioned layout plans for this exact space. When would be a great time for a brief 5-minute call?`;
-
-    const crm = `Live Session Lead: Primary interest in ${topZoneName} (${totalDwellText} dwell time, ${liveSession.pinsClicked?.length || 0} pins inspected, ${liveSession.viewSwitches} angle switches). Intent Score: ${score}/100. Pitch ${topZoneName}.`;
-
-    realLeadCard = {
-      id: liveSession.sessionId || 'LEAD-LIVE',
-      location: `Live Session (${liveSession.device || 'Browser'})`,
-      timeAgo: 'Active Just Now',
-      score,
-      intent,
-      stats: {
-        duration: totalDwellText,
-        pins: liveSession.pinsClicked?.length || 0,
-        views: liveSession.viewSwitches || 0,
-        fullscreen: (liveSession.fullscreenCount || 0) > 0,
-        ttfi: liveSession.ttfi ? `${liveSession.ttfi}s` : 'Instant',
-      },
-      dwellBars,
-      pitch,
-      whatsapp,
-      crm,
-    };
-  }
-
-  // Derive Real Hotzones from persistent telemetry
-  const hotzoneEntries = Object.values(hotzones || {});
-  const totalClicksAcrossZones = hotzoneEntries.reduce((acc, z) => acc + (z.clicks || 0), 0) || 1;
-  const sortedHotzones = hotzoneEntries
-    .sort((a, b) => (b.clicks || 0) - (a.clicks || 0))
-    .map((z, idx) => ({
-      rank: `0${idx + 1}`,
-      name: z.name,
-      clicks: z.clicks || 0,
-      dwell: z.dwellSeconds ? `${z.dwellSeconds}s dwell` : 'Inspected',
-      pct: Math.min(100, Math.round(((z.clicks || 1) / totalClicksAcrossZones) * 100)),
-    }));
+  const totalHotzoneClicks = filteredHotzones.reduce((acc, z) => acc + (z.clicks || 0), 0) || 1;
+  const sortedHotzones = filteredHotzones.map((z, idx) => ({
+    rank: `0${idx + 1}`,
+    name: z.name,
+    clicks: z.clicks || 0,
+    dwell: z.dwellSeconds > 0 ? `${formatDuration(z.dwellSeconds)} dwell` : 'Inspected',
+    pct: Math.min(100, Math.round(((z.clicks || 1) / totalHotzoneClicks) * 100)),
+  }));
 
   return (
     <div className="sales-intel-page">
@@ -162,69 +113,89 @@ export default function SalesIntelligence() {
           <div className="intel-badge-row">
             <span className="intel-system-badge">
               <span className="live-indicator" />
-              100% Real-Time Buyer Telemetry
+              Live Multi-Visitor Buyer Telemetry
             </span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+              {[1, 7, 30].map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  className={`showcase-tab-btn ${days === d ? 'active' : ''}`}
+                  onClick={() => setDays(d)}
+                  style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }}
+                >
+                  {d === 1 ? '24 Hours' : `Last ${d} Days`}
+                </button>
+              ))}
               <button
                 type="button"
                 className="reset-session-btn"
-                onClick={handleClearSession}
-                title="Reset all recorded browser telemetry"
+                onClick={() => fetchIntel(days, true)}
+                disabled={loading}
+                title="Refresh multi-visitor telemetry"
                 style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }}
               >
-                Clear Session ↺
+                {loading ? 'Syncing…' : 'Refresh ↻'}
               </button>
-              <a
-                href="https://us.posthog.com/project/758824"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="intel-posthog-link"
-                title="Open Live PostHog Project"
-              >
-                <span>PostHog Cloud (#758824)</span>
-                <span>↗</span>
-              </a>
+              <span className="intel-posthog-link" title="Session Replays and PII are disabled on this public view">
+                <span>Anonymized · Replays Private</span>
+              </span>
             </div>
           </div>
 
           <h1 className="intel-title">Interactive Sales & Buyer Intent Feed</h1>
           <p className="intel-subtitle">
-            Zero dummy data. All metrics, dwell times, and pitch recommendations are computed strictly from real visitor
-            interactions recorded across your 3D architectural showcases.
+            Aggregated real visitor sessions, zone dwell times, and tailored pitch briefs from across your architectural
+            showcases over the selected timeframe. Session recordings remain strictly private.
           </p>
         </header>
 
         {/* Real KPI Cards */}
         <div className="intel-metrics-grid">
           <div className="metric-card">
-            <div className="metric-label">Live Visitor Sessions</div>
-            <div className="metric-value">{hasRealSession ? '1 Active Lead' : '0 Leads'}</div>
-            <div className="metric-hint">{hasRealSession ? 'Real telemetry captured' : 'Awaiting incoming visitors'}</div>
-          </div>
-          <div className="metric-card">
-            <div className="metric-label">Real Dwell Duration</div>
-            <div className="metric-value">{realLeadCard ? realLeadCard.stats.duration : '--'}</div>
-            <div className="metric-hint">{hasRealSession ? 'Active on 3D layout' : 'Awaiting interaction'}</div>
-          </div>
-          <div className="metric-card">
-            <div className="metric-label">Top Real Conversion Amenity</div>
+            <div className="metric-label">Visitor Sessions ({days}d)</div>
             <div className="metric-value">
-              {sortedHotzones.length > 0 ? sortedHotzones[0].name : (hasRealSession ? realLeadCard.dwellBars[0]?.name : '--')}
+              {loading && !intelData ? '…' : `${summary.totalSessions || 0} Visitors`}
             </div>
             <div className="metric-hint">
-              {sortedHotzones.length > 0 ? `${sortedHotzones[0].clicks} real clicks recorded` : 'Awaiting clicks'}
+              {summary.interactiveSessions || 0} with interactive 3D engagement
             </div>
           </div>
           <div className="metric-card">
-            <div className="metric-label">Time-To-First-Click (TTFI)</div>
-            <div className="metric-value">{realLeadCard ? realLeadCard.stats.ttfi : '--'}</div>
-            <div className="metric-hint">{hasRealSession ? 'Intuitive response time' : 'Awaiting first click'}</div>
+            <div className="metric-label">Cumulative 3D Dwell</div>
+            <div className="metric-value">
+              {loading && !intelData ? '…' : formatDuration(summary.totalDwellSeconds || 0)}
+            </div>
+            <div className="metric-hint">Measured across active viewport zones</div>
+          </div>
+          <div className="metric-card">
+            <div className="metric-label">Top Conversion Amenity</div>
+            <div className="metric-value">
+              {summary.topZone || sortedHotzones[0]?.name || '--'}
+            </div>
+            <div className="metric-hint">
+              {summary.topZoneClicks ? `${summary.topZoneClicks} clicks recorded` : 'Awaiting 3D zone clicks'}
+            </div>
+          </div>
+          <div className="metric-card">
+            <div className="metric-label">Avg. First Interaction (TTFI)</div>
+            <div className="metric-value">
+              {summary.avgTtfiSeconds ? `${summary.avgTtfiSeconds}s` : '--'}
+            </div>
+            <div className="metric-hint">Speed to first pin or zone click</div>
           </div>
         </div>
 
         {/* Showcase Switcher Bar */}
         <div className="showcase-selector-bar">
           <div className="showcase-tabs">
+            <button
+              type="button"
+              className={`showcase-tab-btn ${activeShowcase === 'all' ? 'active' : ''}`}
+              onClick={() => setActiveShowcase('all')}
+            >
+              All Showcases
+            </button>
             <button
               type="button"
               className={`showcase-tab-btn ${activeShowcase === 'rudra' ? 'active' : ''}`}
@@ -241,7 +212,7 @@ export default function SalesIntelligence() {
             </button>
           </div>
           <span className="filter-badge">
-            Focus: <strong>{activeShowcase === 'rudra' ? '24-Acre Residential Masterplan' : 'Commercial Interior Workspace'}</strong>
+            Window: <strong>{days === 1 ? 'Last 24 Hours' : `Last ${days} Days`}</strong>
           </span>
         </div>
 
@@ -252,111 +223,138 @@ export default function SalesIntelligence() {
             <div className="intel-column-header">
               <h2 className="intel-column-title">
                 Incoming Buyer Telemetry
-                <span className="counter-pill">{hasRealSession ? '1 live lead' : '0 leads'}</span>
+                <span className="counter-pill">{leads.length} visitor{leads.length === 1 ? '' : 's'}</span>
               </h2>
             </div>
 
-            {/* If NO real session recorded yet: show clean live waiting prompt */}
-            {!hasRealSession ? (
+            {errorMsg && (
+              <div className="live-empty-prompt" style={{ padding: '1.5rem', marginBottom: '1.5rem', textAlign: 'center' }}>
+                <p className="live-prompt-text" style={{ margin: 0 }}>{errorMsg}</p>
+              </div>
+            )}
+
+            {!loading && leads.length === 0 ? (
               <div className="live-empty-prompt" style={{ padding: '2rem 1.5rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <span style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>📡</span>
-                <h3 style={{ fontSize: '1.1rem', margin: '0 0 0.5rem 0', color: '#fff' }}>Awaiting Live Visitor Telemetry</h3>
+                <h3 style={{ fontSize: '1.1rem', margin: '0 0 0.5rem 0', color: '#fff' }}>
+                  No Visitor Sessions in Last {days === 1 ? '24 Hours' : `${days} Days`}
+                </h3>
                 <p className="live-prompt-text" style={{ maxWidth: '480px', marginBottom: '1.25rem', textAlign: 'center' }}>
-                  No interactions recorded yet. Click the button below to open the Rudra Masterplan, click any 2 pins, and return here to see your <strong>real visitor card and dynamic sales pitch</strong> populate instantly!
+                  Try expanding the timeframe to <strong>Last 7 Days</strong> or <strong>Last 30 Days</strong>, or inspect one of the showcases directly.
                 </p>
-                <NavLink to="/project/rudra-township" className="live-prompt-link" style={{ padding: '0.6rem 1.25rem', fontSize: '0.85rem' }}>
-                  Open Rudra Masterplan to Test Live →
+                <NavLink to="/project/rudra" className="live-prompt-link" style={{ padding: '0.6rem 1.25rem', fontSize: '0.85rem' }}>
+                  Open Rudra Masterplan →
                 </NavLink>
               </div>
             ) : (
-              /* REAL LEAD CARD (ONLY SHOWN WHEN REAL CLICKS EXIST) */
               <div className="leads-list">
-                <div className="lead-card real-live-lead">
-                  {/* Lead Header */}
-                  <div className="lead-card-header">
-                    <div className="lead-id-group">
-                      <span className="lead-id">
-                        {realLeadCard.id}
-                        <span className="real-live-badge">
-                          <span className="live-indicator" style={{ width: '6px', height: '6px' }} />
-                          Real Live Telemetry
-                        </span>
-                        <span className={`intent-badge intent-${realLeadCard.intent}`}>
-                          {realLeadCard.intent === 'high' ? '🔥 High Intent' : '⚡ Warm Intent'} ({realLeadCard.score}/100)
-                        </span>
-                      </span>
-                      <span className="lead-meta">{realLeadCard.location} · {realLeadCard.timeAgo}</span>
-                    </div>
+                {leads.map((lead) => {
+                  const copy = buildLeadCopy(lead);
+                  const maxZoneDwell = Math.max(
+                    1,
+                    ...(lead.zones || []).map((z) => z.dwellSeconds || z.clicks || 1)
+                  );
 
-                    <button
-                      type="button"
-                      className="reset-session-btn"
-                      onClick={handleClearSession}
-                      title="Clear session data"
-                    >
-                      Clear Session ↺
-                    </button>
-                  </div>
-
-                  {/* Stat Chips */}
-                  <div className="lead-stat-chips">
-                    <span className="stat-chip">⏱ Total Dwell: {realLeadCard.stats.duration}</span>
-                    <span className="stat-chip">📍 Pins Inspected: {realLeadCard.stats.pins}</span>
-                    <span className="stat-chip">👁 Angles Cycled: {realLeadCard.stats.views}</span>
-                    {realLeadCard.stats.fullscreen && <span className="stat-chip">⛶ Fullscreen Immersion</span>}
-                    <span className="stat-chip">⚡ TTFI: {realLeadCard.stats.ttfi}</span>
-                  </div>
-
-                  {/* Real Attention Breakdown Bars */}
-                  <div className="dwell-breakdown">
-                    <div className="breakdown-title">Real Amenity Dwell Breakdown</div>
-                    {realLeadCard.dwellBars.map((bar, bIdx) => (
-                      <div key={bIdx} className="dwell-bar-item">
-                        <div className="dwell-bar-meta">
-                          <span>{bar.name}</span>
-                          <span>{bar.time} ({bar.pct}%)</span>
-                        </div>
-                        <div className="dwell-bar-track">
-                          <div className="dwell-bar-fill live-fill" style={{ width: `${bar.pct}%` }} />
+                  return (
+                    <div key={lead.id + lead.lastSeen} className="lead-card real-live-lead">
+                      <div className="lead-card-header">
+                        <div className="lead-id-group">
+                          <span className="lead-id">
+                            {lead.id}
+                            <span className="real-live-badge">
+                              {lead.showcase}
+                            </span>
+                            <span className={`intent-badge intent-${lead.intent}`}>
+                              {lead.intent === 'high' ? '🔥 High Intent' : (lead.intent === 'warm' ? '⚡ Warm Intent' : '🧭 Exploring')} ({lead.score}/100)
+                            </span>
+                          </span>
+                          <span className="lead-meta">
+                            {lead.location} · {lead.device} · {formatRelativeTime(lead.lastSeen)}
+                          </span>
                         </div>
                       </div>
-                    ))}
-                  </div>
 
-                  {/* Pitch Strategy Box (The Cheat Sheet) */}
-                  <div className="pitch-strategy-box live-strategy">
-                    <div className="strategy-header live-header">
-                      <span>🎯 Live Generated Sales Call Strategy</span>
+                      <div className="lead-stat-chips">
+                        <span className="stat-chip">📄 Pages: {lead.pageviews}</span>
+                        {lead.dwellSeconds > 0 && <span className="stat-chip">⏱ Dwell: {formatDuration(lead.dwellSeconds)}</span>}
+                        {lead.pinsClicked > 0 && <span className="stat-chip">📍 Pins: {lead.pinsClicked}</span>}
+                        {lead.viewSwitches > 0 && <span className="stat-chip">👁 Angles: {lead.viewSwitches}</span>}
+                        {lead.fullscreenCount > 0 && <span className="stat-chip">⛶ Fullscreen</span>}
+                        {lead.ttfiSeconds && <span className="stat-chip">⚡ TTFI: {lead.ttfiSeconds}s</span>}
+                      </div>
+
+                      {lead.paths && lead.paths.length > 0 && (
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.85rem' }}>
+                          {lead.paths.map((p) => (
+                            <span
+                              key={p}
+                              style={{
+                                fontSize: '0.7rem',
+                                fontFamily: 'var(--font-mono)',
+                                padding: '0.2rem 0.5rem',
+                                background: 'rgba(255,255,255,0.06)',
+                                border: '1px solid rgba(255,255,255,0.1)',
+                                borderRadius: '3px',
+                                color: '#d1d5db',
+                              }}
+                            >
+                              {p}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      {lead.zones && lead.zones.length > 0 && (
+                        <div className="dwell-breakdown">
+                          <div className="breakdown-title">Amenity Attention Breakdown</div>
+                          {lead.zones.slice(0, 5).map((z) => {
+                            const metric = z.dwellSeconds > 0 ? z.dwellSeconds : z.clicks;
+                            const pct = Math.min(100, Math.max(12, Math.round((metric / maxZoneDwell) * 100)));
+                            return (
+                              <div key={z.name} className="dwell-bar-item">
+                                <div className="dwell-bar-meta">
+                                  <span>{z.name}</span>
+                                  <span>
+                                    {z.dwellSeconds > 0 ? formatDuration(z.dwellSeconds) : ''}
+                                    {z.dwellSeconds > 0 && z.clicks > 0 ? ' · ' : ''}
+                                    {z.clicks > 0 ? `${z.clicks} click${z.clicks > 1 ? 's' : ''}` : ''}
+                                  </span>
+                                </div>
+                                <div className="dwell-bar-track">
+                                  <div className="dwell-bar-fill live-fill" style={{ width: `${pct}%` }} />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      <div className="pitch-strategy-box live-strategy">
+                        <div className="strategy-header live-header">
+                          <span>🎯 Tailored Sales Call Brief</span>
+                        </div>
+                        <p className="strategy-text">{copy.pitch}</p>
+                      </div>
+
+                      <div className="lead-actions">
+                        <button
+                          type="button"
+                          className={`action-btn ${copiedId === `wa-${lead.id}` ? 'copied' : ''}`}
+                          onClick={() => handleCopy(copy.whatsapp, `wa-${lead.id}`)}
+                        >
+                          {copiedId === `wa-${lead.id}` ? '✓ Copied Pitch' : '💬 Copy WhatsApp Pitch'}
+                        </button>
+                        <button
+                          type="button"
+                          className={`action-btn ${copiedId === `crm-${lead.id}` ? 'copied' : ''}`}
+                          onClick={() => handleCopy(copy.crm, `crm-${lead.id}`)}
+                        >
+                          {copiedId === `crm-${lead.id}` ? '✓ Copied CRM' : '📋 Copy CRM Note'}
+                        </button>
+                      </div>
                     </div>
-                    <p className="strategy-text">{realLeadCard.pitch}</p>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="lead-actions">
-                    <button
-                      type="button"
-                      className={`action-btn ${copiedId === `wa-${realLeadCard.id}` ? 'copied' : ''}`}
-                      onClick={() => handleCopy(realLeadCard.whatsapp, `wa-${realLeadCard.id}`)}
-                    >
-                      {copiedId === `wa-${realLeadCard.id}` ? '✓ Copied Pitch' : '💬 Copy WhatsApp Pitch'}
-                    </button>
-                    <button
-                      type="button"
-                      className={`action-btn ${copiedId === `crm-${realLeadCard.id}` ? 'copied' : ''}`}
-                      onClick={() => handleCopy(realLeadCard.crm, `crm-${realLeadCard.id}`)}
-                    >
-                      {copiedId === `crm-${realLeadCard.id}` ? '✓ Copied CRM' : '📋 Copy CRM Note'}
-                    </button>
-                    <a
-                      href="https://us.posthog.com/project/758824/replay"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="action-btn btn-call"
-                    >
-                      🎬 Watch Session Replay in PostHog ↗
-                    </a>
-                  </div>
-                </div>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -365,19 +363,21 @@ export default function SalesIntelligence() {
           <div className="intel-hotzone-column">
             <div className="intel-column-header">
               <h2 className="intel-column-title">
-                {activeShowcase === 'rudra' ? 'Township Hot Zones' : 'Workspace Hot Zones'}
+                {activeShowcase === 'rudra'
+                  ? 'Township Hot Zones'
+                  : (activeShowcase === 'workspace' ? 'Workspace Hot Zones' : 'Combined Hot Zones')}
               </h2>
             </div>
 
             <div className="hotzone-card">
               {sortedHotzones.length === 0 ? (
                 <p style={{ color: '#9ca3af', fontSize: '0.8rem', margin: 0, textAlign: 'center', padding: '1rem 0' }}>
-                  No zone clicks recorded yet. As visitors click pins on the 3D layout, this heatmap will populate with real attention data.
+                  No 3D zone interactions recorded in this window yet.
                 </p>
               ) : (
                 <div className="hotzone-list">
                   {sortedHotzones.map((zone) => (
-                    <div key={zone.rank} className="hotzone-item">
+                    <div key={zone.name} className="hotzone-item">
                       <span className="hotzone-rank">#{zone.rank}</span>
                       <div className="hotzone-content">
                         <div className="hotzone-meta">
@@ -399,8 +399,8 @@ export default function SalesIntelligence() {
               <div className="insight-badge">💡 Strategic Marketing Insight</div>
               <p className="insight-text">
                 {sortedHotzones.length > 0
-                  ? `Real Telemetry: ${sortedHotzones[0].name} has received the highest concentration of clicks (${sortedHotzones[0].clicks} clicks). Lead with this amenity in your print brochures and marketing outreach.`
-                  : 'Real Telemetry Active: Once visitor sessions are recorded, this panel automatically identifies which amenities receive the highest concentration of buyer attention to optimize your marketing spend.'}
+                  ? `Across all visitors in the last ${days} day${days > 1 ? 's' : ''}, ${sortedHotzones[0].name} leads with ${sortedHotzones[0].clicks} clicks (${sortedHotzones[0].dwell}). Feature this space prominently in follow-up brochures and WhatsApp decks.`
+                  : 'Once visitors interact with 3D masterplan pins or workspace zones, this panel ranks your highest-converting spaces across all sessions.'}
               </p>
             </div>
           </div>
