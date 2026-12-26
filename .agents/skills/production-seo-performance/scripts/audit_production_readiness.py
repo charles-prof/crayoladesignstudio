@@ -11,6 +11,7 @@ Run:
 import os
 import re
 import sys
+import json
 import argparse
 from pathlib import Path
 
@@ -207,6 +208,205 @@ def check_media_layout_stability(ctx: AuditContext):
     )
 
 
+SKIP_SOURCE_DIRS = {".git", "node_modules", "vendor", "dist", "build", ".next"}
+HEAVY_LAZY_CHUNK_PATTERN = re.compile(
+    r'(?:^|[;,\n}])\s*import(?:\s+[\w*{}\s,$]+\s+from\s*|\s*)["\']\./[^"\']*(?:gsap|scrolltrigger|hls|three|posthog|lottie)[^"\']*["\']',
+    re.IGNORECASE,
+)
+
+
+def _iter_source_files(root: Path, filenames=None, exts=None):
+    """Yield source files under root while skipping build and vendor directories."""
+    for cur_root, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in SKIP_SOURCE_DIRS]
+        for fname in files:
+            if filenames is not None and fname not in filenames:
+                continue
+            p = Path(cur_root) / fname
+            if exts is not None and p.suffix.lower() not in exts:
+                continue
+            yield p
+
+
+def _check_htaccess_compression(ctx: AuditContext, htaccess_files):
+    """Verify single-pass HTTP compression and safe HTML cache-control rules."""
+    issues = []
+    filesmatch_re = re.compile(r'<FilesMatch\s+["\']?([^"\'>\s]+)["\']?[^>]*>(.*?)</FilesMatch>', re.IGNORECASE | re.DOTALL)
+
+    for hf in htaccess_files:
+        text = hf.read_text(encoding="utf-8", errors="ignore")
+        rel = hf.relative_to(ctx.root)
+
+        has_deflate = bool(re.search(r'AddOutputFilterByType\s+DEFLATE', text, re.IGNORECASE))
+        has_gz_rewrite = bool(
+            re.search(r'RewriteRule[^\n]*\.gz\b', text, re.IGNORECASE)
+            or re.search(r'AddEncoding\s+(?:x-)?gzip', text, re.IGNORECASE)
+        )
+        disables_gzip = bool(re.search(r'no-gzip', text, re.IGNORECASE))
+        if has_deflate and has_gz_rewrite and not disables_gzip:
+            issues.append(f"{rel}: combines mod_deflate DEFLATE with .gz rules without no-gzip (double-gzip risk)")
+
+        for match in filesmatch_re.finditer(text):
+            pattern, block = match.group(1), match.group(2)
+            if "immutable" in block.lower() and (re.search(r'\bgz\b', pattern, re.IGNORECASE) or "html" in pattern.lower()):
+                issues.append(f"{rel}: immutable Cache-Control pattern '{pattern}' matches gz/html")
+
+    ctx.record_check(
+        "Single-pass HTTP compression & safe Cache-Control rules (no double-gzip / immutable HTML)",
+        len(issues) == 0,
+        detail="\n       ".join(issues),
+        fatal=True,
+    )
+
+
+def _check_well_known_and_llms(ctx: AuditContext, htaccess_files):
+    """Validate .well-known/*.json manifests, dotfile whitelisting, and llms.txt Markdown."""
+    json_issues = []
+    well_known_files = []
+
+    for cur_root, dirs, files in os.walk(ctx.root):
+        dirs[:] = [d for d in dirs if d not in SKIP_SOURCE_DIRS]
+        cur_path = Path(cur_root)
+        if cur_path.name == ".well-known":
+            for fname in files:
+                p = cur_path / fname
+                well_known_files.append(p)
+                if p.suffix.lower() == ".json":
+                    try:
+                        json.loads(p.read_text(encoding="utf-8"))
+                    except Exception as exc:
+                        json_issues.append(f"{p.relative_to(ctx.root)}: invalid JSON ({exc})")
+
+    if well_known_files:
+        for hf in htaccess_files:
+            text = hf.read_text(encoding="utf-8", errors="ignore")
+            rel = hf.relative_to(ctx.root)
+            deny_match = re.search(r'RewriteRule\s+[^\n]*\(\^\|/\)\\\.[^\n]*\[[^\]]*F', text, re.IGNORECASE)
+            if deny_match:
+                allow_match = re.search(r'RewriteRule\s+[^\n]*\\?\.well-known[^\n]*-\s*\[[^\]]*L', text, re.IGNORECASE)
+                if not allow_match or allow_match.start() > deny_match.start():
+                    json_issues.append(f"{rel}: dotfile deny rule blocks /.well-known/ without an earlier allow rule")
+
+    ctx.record_check(
+        "Agent Discovery manifests (.well-known/*.json valid & unblocked by .htaccess)",
+        len(json_issues) == 0,
+        detail="\n       ".join(json_issues),
+        fatal=True,
+    )
+
+    llms_files = list(_iter_source_files(ctx.root, filenames={"llms.txt"}))
+    if llms_files:
+        llms_issues = []
+        for lf in llms_files:
+            text = lf.read_text(encoding="utf-8", errors="ignore")
+            rel = lf.relative_to(ctx.root)
+            if not re.search(r'^\s*#\s+\S+', text, re.MULTILINE):
+                llms_issues.append(f"{rel}: missing Markdown '# H1' heading")
+            if not re.search(r'\[[^\]]+\]\(https?://[^)\s]+\)', text):
+                llms_issues.append(f"{rel}: missing Markdown links [Title](https://...)")
+        ctx.record_check(
+            "Markdown llms.txt structure (# H1 + absolute links)",
+            len(llms_issues) == 0,
+            detail="\n       ".join(llms_issues),
+            fatal=False,
+        )
+
+
+def _check_stacking_and_fouc(ctx: AuditContext):
+    """Warn on negative z-index behind opaque roots, print-media CSS deferral, or hero opacity traps."""
+    html_files = list(_iter_source_files(ctx.root, exts={".html"}))
+    css_files = list(_iter_source_files(ctx.root, exts={".css"}))
+    jsx_files = list(_iter_source_files(ctx.root, exts={".jsx", ".tsx", ".vue", ".svelte"}))
+
+    opaque_root_re = re.compile(
+        r'(?:html|body|#root|#app)[^{]*\{[^}]*background(?:-color)?:\s*(?:#[0-9a-fA-F]{3,8}|rgb\()',
+        re.IGNORECASE | re.DOTALL,
+    )
+    has_opaque_root = any(
+        opaque_root_re.search(p.read_text(encoding="utf-8", errors="ignore"))
+        for p in html_files + css_files
+    )
+
+    neg_z_hits = []
+    if has_opaque_root:
+        for cf in css_files:
+            text = cf.read_text(encoding="utf-8", errors="ignore")
+            if re.search(r'z-index:\s*-[0-9]+', text):
+                neg_z_hits.append(str(cf.relative_to(ctx.root)))
+
+    ctx.record_check(
+        "CSS stacking safety (no negative z-index behind opaque root background)",
+        len(neg_z_hits) == 0,
+        detail=f"Found negative z-index alongside opaque root background in: {', '.join(neg_z_hits)}",
+        fatal=False,
+    )
+
+    fouc_risks = []
+    has_head_html = False
+    has_hero_preload = False
+    for hf in html_files:
+        text = hf.read_text(encoding="utf-8", errors="ignore")
+        if "<head" not in text.lower():
+            continue
+        has_head_html = True
+        rel = hf.relative_to(ctx.root)
+        if re.search(r'<link[^>]+rel=["\']stylesheet["\'][^>]+media=["\']print["\']', text, re.IGNORECASE):
+            fouc_risks.append(f"{rel}: uses media='print' async CSS deferral (high SPA FOUC risk)")
+        if re.search(r'rel=["\']preload["\'][^>]+as=["\'](?:font|image)["\']', text, re.IGNORECASE):
+            has_hero_preload = True
+        if re.search(r'<h1[^>]+(?:opacity:\s*0\b|opacity-0\b)', text, re.IGNORECASE):
+            fouc_risks.append(f"{rel}: <h1> starts with opacity 0 (LCP delay risk)")
+
+    for jf in jsx_files:
+        text = jf.read_text(encoding="utf-8", errors="ignore")
+        if re.search(r'<h1[^>]+(?:opacity:\s*0\b|opacity-0\b)', text, re.IGNORECASE):
+            fouc_risks.append(f"{jf.relative_to(ctx.root)}: <h1> starts with opacity 0 (LCP delay risk)")
+
+    if has_head_html and not has_hero_preload:
+        fouc_risks.append("HTML <head> lacks font or LCP image <link rel='preload'> hints")
+
+    ctx.record_check(
+        "Zero-FOUC CSS loading, hero preload hints & static above-the-fold typography",
+        len(fouc_risks) == 0,
+        detail="\n       ".join(fouc_risks),
+        fatal=False,
+    )
+
+
+def _check_built_chunk_isolation(ctx: AuditContext):
+    """If dist/assets or build/assets exists, verify vendor/entry chunks avoid static heavy lazy imports."""
+    asset_dirs = [d for d in (ctx.root / "dist" / "assets", ctx.root / "build" / "assets") if d.is_dir()]
+    if not asset_dirs:
+        return
+
+    leaks = []
+    for adir in asset_dirs:
+        for js_file in sorted(adir.glob("*.js")):
+            if not (js_file.name.startswith("vendor") or js_file.name.startswith("index")):
+                continue
+            head_text = js_file.read_text(encoding="utf-8", errors="ignore")[:2048]
+            match = HEAVY_LAZY_CHUNK_PATTERN.search(head_text)
+            if match:
+                leaks.append(f"{js_file.relative_to(ctx.root)}: static import -> {match.group(0).strip()}")
+
+    ctx.record_check(
+        "Built entry/vendor chunks isolate heavy lazy libraries (no static top-level edges)",
+        len(leaks) == 0,
+        detail="\n       ".join(leaks),
+        fatal=False,
+    )
+
+
+def check_cross_layer_coupling(ctx: AuditContext):
+    """Gate 5: Verify cross-layer compression, AI manifests, stacking/FOUC invariants & chunk boundaries."""
+    print(f"\n{BOLD}[5] Cross-Layer Integrity & Agent Discoverability (Gate 5){RESET}")
+    htaccess_files = list(_iter_source_files(ctx.root, filenames={".htaccess"}))
+    _check_htaccess_compression(ctx, htaccess_files)
+    _check_well_known_and_llms(ctx, htaccess_files)
+    _check_stacking_and_fouc(ctx)
+    _check_built_chunk_isolation(ctx)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Audit web project for Production SEO & Performance readiness.")
     parser.add_argument("--path", default=".", help="Path to project root directory (default: current directory)")
@@ -228,6 +428,7 @@ def main():
     check_local_woff2_fonts(ctx)
     check_schema_structured_data(ctx)
     check_media_layout_stability(ctx)
+    check_cross_layer_coupling(ctx)
 
     print(f"\n{BOLD}Audit Summary:{RESET}")
     print(f"  Passed Checks: {ctx.passed_count}")

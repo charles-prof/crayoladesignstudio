@@ -17,7 +17,7 @@ This procedure encodes hard-won production lessons into an executable standard: 
 
 ## 🛑 Non-Negotiable Hard-Gate Rules
 
-When an AI agent or engineer operates under this skill, the following four production hard-gates must be strictly respected:
+When an AI agent or engineer operates under this skill, the following five production hard-gates must be strictly respected:
 
 1. **Gate 1: Priority-0 Staging Environment Guard**  
    Non-production domains (staging, preview, dev, test) must inject a Priority-0 hard `noindex, nofollow, noarchive, nosnippet` meta tag and immediately bail out of all Schema.org structured data injection. Never allow staging environments to be indexed by search engines or pollute the live entity graph.
@@ -30,6 +30,9 @@ When an AI agent or engineer operates under this skill, the following four produ
 
 4. **Gate 4: Pre-Release SEO & Core Web Vitals Audit Gate**  
    Before any code release, the automated verification script (`scripts/audit_production_readiness.py`) must execute and pass with zero errors. All pages must have canonical tags, descriptive titles, human meta descriptions, valid Schema.org `@graph` JSON-LD, zero font leaks, and zero missing image dimensions.
+
+5. **Gate 5: Cross-Layer Delivery, Stacking & Bundler Integrity**  
+   Never assign `z-index: -1` to background layers inside opaque root containers (`html`/`body`/`#root`); maintain 1:1 CSSOM-to-Critical-CSS geometric parity (zero FOUC, `color: transparent` on eager hero/brand `<img>` elements). Never stack `.gz` rewrites/`ForceType` onto active `mod_deflate` filters (single-pass compression only) or apply `immutable` caching to `.html`. Keep above-the-fold LCP typography/media free of initial JS opacity animations, trigger scroll engines on user scroll/intersection rather than `requestIdleCallback` (batching DOM reads before writes), verify built entry/vendor chunks hold zero static imports of deferred chunks, and confirm live HTTP compression and AI manifest endpoints post-deploy.
 
 ---
 
@@ -114,6 +117,11 @@ Each page must output standard social meta tags with guaranteed fallbacks:
 - `og:image` & `twitter:image`: Absolute URL to high-resolution asset (1200×630px recommended).
 - `og:url` & `canonical`: Exact self-referential canonical URL.
 
+### 4. Agent Discoverability (GEO / AI Manifests)
+Expose clean machine-readable indexes without colliding with server security rules or SPA catch-alls:
+- `/llms.txt`: Start with at least one Markdown `# H1` heading and include explicit Markdown links (`[Title](https://...)`) to key pages and feeds.
+- `/.well-known/ard.json`: Link via `<link rel="ard" href="/.well-known/ard.json">` in `<head>`, validate strict JSON syntax, and explicitly whitelist `^\.well-known/` before dotfile deny rules (`(^|/)\. - [F]`) and SPA `index.html` rewrites so it returns `application/json` rather than an HTML fallback.
+
 ---
 
 ## ⚡ Phase 2: Zero-FOUC & Render-Blocking Optimization (FCP & LCP)
@@ -188,6 +196,23 @@ Never output an `<img>` or `<video>` without intrinsic dimensions:
 
 ---
 
+## ⚖️ Cross-Layer Coupling Matrix (SEO × CWV × Server Delivery)
+
+Every optimization interacts through shared browser and server pipelines. Check these couplings before committing layout, bundling, or `.htaccess` changes (see [references/cross-layer-coupling.md](references/cross-layer-coupling.md) for code patterns and `curl` verification commands):
+
+| Coupled Layer | Shared Mechanism | Required Invariant |
+|---|---|---|
+| **Stacking vs. Critical BG** | CSS Painting Order under opaque `#root`/`body` | Use `z-index: 0` (never `-1`) on background media; keep content tracks at `z-index >= 1`. |
+| **CSS Deferral vs. FOUC** | Async `media="print"` vs. JS hydration | Require 1:1 critical CSS parity across all routes; for `< 35 KiB` CSS, prefer sync `<link rel="stylesheet">`. Set `color: transparent` on eager `<img>` tags. |
+| **LCP vs. JS Animations** | Chromium viewport & opacity heuristics | Keep above-the-fold `<h1>` and LCP media at `opacity: 1` from `t = 0`; preload *both* responsive hero poster (`imagesrcset`, `sizes="100vw"`) and crisp brand logo (`fetchpriority="high"`). |
+| **Desktop vs. Mobile Trees** | Slow 4G chained fonts & `requestIdleCallback` | Consolidate initial-viewport weights to preloaded `400`/`700`; trigger scroll engines on scroll/intersection (never `requestIdleCallback`); batch DOM reads before writes. |
+| **HTML Pre-Render vs. TTI** | Initial document size & `createRoot` mount | Pre-render only a lean semantic shell (header, hero/LCP anchor, `<h1>`, core summary, minimal footer) rather than deep grids. |
+| **Chunk Splitting (`manualChunks`)** | Rollup/Rolldown CJS interop edge routing | Match core framework packages before secondary groups; leave async libraries ungrouped (`return undefined`); inspect built vendor/entry headers for accidental static imports. |
+| **HTTP Compression & Cache** | `mod_deflate` + `.gz` `RewriteRule` / `<FilesMatch>` | Use single-pass compression (`mod_deflate`/`mod_brotli` OR `.gz` with `no-gzip`), `no-cache, no-store` on HTML, and never let `gz` match HTML rewrites for `immutable` caching. |
+| **Media, Audio & Contrast** | Adaptive streams, `rAF` clock skew & WCAG AA | Defer adaptive streaming past scroll/idle threshold with lowest tier first; clamp `rAF` audio gain to `[0, 1]`; defer `currentTime` seek past `play()`; keep footer text contrast `>= 4.5:1`. |
+
+---
+
 ## 👥 Phase 4: Multi-Persona Audit & Sign-Off Matrix
 
 When auditing SEO and performance, deploy specialized personas to review each angle:
@@ -216,3 +241,4 @@ The script verifies:
 3. `✔` All declared `@font-face` fonts exist as local `.woff2` assets.
 4. `✔` Schema.org `@graph` JSON-LD is syntactically valid with required entity nodes.
 5. `✔` All `<img>` tags have explicit `width`, `height`, and `alt` attributes.
+6. `✔` Single-pass compression rules, `.well-known` JSON validity, Markdown `llms.txt`, safe stacking/FOUC invariants, and clean built chunk boundaries pass verification.
