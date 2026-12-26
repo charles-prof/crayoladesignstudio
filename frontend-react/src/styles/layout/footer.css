@@ -49,13 +49,13 @@
   font-size: 0.65rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
 }
 .footer-office-name {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--white);
   margin: 0;
 }
 .footer-office-desc {
@@ -68,7 +68,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: #F5A800;
+  color: var(--gold);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
@@ -120,7 +120,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #25D366;
+  color: var(--whatsapp);
   font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 700;
@@ -136,7 +136,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #25D366;
+  background: var(--whatsapp);
   box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8);
   animation: waPulse 2s infinite;
 }
@@ -147,7 +147,7 @@
   transition: color 0.2s;
 }
 .footer-email-link:hover {
-  color: #FFFFFF;
+  color: var(--white);
 }
 .footer-crafted,
 .footer-copyright {
@@ -166,5 +166,5 @@
   transition: color 0.2s ease;
 }
 .footer-crafted a:hover {
-  color: #F5A800;
+  color: var(--gold);
 }

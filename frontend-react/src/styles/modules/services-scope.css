@@ -196,15 +196,15 @@
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #fff;
+  color: var(--white);
   pointer-events: none;
 }
 .service-video-badge .live-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #F5A800;
-  box-shadow: 0 0 8px #F5A800;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
   animation: pulse-dot 2s infinite ease-in-out;
 }
 @keyframes pulse-dot {
@@ -231,7 +231,7 @@
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 4px;
-  color: #ffffff;
+  color: var(--white);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
@@ -241,9 +241,9 @@
   transition: all 0.25s ease;
 }
 .service-video-btn:hover {
-  background: #F5A800;
-  color: #141414;
-  border-color: #F5A800;
+  background: var(--gold);
+  color: var(--fg);
+  border-color: var(--gold);
 }
 .service-video-btn.expand-btn {
   margin-left: auto;
@@ -281,7 +281,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #F5A800;
+  color: var(--gold);
   display: block;
   margin-bottom: 1rem;
 }
@@ -308,7 +308,7 @@
   align-items: stretch;
 }
 .scope-card {
-  background: #FFFFFF;
+  background: var(--white);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 2.2rem 2rem;
@@ -326,14 +326,14 @@
   border-color: rgba(20, 20, 20, 0.25);
 }
 .scope-card.advanced-card {
-  background: linear-gradient(165deg, #181818 0%, #0F0F0F 100%);
+  background: linear-gradient(165deg, var(--surface-card) 0%, #0F0F0F 100%);
   color: #F7F5F2;
   border: 1px solid rgba(245, 168, 0, 0.35);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
 }
 .scope-card.advanced-card:hover {
   transform: translateY(-4px);
-  border-color: #F5A800;
+  border-color: var(--gold);
   box-shadow: 0 16px 40px rgba(245, 168, 0, 0.2);
 }
 .scope-card-badge-wrap {
@@ -360,15 +360,15 @@
 }
 .scope-phase-badge.advanced-badge {
   background: rgba(245, 168, 0, 0.14);
-  color: #F5A800;
+  color: var(--gold);
   border-color: rgba(245, 168, 0, 0.4);
 }
 .live-sparkle-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #F5A800;
-  box-shadow: 0 0 8px #F5A800;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
   animation: livePulse 2s infinite ease-in-out;
 }
 .scope-status-chip {
@@ -377,8 +377,8 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #141414;
-  background: #F5A800;
+  color: var(--fg);
+  background: var(--gold);
   padding: 0.25rem 0.6rem;
   border-radius: 20px;
 }
@@ -392,7 +392,7 @@
   color: var(--fg);
 }
 .scope-card.advanced-card .scope-card-title {
-  color: #FFFFFF;
+  color: var(--white);
 }
 .scope-card-tagline {
   font-size: 0.85rem;
@@ -420,7 +420,7 @@
   margin-bottom: 1rem;
 }
 .scope-card.advanced-card .deliverables-heading {
-  color: #F5A800;
+  color: var(--gold);
 }
 .deliverables-list {
   list-style: none;
@@ -443,7 +443,7 @@
   font-weight: 500;
 }
 .deliverable-bullet {
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
   font-size: 0.85rem;
   line-height: 1;
@@ -471,7 +471,7 @@
   gap: 0.4rem;
 }
 .scope-proof-link-standard:hover {
-  color: #F5A800;
+  color: var(--gold);
   transform: translateX(3px);
 }
 .advanced-action-group {
@@ -480,8 +480,8 @@
   gap: 0.85rem;
 }
 .btn-scope-wa {
-  background: #F5A800;
-  color: #141414;
+  background: var(--gold);
+  color: var(--fg);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
@@ -498,8 +498,8 @@
   box-shadow: 0 4px 15px rgba(245, 168, 0, 0.3);
 }
 .btn-scope-wa:hover {
-  background: #ffffff;
-  color: #141414;
+  background: var(--white);
+  color: var(--fg);
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
 }
@@ -514,7 +514,7 @@
   transition: color 0.2s;
 }
 .scope-proof-link:hover {
-  color: #F5A800;
+  color: var(--gold);
 }
 
 /* Homepage Scope Pill Button */
@@ -526,7 +526,7 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: #ffffff;
+  color: var(--white);
   padding: 0.75rem 1.6rem;
   border-radius: 40px;
   font-family: var(--font-mono);
@@ -538,19 +538,19 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 .btn-scope-pill:hover {
-  background: #F5A800;
-  color: #141414;
-  border-color: #F5A800;
+  background: var(--gold);
+  color: var(--fg);
+  border-color: var(--gold);
   transform: translateY(-2px);
   box-shadow: 0 6px 25px rgba(245, 168, 0, 0.35);
 }
 .scope-pill-sparkle {
-  color: #F5A800;
+  color: var(--gold);
   font-size: 0.8rem;
   transition: transform 0.3s;
 }
 .btn-scope-pill:hover .scope-pill-sparkle {
-  color: #141414;
+  color: var(--fg);
   transform: rotate(45deg);
 }
 .scope-pill-arrow {

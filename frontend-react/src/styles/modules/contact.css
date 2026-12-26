@@ -21,8 +21,8 @@
   gap: 2rem;
 }
 .contact-priority-card {
-  background: #141414;
-  color: #FFFFFF;
+  background: var(--fg);
+  color: var(--white);
   padding: 2.5rem;
   border-radius: 8px;
   border: 1px solid rgba(245, 168, 0, 0.35);
@@ -35,7 +35,7 @@
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #F5A800, #25D366);
+  background: linear-gradient(90deg, var(--gold), var(--whatsapp));
 }
 .priority-badge {
   display: inline-flex;
@@ -44,7 +44,7 @@
   padding: 0.3rem 0.65rem;
   background: rgba(37, 211, 102, 0.15);
   border: 1px solid rgba(37, 211, 102, 0.4);
-  color: #25D366;
+  color: var(--whatsapp);
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.65rem;
@@ -56,7 +56,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #25D366;
+  background: var(--whatsapp);
   box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8);
   animation: waPulse 2s infinite;
 }
@@ -64,7 +64,7 @@
   font-family: var(--font-display);
   font-size: 1.65rem;
   font-weight: 600;
-  color: #FFFFFF;
+  color: var(--white);
   letter-spacing: -0.01em;
   margin-bottom: 0.75rem;
 }
@@ -78,7 +78,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  background: #25D366;
+  background: var(--whatsapp);
   color: #0D0D0D;
   padding: 1.15rem 1.8rem;
   border-radius: 6px;
@@ -111,7 +111,7 @@
   align-items: center;
 }
 .priority-call-link {
-  color: #F5A800;
+  color: var(--gold);
   font-family: var(--font-mono);
   font-weight: 600;
   text-decoration: underline;
@@ -156,7 +156,7 @@
   transition: color 0.2s;
 }
 .contact-text-link:hover {
-  color: #F5A800;
+  color: var(--gold);
 }
 
 /* Studio Physical Offices Panel */
@@ -174,7 +174,7 @@
   transition: border-color 0.25s, transform 0.25s;
 }
 .office-card:hover {
-  border-color: #F5A800;
+  border-color: var(--gold);
   transform: translateY(-2px);
 }
 .office-card-header {
@@ -260,7 +260,7 @@
   color: var(--mid);
 }
 .trust-check {
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -332,7 +332,7 @@
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  border-color: #F5A800;
+  border-color: var(--gold);
 }
 .form-action-group {
   display: flex;
@@ -346,7 +346,7 @@
   justify-content: center;
   gap: 0.75rem;
   width: 100%;
-  background: #25D366;
+  background: var(--whatsapp);
   color: #0D0D0D;
   padding: 1.2rem 2rem;
   font-family: var(--font-mono);
@@ -400,13 +400,13 @@
   height: 54px;
   border-radius: 50%;
   background: rgba(37, 211, 102, 0.15);
-  color: #25D366;
+  color: var(--whatsapp);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.75rem;
   margin: 0 auto 1.25rem;
-  border: 2px solid #25D366;
+  border: 2px solid var(--whatsapp);
 }
 .success-title {
   font-family: var(--font-display);
@@ -482,7 +482,7 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 700;
-  color: #ffffff !important;
+  color: var(--white) !important;
   background: rgba(37, 211, 102, 0.12);
   border: 1px solid rgba(37, 211, 102, 0.4);
   border-radius: 20px;
@@ -491,9 +491,9 @@
 }
 
 .header-wa-btn:hover {
-  background: #25D366;
-  color: #0c0c0c !important;
-  border-color: #25D366;
+  background: var(--whatsapp);
+  color: var(--surface-obsidian) !important;
+  border-color: var(--whatsapp);
   box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
   transform: translateY(-1px);
 }
@@ -501,9 +501,9 @@
 .header-wa-pulse {
   width: 7px;
   height: 7px;
-  background-color: #25D366;
+  background-color: var(--whatsapp);
   border-radius: 50%;
-  box-shadow: 0 0 8px #25D366;
+  box-shadow: 0 0 8px var(--whatsapp);
   animation: waPulse 1.8s infinite;
 }
 
@@ -528,8 +528,8 @@
   justify-content: center;
   gap: 0.6rem;
   padding: 0.85rem 1.25rem;
-  background: #25D366;
-  color: #0c0c0c !important;
+  background: var(--whatsapp);
+  color: var(--surface-obsidian) !important;
   font-family: var(--font-sans);
   font-size: 0.88rem;
   font-weight: 700;
@@ -565,7 +565,7 @@
 }
 
 .contact-priority-card {
-  background: #141414;
+  background: var(--fg);
   border: 1px solid rgba(37, 211, 102, 0.4);
   border-radius: 10px;
   padding: 1.75rem;
@@ -579,7 +579,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 0.65rem;
   letter-spacing: 0.12em;
-  color: #25D366;
+  color: var(--whatsapp);
   font-weight: 700;
   margin-bottom: 0.85rem;
 }
@@ -587,15 +587,15 @@
 .live-pulse-dot {
   width: 8px;
   height: 8px;
-  background-color: #25D366;
+  background-color: var(--whatsapp);
   border-radius: 50%;
-  box-shadow: 0 0 10px #25D366;
+  box-shadow: 0 0 10px var(--whatsapp);
   animation: waPulse 1.8s infinite;
 }
 
 .priority-title {
   font-size: 1.35rem;
-  color: #ffffff;
+  color: var(--white);
   font-weight: 700;
   margin: 0 0 0.6rem 0;
 }
@@ -612,8 +612,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  background: #25D366;
-  color: #0c0c0c !important;
+  background: var(--whatsapp);
+  color: var(--surface-obsidian) !important;
   font-weight: 700;
   font-size: 0.92rem;
   padding: 0.9rem 1.25rem;
@@ -639,14 +639,14 @@
 }
 
 .priority-call-link {
-  color: #ffffff;
+  color: var(--white);
   font-family: var(--font-mono, monospace);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .contact-direct-card {
-  background: #141414;
+  background: var(--fg);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
   padding: 1.5rem;
@@ -684,7 +684,7 @@
 }
 
 .channel-icon-wrap.wa {
-  color: #25D366;
+  color: var(--whatsapp);
   background: rgba(37, 211, 102, 0.1);
 }
 
@@ -701,7 +701,7 @@
 }
 
 .channel-value-link {
-  color: #ffffff;
+  color: var(--white);
   font-size: 0.88rem;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -712,8 +712,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  background: #25D366;
-  color: #0c0c0c;
+  background: var(--whatsapp);
+  color: var(--surface-obsidian);
   font-weight: 700;
   font-size: 0.95rem;
   padding: 1rem 1.5rem;
@@ -748,7 +748,7 @@
 
 .btn-email-fallback:hover {
   background: rgba(255, 255, 255, 0.05);
-  color: #ffffff;
+  color: var(--white);
   border-color: rgba(255, 255, 255, 0.35);
 }
 

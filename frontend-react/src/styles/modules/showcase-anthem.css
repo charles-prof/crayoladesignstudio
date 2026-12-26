@@ -20,7 +20,7 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.2em;
-  color: #F5A800;
+  color: var(--gold);
   text-transform: uppercase;
   font-weight: 700;
   margin-bottom: 0.6rem;
@@ -30,7 +30,7 @@
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
-  color: #ffffff;
+  color: var(--white);
   line-height: 1.05;
   letter-spacing: -0.02em;
   margin-bottom: 0.75rem;
@@ -58,7 +58,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.85rem 1.6rem;
-  background: #111111;
+  background: var(--surface-elevated);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -70,11 +70,11 @@
 .cinema-status-dot {
   width: 8px;
   height: 8px;
-  background: #F5A800;
+  background: var(--gold);
   border-radius: 50%;
   display: inline-block;
   margin-right: 0.6rem;
-  box-shadow: 0 0 10px #F5A800;
+  box-shadow: 0 0 10px var(--gold);
   animation: pulse-dot 2s infinite ease-in-out;
 }
 
@@ -84,7 +84,7 @@
 }
 
 .cinema-tag {
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -120,8 +120,8 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  background: #FFFFFF;
-  color: #141414;
+  background: var(--white);
+  color: var(--fg);
   border: 1px solid var(--border);
   border-radius: 4px;
   cursor: pointer;
@@ -130,21 +130,21 @@
 }
 
 .genre-filter-btn:hover {
-  background: #141414;
-  color: #FFFFFF;
-  border-color: #141414;
+  background: var(--fg);
+  color: var(--white);
+  border-color: var(--fg);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
 }
 
 .genre-filter-btn:hover .genre-count {
   background: rgba(255, 255, 255, 0.25);
-  color: #FFFFFF;
+  color: var(--white);
 }
 
 .genre-filter-btn.active {
-  background: #F5A800;
-  color: #141414;
-  border-color: #F5A800;
+  background: var(--gold);
+  color: var(--fg);
+  border-color: var(--gold);
   box-shadow: 0 4px 18px rgba(245, 168, 0, 0.4);
 }
 
@@ -153,14 +153,14 @@
   padding: 0.15rem 0.45rem;
   border-radius: 3px;
   background: rgba(0, 0, 0, 0.08);
-  color: #141414;
+  color: var(--fg);
   font-weight: 700;
   transition: background 0.25s, color 0.25s;
 }
 
 .genre-filter-btn.active .genre-count {
   background: rgba(0, 0, 0, 0.2);
-  color: #141414;
+  color: var(--fg);
 }
 
 /* Anthem Dynamic Grid & Fade-in */
@@ -198,7 +198,7 @@
   font-size: 0.62rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #F5A800;
+  color: var(--gold);
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(4px);
   padding: 0.25rem 0.6rem;
@@ -209,7 +209,7 @@
 .card-title-text {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  color: #ffffff;
+  color: var(--white);
   font-weight: 700;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }

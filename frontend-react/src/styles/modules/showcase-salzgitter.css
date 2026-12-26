@@ -21,7 +21,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
   padding: 0.4rem 0.85rem;
   border-radius: 30px;
@@ -74,8 +74,8 @@
   text-transform: uppercase;
 }
 .btn-reel-b2b {
-  background: #141414;
-  color: #ffffff;
+  background: var(--fg);
+  color: var(--white);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
@@ -91,8 +91,8 @@
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 .btn-reel-b2b:hover {
-  background: #F5A800;
-  color: #141414;
+  background: var(--gold);
+  color: var(--fg);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(245, 168, 0, 0.35);
 }
@@ -106,7 +106,7 @@
 .reel-device-frame {
   width: 100%;
   max-width: 360px;
-  background: #181818;
+  background: var(--surface-card);
   border: 2px solid rgba(255, 255, 255, 0.12);
   border-radius: 36px;
   padding: 0.85rem;
@@ -133,7 +133,7 @@
   font-size: 0.58rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
 }
 .reel-video-container {
@@ -163,7 +163,7 @@
 }
 .play-icon-triangle {
   font-size: 2.5rem;
-  color: #ffffff;
+  color: var(--white);
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
 }
 .reel-controls-ribbon {
@@ -184,7 +184,7 @@
   flex: 1;
   background: transparent;
   border: none;
-  color: #ffffff;
+  color: var(--white);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   font-weight: 700;
@@ -197,8 +197,8 @@
   text-align: center;
 }
 .reel-control-btn:hover {
-  background: #F5A800;
-  color: #141414;
+  background: var(--gold);
+  color: var(--fg);
 }
 
 /* 2. Interactive Materiality Switcher */
@@ -231,7 +231,7 @@
   margin-bottom: 2.5rem;
 }
 .finish-nav-tab {
-  background: #FFFFFF;
+  background: var(--white);
   border: 1px solid var(--border);
   padding: 0.75rem 1.4rem;
   border-radius: 40px;
@@ -247,24 +247,24 @@
   color: var(--mid);
 }
 .finish-nav-tab .tab-idx {
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
 }
 .finish-nav-tab:hover {
-  border-color: #F5A800;
+  border-color: var(--gold);
   color: var(--fg);
 }
 .finish-nav-tab.active {
-  background: #141414;
-  color: #FFFFFF;
-  border-color: #141414;
+  background: var(--fg);
+  color: var(--white);
+  border-color: var(--fg);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 .finish-display-card {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3.5rem;
-  background: #FFFFFF;
+  background: var(--white);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 3rem;
@@ -299,7 +299,7 @@
   left: 50%;
   transform: translateX(-50%);
   background: rgba(14, 14, 14, 0.85);
-  color: #FFFFFF;
+  color: var(--white);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   padding: 0.4rem 0.95rem;
@@ -322,7 +322,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
@@ -370,9 +370,9 @@
   flex-wrap: wrap;
 }
 .btn-inspect-finish {
-  background: #141414;
-  color: #FFFFFF;
-  border: 1px solid #141414;
+  background: var(--fg);
+  color: var(--white);
+  border: 1px solid var(--fg);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 600;
@@ -387,9 +387,9 @@
   transition: all 0.3s ease;
 }
 .btn-inspect-finish:hover {
-  background: #F5A800;
-  color: #141414;
-  border-color: #F5A800;
+  background: var(--gold);
+  color: var(--fg);
+  border-color: var(--gold);
 }
 .btn-finish-wa {
   font-family: var(--font-mono);
@@ -402,7 +402,7 @@
   transition: color 0.2s;
 }
 .btn-finish-wa:hover {
-  color: #F5A800;
+  color: var(--gold);
 }
 
 /* 3. Widescreen Architectural Integration Showcase (16:9 Uncropped) */
@@ -434,7 +434,7 @@
   flex-wrap: wrap;
 }
 .widescreen-tab-btn {
-  background: #FFFFFF;
+  background: var(--white);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 0.75rem 1.4rem;
@@ -449,9 +449,9 @@
   transform: translateY(-1px);
 }
 .widescreen-tab-btn.active {
-  background: #141414;
-  color: #FFFFFF;
-  border-color: #141414;
+  background: var(--fg);
+  color: var(--white);
+  border-color: var(--fg);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 .widescreen-tab-btn .tab-idx {
@@ -459,10 +459,10 @@
   font-size: 0.62rem;
   letter-spacing: 0.14em;
   font-weight: 700;
-  color: #F5A800;
+  color: var(--gold);
 }
 .widescreen-tab-btn.active .tab-idx {
-  color: #F5A800;
+  color: var(--gold);
 }
 .widescreen-tab-btn .tab-title {
   font-family: var(--font-display);
@@ -472,7 +472,7 @@
   text-transform: uppercase;
 }
 .product-widescreen-card {
-  background: #FFFFFF;
+  background: var(--white);
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
@@ -513,7 +513,7 @@
 }
 .widescreen-hover-overlay .overlay-badge {
   background: rgba(14, 14, 14, 0.85);
-  color: #FFFFFF;
+  color: var(--white);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   padding: 0.6rem 1.4rem;
@@ -534,7 +534,7 @@
   align-items: center;
   gap: 3rem;
   padding: 2.25rem 2.75rem;
-  background: #FFFFFF;
+  background: var(--white);
   border-top: 1px solid var(--border);
 }
 .widescreen-meta-block {
@@ -545,7 +545,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
   display: block;
   margin-bottom: 0.4rem;
@@ -623,7 +623,7 @@
   gap: 2.5rem;
 }
 .product-vertical-card {
-  background: #FFFFFF;
+  background: var(--white);
   border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
@@ -670,7 +670,7 @@
   top: 1rem;
   right: 1rem;
   background: rgba(14, 14, 14, 0.8);
-  color: #F5A800;
+  color: var(--gold);
   border: 1px solid rgba(245, 168, 0, 0.4);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -697,7 +697,7 @@
 }
 .vertical-card-overlay .overlay-badge {
   background: rgba(14, 14, 14, 0.85);
-  color: #FFFFFF;
+  color: var(--white);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   padding: 0.55rem 1.15rem;
@@ -722,7 +722,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
   display: block;
   margin-bottom: 0.4rem;
@@ -758,7 +758,7 @@
   gap: 2.5rem;
 }
 .product-detail-card {
-  background: #FFFFFF;
+  background: var(--white);
   border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
@@ -785,7 +785,7 @@
   justify-content: center;
   opacity: 0;
   transition: opacity 0.3s;
-  color: #FFFFFF;
+  color: var(--white);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.16em;
@@ -803,7 +803,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
   display: block;
   margin-bottom: 0.4rem;
@@ -827,8 +827,8 @@
   margin: 6rem auto 8rem;
 }
 .product-b2b-card {
-  background: linear-gradient(165deg, #181818 0%, #0F0F0F 100%);
-  color: #FFFFFF;
+  background: linear-gradient(165deg, var(--surface-card) 0%, #0F0F0F 100%);
+  color: var(--white);
   border: 1px solid rgba(245, 168, 0, 0.35);
   border-radius: 12px;
   padding: 4rem clamp(2rem, 5vw, 4.5rem);
@@ -843,7 +843,7 @@
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
   display: block;
   margin-bottom: 0.85rem;
@@ -868,8 +868,8 @@
   gap: 1rem;
 }
 .btn-b2b-priority {
-  background: #F5A800;
-  color: #141414;
+  background: var(--gold);
+  color: var(--fg);
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
@@ -886,8 +886,8 @@
   box-shadow: 0 4px 18px rgba(245, 168, 0, 0.35);
 }
 .btn-b2b-priority:hover {
-  background: #FFFFFF;
-  color: #141414;
+  background: var(--white);
+  color: var(--fg);
   transform: translateY(-2px);
   box-shadow: 0 6px 25px rgba(255, 255, 255, 0.4);
 }
@@ -903,7 +903,7 @@
   padding: 0.5rem;
 }
 .btn-b2b-outline:hover {
-  color: #F5A800;
+  color: var(--gold);
 }
 
 /* Scope Matrix Product Highlight Badge */
@@ -925,7 +925,7 @@
 }
 .scope-product-highlight-badge:hover {
   background: rgba(245, 168, 0, 0.18);
-  border-color: #F5A800;
+  border-color: var(--gold);
   transform: translateY(-1px);
 }
 .product-highlight-pill {
@@ -933,7 +933,7 @@
   font-size: 0.58rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
 }
 .product-highlight-name {

@@ -45,7 +45,7 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #ffffff;
+  color: var(--white);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
@@ -61,9 +61,9 @@
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
 .hero-lightbox-btn:hover {
-  background: #F5A800;
+  background: var(--gold);
   color: #1A1210;
-  border-color: #F5A800;
+  border-color: var(--gold);
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(245, 168, 0, 0.35);
 }
@@ -75,7 +75,7 @@
   z-index: 10;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
   padding: 4rem clamp(1.5rem, 5vw, 4.5rem) 3rem; 
-  color: #fff;
+  color: var(--white);
   display: flex; 
   justify-content: space-between; 
   align-items: flex-end;
@@ -224,7 +224,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: var(--white);
   background: rgba(14, 14, 14, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);

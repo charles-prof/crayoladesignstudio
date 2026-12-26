@@ -76,7 +76,7 @@
 
 .intel-posthog-link:hover {
   background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  color: var(--white);
   border-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -85,7 +85,7 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   margin: 0 0 0.5rem 0;
-  color: #ffffff;
+  color: var(--white);
 }
 
 .intel-subtitle {
@@ -135,7 +135,7 @@
 .metric-value {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--white);
   margin-bottom: 0.25rem;
 }
 
@@ -181,7 +181,7 @@
 }
 
 .showcase-tab-btn:hover:not(.active) {
-  color: #ffffff;
+  color: var(--white);
   background: rgba(255, 255, 255, 0.05);
 }
 
@@ -209,7 +209,7 @@
   font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #ffffff;
+  color: var(--white);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -233,7 +233,7 @@
 
 /* Individual Lead Card */
 .lead-card {
-  background: #111111;
+  background: var(--surface-elevated);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   padding: 1.5rem;
@@ -339,7 +339,7 @@
 .lead-id {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--white);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -529,7 +529,7 @@
 
 /* Right Column: Hot Zone Heatmap & Rankings */
 .hotzone-card {
-  background: #111111;
+  background: var(--surface-elevated);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   padding: 1.5rem;

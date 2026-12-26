@@ -281,7 +281,7 @@
   padding: 1.2rem 2.2rem;
   background: rgba(37, 211, 102, 0.1);
   border: 1px solid rgba(37, 211, 102, 0.4);
-  color: #25D366;
+  color: var(--whatsapp);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
@@ -292,9 +292,9 @@
   transition: all 0.3s ease;
 }
 .btn-whatsapp-outline:hover {
-  background: #25D366;
+  background: var(--whatsapp);
   color: #0D0D0D;
-  border-color: #25D366;
+  border-color: var(--whatsapp);
   box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
   transform: translateY(-2px);
 }

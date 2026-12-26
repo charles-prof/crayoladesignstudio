@@ -22,11 +22,16 @@ Visual direction and all 8 verified reference benchmarks live in [`docs/partner/
 | `--dark-stage` | `#0E0E0E` | Cinematic kiosk & stage black |
 | `--dark-card` | `#161616` | Dark card surface |
 | `--dark-border` | `rgba(255, 255, 255, 0.1)` | Subtle dark divider |
+| `--surface-obsidian` | `#0C0C0C` | Deepest panel backdrop |
+| `--surface-elevated` | `#111111` | Elevated dark container |
+| `--surface-card` | `#181818` | Dark interactive card |
+| `--whatsapp` | `#25D366` | Third-party WhatsApp brand action |
+| `--whatsapp-hover` | `#20BD5A` | WhatsApp hover state |
 
-### Missing Tokens Queued for `v1.x` (`todo.md`)
-- `--whatsapp: #25D366` (currently hardcoded 36 times)
-- Standardized dark surface tiers (`--surface-obsidian`, `--surface-elevated`, `--surface-card`) to replace `#111111` / `#181818` / `#0D0D0D` / `#0c0c0c` drift
-- `--radius-*`, `--shadow-*`, and `--z-*` layer tokens
+### Radii, Elevation & Stacking Tokens (`v1.x`)
+- **Radii:** `--radius-xs` (`4px`), `--radius-sm` (`8px`), `--radius-md` (`12px`), `--radius-lg` (`16px`), `--radius-pill` (`9999px`).
+- **Shadows:** `--shadow-card`, `--shadow-dialog`, `--shadow-cta`.
+- **Z-Index:** `--z-bg` (`0`), `--z-base` (`1`), `--z-header` (`100`), `--z-drawer` (`200`), `--z-modal` (`300`), `--z-widget` (`400`).
 
 ## 3. Typography & Fluid Type Scale
 
@@ -88,8 +93,8 @@ Four self-hosted `.woff2` families (`fonts.css` — never load external Google F
 - **LCP visibility:** Above-the-fold `<h1>` and hero media must render at `opacity: 1` from `t = 0`.
 - **Stacking safety:** Background layers inside opaque `#root`/`body`/`html` use `z-index: 0` (never `-1`); content tracks sit at `z-index >= 1`.
 
-## 7. Known Drift Baseline (2026-12-26 Audit)
+## 7. Known Drift Baseline (2026-12-26 Audit & `v1.x` Refactor)
 
-- `var(--space-*)` usages: **0** · `var(--text-*)` usages: **0** · color `var(--*)` usages: **49**
-- Hardcoded hexes: `#F5A800` (**120**), white (**92**), `#25D366` (**36**), `#141414` (**35**), off-brand variants (**39+**)
-- **Policy:** Do not add new hardcoded brand hexes or arbitrary `z-index` values in edited CSS modules. Migrate existing drift incrementally per [`todo.md`](todo.md).
+- **Migrated (`v1.x`):** **304** canonical hex occurrences replaced with `var(--gold)`, `var(--whatsapp)`, `var(--whatsapp-hover)`, `var(--white)`, `var(--fg)`, `var(--surface-elevated)`, `var(--surface-card)`, and `var(--surface-obsidian)` across 18 SMACSS files.
+- **Remaining incremental work:** Off-brand variants and raw `rem`/`px` spacing/type migrations.
+- **Policy:** Do not add new hardcoded brand hexes or arbitrary `z-index` values in edited CSS modules. Migrate remaining drift incrementally per [`todo.md`](todo.md).

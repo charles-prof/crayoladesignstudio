@@ -33,12 +33,12 @@
 
 .cds-wa-unified-btn:hover {
   transform: translateY(-2px) scale(1.02);
-  border-color: #25D366;
+  border-color: var(--whatsapp);
   box-shadow: 0 16px 42px rgba(0, 0, 0, 0.75), 0 0 28px rgba(37, 211, 102, 0.35);
 }
 
 .cds-wa-unified-btn.active {
-  background: #181818;
+  background: var(--surface-card);
   border-color: rgba(255, 255, 255, 0.25);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
 }
@@ -47,8 +47,8 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #25D366;
-  color: #0c0c0c;
+  background: var(--whatsapp);
+  color: var(--surface-obsidian);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -59,7 +59,7 @@
 
 .cds-wa-unified-btn.active .cds-wa-btn-icon-wrap {
   background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  color: var(--white);
   box-shadow: none;
 }
 
@@ -80,7 +80,7 @@
   font-family: var(--font-display, sans-serif);
   font-size: 0.84rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--white);
   letter-spacing: -0.01em;
 }
 
@@ -89,7 +89,7 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.68rem;
-  color: #25D366;
+  color: var(--whatsapp);
   font-family: var(--font-mono, monospace);
   margin-top: 0.15rem;
 }
@@ -97,9 +97,9 @@
 .cds-wa-live-dot {
   width: 6px;
   height: 6px;
-  background-color: #25D366;
+  background-color: var(--whatsapp);
   border-radius: 50%;
-  box-shadow: 0 0 6px #25D366;
+  box-shadow: 0 0 6px var(--whatsapp);
   animation: waPulse 1.8s infinite;
 }
 
@@ -125,7 +125,7 @@
 .cds-wa-card {
   width: 410px;
   max-width: calc(100vw - 2rem);
-  background: #111111;
+  background: var(--surface-elevated);
   border: 1px solid rgba(245, 168, 0, 0.4);
   border-radius: 16px;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.08);
@@ -139,7 +139,7 @@
 /* Card Header */
 .cds-wa-card-header {
   padding: 1.25rem 1.4rem 1.1rem;
-  background: #181818;
+  background: var(--surface-card);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   justify-content: space-between;
@@ -155,7 +155,7 @@
   width: 44px;
   height: 44px;
   flex-shrink: 0;
-  background: #111111;
+  background: var(--surface-elevated);
   border-radius: 50%;
   border: 1px solid rgba(245, 168, 0, 0.5);
   padding: 4px;
@@ -175,20 +175,20 @@
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #25D366;
-  border: 2px solid #141414;
+  background: var(--whatsapp);
+  border: 2px solid var(--fg);
 }
 .cds-wa-brand-title {
   font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--white);
   margin: 0;
   letter-spacing: -0.01em;
 }
 .cds-wa-brand-sub {
   font-size: 0.72rem;
-  color: #F5A800;
+  color: var(--gold);
   font-family: var(--font-mono);
   letter-spacing: 0.04em;
   margin: 0.15rem 0 0.3rem;
@@ -206,7 +206,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #25D366;
+  background: var(--whatsapp);
   box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.8);
   animation: waPulse 2s infinite;
 }
@@ -227,7 +227,7 @@
 }
 .cds-wa-close-btn:hover {
   background: rgba(255, 255, 255, 0.2);
-  color: #FFFFFF;
+  color: var(--white);
   border-color: rgba(255, 255, 255, 0.3);
 }
 
@@ -237,12 +237,12 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  background: #111111;
+  background: var(--surface-elevated);
 }
 .cds-wa-bubble {
   background: #1A1A1A;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 3px solid #F5A800;
+  border-left: 3px solid var(--gold);
   padding: 0.85rem 1rem;
   border-radius: 4px 10px 10px 4px;
 }
@@ -275,7 +275,7 @@
   gap: 0.55rem;
 }
 .cds-wa-chip {
-  background: #181818;
+  background: var(--surface-card);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #E8E5DF;
   font-size: 0.76rem;
@@ -292,13 +292,13 @@
 
 .cds-wa-chip:hover {
   background: rgba(245, 168, 0, 0.15);
-  border-color: #F5A800;
-  color: #FFFFFF;
+  border-color: var(--gold);
+  color: var(--white);
 }
 .cds-wa-chip.active {
   background: rgba(245, 168, 0, 0.22);
-  border-color: #F5A800;
-  color: #F5A800;
+  border-color: var(--gold);
+  color: var(--gold);
   font-weight: 600;
   box-shadow: 0 0 12px rgba(245, 168, 0, 0.25);
 }
@@ -317,9 +317,9 @@
 }
 .cds-wa-select {
   width: 100%;
-  background: #181818;
+  background: var(--surface-card);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
+  color: var(--white);
   padding: 0.65rem 0.85rem;
   font-size: 0.82rem;
   border-radius: 8px;
@@ -327,13 +327,13 @@
   transition: border-color 0.2s;
 }
 .cds-wa-select:focus {
-  border-color: #F5A800;
+  border-color: var(--gold);
 }
 .cds-wa-textarea {
   width: 100%;
-  background: #181818;
+  background: var(--surface-card);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
+  color: var(--white);
   padding: 0.65rem 0.85rem;
   font-size: 0.82rem;
   font-family: var(--font-body);
@@ -347,7 +347,7 @@
   color: rgba(255, 255, 255, 0.45);
 }
 .cds-wa-textarea:focus {
-  border-color: #F5A800;
+  border-color: var(--gold);
 }
 
 /* Action Button */
@@ -357,7 +357,7 @@
   justify-content: center;
   gap: 0.65rem;
   width: 100%;
-  background: #25D366;
+  background: var(--whatsapp);
   color: #080808;
   border: none;
   border-radius: 10px;
@@ -387,7 +387,7 @@
 /* Card Footer */
 .cds-wa-card-footer {
   padding: 0.95rem 1.4rem;
-  background: #141414;
+  background: var(--fg);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   justify-content: space-between;
@@ -401,7 +401,7 @@
   color: #A09C94;
 }
 .cds-wa-call-link {
-  color: #F5A800;
+  color: var(--gold);
   font-family: var(--font-mono);
   font-weight: 700;
   text-decoration: underline;

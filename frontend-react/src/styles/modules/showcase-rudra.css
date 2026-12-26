@@ -17,7 +17,7 @@
   justify-content: space-between;
   align-items: flex-end;
   padding: 2.2rem 2.5rem 1.8rem;
-  background: #141414;
+  background: var(--fg);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   gap: 1.5rem;
   flex-wrap: wrap;
@@ -33,7 +33,7 @@
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.2em;
-  color: #F5A800;
+  color: var(--gold);
   text-transform: uppercase;
   font-weight: 700;
   margin-bottom: 0.4rem;
@@ -43,7 +43,7 @@
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 3.2vw, 2.4rem);
   font-weight: 700;
-  color: #ffffff;
+  color: var(--white);
   letter-spacing: -0.02em;
   line-height: 1.05;
   margin-bottom: 0.5rem;
@@ -81,11 +81,11 @@
 }
 
 .view-toggle-btn:hover {
-  color: #ffffff;
+  color: var(--white);
 }
 
 .view-toggle-btn.active {
-  background: #F5A800;
+  background: var(--gold);
   color: #000000;
   box-shadow: 0 2px 10px rgba(245, 168, 0, 0.35);
 }
@@ -149,7 +149,7 @@
   height: 32px;
   border-radius: 50%;
   background: rgba(14, 14, 14, 0.95);
-  border: 2px solid #F5A800;
+  border: 2px solid var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -160,8 +160,8 @@
 .spatial-pin:hover .pin-core,
 .spatial-pin.active .pin-core {
   transform: scale(1.18);
-  background: #F5A800;
-  border-color: #ffffff;
+  background: var(--gold);
+  border-color: var(--white);
   box-shadow: 0 0 20px rgba(245, 168, 0, 0.7);
 }
 
@@ -169,7 +169,7 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--white);
   line-height: 1;
 }
 
@@ -204,7 +204,7 @@
 .pin-tooltip-cat {
   font-family: var(--font-mono);
   font-size: 0.58rem;
-  color: #F5A800;
+  color: var(--gold);
   text-transform: uppercase;
   display: block;
   letter-spacing: 0.12em;
@@ -214,7 +214,7 @@
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--white);
   display: block;
 }
 
@@ -255,7 +255,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #F5A800;
+  color: var(--gold);
   font-weight: 700;
 }
 
@@ -263,7 +263,7 @@
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--white);
   margin-top: 0.2rem;
   line-height: 1.15;
 }
@@ -271,7 +271,7 @@
 .drawer-close-btn {
   background: rgba(255, 255, 255, 0.1);
   border: none;
-  color: #ffffff;
+  color: var(--white);
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -317,7 +317,7 @@
   background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #ffffff;
+  color: var(--white);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.12em;
@@ -353,7 +353,7 @@
 }
 
 .mini-thumb-btn.active {
-  border-color: #F5A800;
+  border-color: var(--gold);
   box-shadow: 0 0 8px rgba(245, 168, 0, 0.5);
 }
 
@@ -371,7 +371,7 @@
   background: rgba(0, 0, 0, 0.75);
   font-family: var(--font-mono);
   font-size: 0.52rem;
-  color: #ffffff;
+  color: var(--white);
   text-align: center;
   padding: 1px 0;
 }
@@ -396,7 +396,7 @@
 .drawer-nav-btn {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  color: var(--white);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
@@ -409,8 +409,8 @@
 
 .drawer-nav-btn:hover {
   background: rgba(245, 168, 0, 0.15);
-  border-color: #F5A800;
-  color: #F5A800;
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .drawer-zone-counter {
@@ -422,7 +422,7 @@
 /* Zone Pills Scrollbar */
 .masterplan-zone-pills-bar {
   padding: 1.25rem 2rem;
-  background: #141414;
+  background: var(--fg);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
@@ -433,7 +433,7 @@
 .zone-bar-label {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: #F5A800;
+  color: var(--gold);
   text-transform: uppercase;
   letter-spacing: 0.14em;
   white-space: nowrap;
@@ -467,13 +467,13 @@
 .zone-pill:hover,
 .zone-pill.active {
   background: rgba(245, 168, 0, 0.15);
-  border-color: #F5A800;
-  color: #F5A800;
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .zone-pill-num {
   font-weight: 700;
-  color: #F5A800;
+  color: var(--gold);
 }
 
 /* Masterplan Fullscreen Lightbox */
@@ -515,7 +515,7 @@
 .lightbox-cat {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: #F5A800;
+  color: var(--gold);
   text-transform: uppercase;
   letter-spacing: 0.14em;
 }
@@ -523,7 +523,7 @@
 .lightbox-title {
   font-family: var(--font-display);
   font-size: 1.3rem;
-  color: #ffffff;
+  color: var(--white);
   font-weight: 700;
   margin-top: 0.2rem;
 }
@@ -531,7 +531,7 @@
 .lightbox-close {
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  color: var(--white);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   padding: 0.45rem 0.9rem;
@@ -542,7 +542,7 @@
 }
 
 .lightbox-close:hover {
-  background: #F5A800;
+  background: var(--gold);
   color: #000;
 }
 

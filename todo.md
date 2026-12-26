@@ -12,8 +12,8 @@ Currently, the repo has **0** project-level Markdown docs (only two `_bmad/*/v6-
 - [x] **`AGENTS.md`** — Single source of truth for AI agents (project stack, SMACSS layout, build/audit commands, deploy rules, hard gates, links to `.agents/skills/*`).
 - [x] **`GEMINI.md`** — Thin pointer stub referencing `AGENTS.md` (and `DESIGN.md`) so Gemini sessions load the same guardrails without duplicating content.
 - [x] **`DESIGN.md`** — Canonical design system spec grounded in `frontend-react/src/styles/theme/tokens.css` (color palette, contrast rules, 4pt/8pt spacing grid, fluid type scale, breakpoints, elevation, radii, z-index layers).
-- [ ] **`EXPERIENCE.md`** *(post-launch)* — Responsive behavior contract (`900px` / `640px` / `480px`), hero media rules, interactive drawers, and motion guidelines.
-- [ ] **`README.md`** *(post-launch)* — Human onboarding, local dev, build, audit, and deployment overview.
+- [x] **`EXPERIENCE.md`** — Responsive behavior contract (`900px` / `640px` / `480px`), hero media rules, interactive drawers, and motion guidelines.
+- [x] **`README.md`** — Human onboarding, local dev, build, audit, and deployment overview.
 
 ---
 
@@ -33,20 +33,20 @@ Source file: `frontend-react/src/styles/theme/tokens.css`
   - Off-brand drift variants (`#fbbf24`, `#f59e0b`, `#181818`, `#111111`, `#0D0D0D`, `#0c0c0c`): **39+**
 
 ### Missing Token Categories
-- [ ] **Brand / Accent / Third-Party:** Add `--whatsapp: #25D366` (and hover variant) and standardize dark surface tiers (`--surface-obsidian`, `--surface-elevated`, `--surface-card`) to eliminate `#111111` / `#181818` / `#0D0D0D` / `#0c0c0c` drift.
-- [ ] **Border Radii:** Add `--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-pill`.
-- [ ] **Elevation / Shadows:** Add `--shadow-card`, `--shadow-dialog`, `--shadow-cta`.
-- [ ] **Stacking Context (`z-index`):** Add `--z-base`, `--z-bg`, `--z-header`, `--z-drawer`, `--z-modal`, `--z-widget` (prevents `z-index: -1` black-screen regressions like `1bbf7b2` and `2702a97`).
-- [ ] **8pt / 4pt Spacing Scale Verification:** Confirm whether `--space-16` (`4.50rem` / `72px`) and `--space-24` (`7.00rem` / `112px`) match intended naming vs. strict `4px × n` (`--space-18` / `--space-28`), and document allowed 4pt micro-steps vs. 8pt layout rhythm in `DESIGN.md`.
+- [x] **Brand / Accent / Third-Party:** Added `--whatsapp: #25D366`, `--whatsapp-hover: #20BD5A`, and standardized dark surface tiers (`--surface-obsidian`, `--surface-elevated`, `--surface-card`).
+- [x] **Border Radii:** Added `--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-pill`.
+- [x] **Elevation / Shadows:** Added `--shadow-card`, `--shadow-dialog`, `--shadow-cta`.
+- [x] **Stacking Context (`z-index`):** Added `--z-base`, `--z-bg`, `--z-header`, `--z-drawer`, `--z-modal`, `--z-widget` (prevents `z-index: -1` black-screen regressions like `1bbf7b2` and `2702a97`).
+- [x] **8pt / 4pt Spacing Scale Verification:** Documented `--space-16` (`4.50rem` / `72px`) and `--space-24` (`7.00rem` / `112px`) as legacy aliases alongside strict `4px × n` note in `tokens.css` and `DESIGN.md`.
 
 ---
 
 ## 3. Incremental Adoption & Automated Enforcement
 
-- [ ] **Incremental Refactor Rule:** Require new/edited CSS modules in `frontend-react/src/styles/modules/` and `layout/` to use `var(--*)` tokens instead of raw hex values, raw `px`/`rem` spacing, or arbitrary `z-index` numbers.
-- [ ] **Light/Dark Consolidation:** Replace the **120** hardcoded `#F5A800`, **92** white, **36** `#25D366`, and **35** `#141414` occurrences module by module (start with high-drift modules like `whatsapp.css`, `contact.css`, `showcase-*.css`).
+- [x] **Incremental Refactor Rule:** Require new/edited CSS modules in `frontend-react/src/styles/modules/` and `layout/` to use `var(--*)` tokens instead of raw hex values, raw `px`/`rem` spacing, or arbitrary `z-index` numbers.
+- [x] **Light/Dark Consolidation:** Replaced **304** hardcoded canonical hex occurrences (`#F5A800`, `#25D366`, `#20BD5A`, `#FFFFFF`/`#fff`, `#141414`, `#111111`, `#181818`, `#0C0C0C`) across 18 SMACSS files in `modules/`, `layout/`, and `state/`.
 - [ ] **Drift Audit Check:** Add a lightweight check (in `scripts/` or `.agents/skills/production-seo-performance/scripts/audit_production_readiness.py`) that flags new hardcoded brand hex colors, off-grid spacing values, or unregistered `z-index` layers.
-- [ ] **Pre-Commit / Verification Gate:** Document running `npm --prefix frontend-react run build` plus the readiness/token audit in `AGENTS.md`.
+- [x] **Pre-Commit / Verification Gate:** Documented running `npm --prefix frontend-react run build` plus the readiness audit in `AGENTS.md` and `README.md`.
 
 ---
 
@@ -81,5 +81,5 @@ Mirroring the structure of `~/Projects/agent-skills/docs/partner/VERSION-PLAN.md
   - Define **Laravel Boost MCP** integration plan (10 MCP tools: live DB inspection, logs, queries, version-matched docs) with staging/production guardrails.
 
 ### Operational & Repo Hygiene Gaps
-- [ ] **Gitignore Partner Memory:** Decide whether to add `.agents/memory/` (`episodes.db`, `episodes/*.md`) to `.gitignore` so local partner memory stays out of git history.
+- [x] **Gitignore Partner Memory:** `.agents/memory/` added to `.gitignore` (`aeac43b`).
 - [ ] **Target Date Reconciliation:** Reconcile `2026-12-27` (partner registry) vs. `2026-12-25` (`managing-partner/projects.db`) against competing `2026-12-28` deadlines (`chitramaya`, `pmktemplearchitect`, `shanvi`).
