@@ -30,6 +30,7 @@ extracted_images/
 # Artifacts
 image_classification.json
 site_content.json
+!marketing/cds-app/data/site_content.json
 resources/
 !marketing/cds-app/resources/
 !marketing/cds-app/resources/**
