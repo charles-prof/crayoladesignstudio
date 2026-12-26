@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@push('head')
+    <link rel="preload" as="image" href="/hero-poster.webp" imagesrcset="/hero-poster-mobile.webp 960w, /hero-poster.webp 1920w" imagesizes="100vw" fetchpriority="high" type="image/webp">
+@endpush
+
 @section('content')
 @php
     $home = $content['home'] ?? [];
@@ -14,14 +18,7 @@
 <div class="cinematic-canvas" aria-hidden="true" style="position:fixed;inset:0;z-index:0;background:var(--dark-stage);">
     <picture>
         <source media="(max-width: 768px)" srcset="/hero-poster-mobile.webp" type="image/webp">
-        <img
-            src="/hero-poster.webp"
-            alt=""
-            width="1920"
-            height="1080"
-            fetchpriority="high"
-            style="width:100%;height:100%;object-fit:cover;opacity:0.62;"
-        >
+        <img data-hero-parallax src="/hero-poster.webp" alt="" width="1920" height="1080" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;opacity:0.62;">
     </picture>
     <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(14,14,14,0.35) 0%, rgba(14,14,14,0.68) 65%, rgba(14,14,14,0.92) 100%);"></div>
 </div>
@@ -63,8 +60,8 @@
         <p class="cine-reveal philosophy-text">{{ $intro['text'] ?? '' }}</p>
         <div class="philosophy-meta cine-reveal">
             <div class="meta-block">
-                <span class="meta-num">4</span>
-                <span class="meta-label">South Indian Hubs</span>
+                <span class="meta-num">02</span>
+                <span class="meta-label">Studio Hubs</span>
             </div>
             <div class="meta-block">
                 <span class="meta-num">100%</span>
@@ -90,27 +87,27 @@
                     <p class="service-num">01</p>
                     <h3>{{ $services['interiorDesign']['heading'] ?? 'Interior Design' }}</h3>
                     <p>{{ $services['interiorDesign']['oneLiner'] ?? '' }}</p>
-                    <a href="{{ route('services') }}" class="service-link">View Scope →</a>
+                    <a href="{{ route('services') }}" class="service-link" aria-label="View Interior Design scope">View Scope →</a>
                 </div>
                 <div class="service-teaser-item cine-reveal">
                     <p class="service-num">02</p>
                     <h3>{{ $services['exteriorDesign']['heading'] ?? 'Exterior Design' }}</h3>
                     <p>{{ $services['exteriorDesign']['oneLiner'] ?? '' }}</p>
-                    <a href="{{ route('services') }}" class="service-link">View Scope →</a>
+                    <a href="{{ route('services') }}" class="service-link" aria-label="View Exterior Design scope">View Scope →</a>
                 </div>
                 <div class="service-teaser-item cine-reveal">
                     <p class="service-num">03</p>
                     <h3>{{ $services['archViz']['heading'] ?? '3D Visualizations' }}</h3>
                     <p>{{ $services['archViz']['oneLiner'] ?? '' }}</p>
-                    <a href="{{ route('services') }}" class="service-link">View Scope →</a>
+                    <a href="{{ route('services') }}" class="service-link" aria-label="View 3D Visualizations scope">View Scope →</a>
                 </div>
             </div>
 
             <div class="services-scope-cta cine-reveal" style="margin-top:2.8rem;text-align:center;">
                 <a href="{{ route('services') }}#scope-matrix" class="btn-scope-pill">
-                    <span class="scope-pill-sparkle">✦</span>
+                    <span class="scope-pill-sparkle" aria-hidden="true">✦</span>
                     <span>EXPLORE COMPLETE STUDIO SCOPE: 2D · 3D · ADVANCED VR LAB</span>
-                    <span class="scope-pill-arrow">→</span>
+                    <span class="scope-pill-arrow" aria-hidden="true">→</span>
                 </a>
             </div>
         </div>
@@ -131,15 +128,7 @@
                 @foreach ($featuredProjects as $p)
                     <a href="{{ route('project', $p['id']) }}" class="featured-card cine-reveal">
                         <div class="featured-image-wrap">
-                            <img
-                                src="{{ $p['cardThumbnail'] ?? $p['thumbnail'] }}"
-                                alt="{{ $p['title'] }}"
-                                width="800"
-                                height="533"
-                                loading="lazy"
-                                decoding="async"
-                                style="object-position: {{ $p['cardPosition'] ?? $p['heroPosition'] ?? 'center 50%' }};"
-                            >
+                            <img src="{{ $p['cardThumbnail'] ?? $p['thumbnail'] }}" alt="{{ $p['title'] }}" width="800" height="533" loading="lazy" decoding="async" style="object-position: {{ $p['cardPosition'] ?? $p['heroPosition'] ?? 'center 50%' }};">
                             <span class="featured-category">{{ ($p['category'] ?? '') === '3d-viz' ? '3D Visualization' : ($p['category'] ?? '') }}</span>
                             @if (! empty($p['badge']))
                                 <span style="position:absolute;top:1rem;left:1rem;background:rgba(14,14,14,0.88);backdrop-filter:blur(8px);border:1px solid var(--gold-glow);color:var(--gold);font-family:var(--font-mono);font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.3rem 0.65rem;border-radius:3px;z-index:2;">

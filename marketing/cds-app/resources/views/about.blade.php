@@ -23,7 +23,7 @@
     <section class="section container">
         <div class="about-split">
             <div>
-                <p class="about-intro-label reveal">{{ $about['whoWeAre']['heading'] ?? 'Who We Are' }}</p>
+                <h2 class="about-intro-label reveal">{{ $about['whoWeAre']['heading'] ?? 'Who We Are' }}</h2>
                 <p class="about-intro-text reveal reveal-delay-1">{{ $about['whoWeAre']['text'] ?? '' }}</p>
                 <p class="about-body reveal reveal-delay-2">{{ $about['philosophy']['text'] ?? '' }}</p>
 
@@ -33,8 +33,8 @@
                         <p>Projects Completed</p>
                     </div>
                     <div class="stat-item reveal reveal-delay-1">
-                        <h3>04</h3>
-                        <p>Cities Across South India</p>
+                        <h3>02</h3>
+                        <p>Studio Hubs (Bangalore &amp; Trichy)</p>
                     </div>
                     <div class="stat-item reveal reveal-delay-2">
                         <h3>3</h3>
@@ -48,13 +48,13 @@
             </div>
 
             <div>
-                <p class="about-intro-label reveal" style="margin-bottom:2rem;">Our Process</p>
+                <h2 class="about-intro-label reveal" style="margin-bottom:2rem;">Our Process</h2>
                 <ul class="process-list">
                     @foreach (($about['process'] ?? []) as $step)
                         <li>
                             <span class="process-num"></span>
                             <div class="process-content reveal">
-                                <h4>{{ $step['title'] ?? '' }}</h4>
+                                <h3>{{ $step['title'] ?? '' }}</h3>
                                 <p>{{ $step['description'] ?? '' }}</p>
                             </div>
                         </li>

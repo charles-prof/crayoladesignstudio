@@ -46,14 +46,7 @@
         @if (! empty($project['heroVertical']))
             <div class="project-hero-ambient" style="background-image:url('{{ $project['thumbnail'] }}');" aria-hidden="true"></div>
         @endif
-        <img
-            src="{{ $project['thumbnail'] }}"
-            alt="{{ $project['title'] }}"
-            width="1600"
-            height="900"
-            fetchpriority="high"
-            style="object-position: {{ $project['heroPosition'] ?? 'center center' }};"
-        >
+        <img src="{{ $project['thumbnail'] }}" alt="{{ $project['title'] }}" width="1600" height="900" fetchpriority="high" style="object-position: {{ $project['heroPosition'] ?? 'center center' }};">
         <button type="button" class="hero-lightbox-btn" @click="openLightbox(0)" aria-label="View full uncropped render">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
@@ -114,11 +107,11 @@
                 <h2 class="gallery-section-title">Explore Key Masterplan Zones</h2>
                 <p class="gallery-section-sub">Select a zone pin below to inspect spatial details and render views</p>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem;">
+            <div class="zone-pills-row">
                 @foreach ($masterplanPins as $i => $pin)
                     <button
                         type="button"
-                        class="filter-btn"
+                        class="zone-pill-btn"
                         :class="{ 'active': activePin === {{ $i }} }"
                         @click="activePin = {{ $i }}"
                     >
@@ -142,11 +135,11 @@
                 <span class="section-eyebrow">ZONE WALKTHROUGH</span>
                 <h2 class="gallery-section-title">Interactive Workspace Zones</h2>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem;">
+            <div class="zone-pills-row">
                 @foreach ($commercialZones as $i => $zone)
                     <button
                         type="button"
-                        class="filter-btn"
+                        class="zone-pill-btn"
                         :class="{ 'active': activeZone === {{ $i }} }"
                         @click="activeZone = {{ $i }}"
                     >
@@ -178,7 +171,7 @@
                     $aspect = $isFull ? $fullAspect : $halfAspect;
                     $caption = $captions[$idx] ?? null;
                 @endphp
-                <div class="project-image-card {{ $isFull ? 'full' : 'half' }} reveal" @click="openLightbox({{ $idx }})">
+                <div class="project-image-card {{ $isFull ? 'full' : 'half' }} reveal" role="button" tabindex="0" aria-label="Expand {{ $caption ?? ($project['title'] . ' render ' . ($idx + 1)) }}" @click="openLightbox({{ $idx }})" @keydown.enter.prevent="openLightbox({{ $idx }})" @keydown.space.prevent="openLightbox({{ $idx }})">
                     <div class="project-image-inner">
                         <img
                             src="{{ $imgUrl }}"
@@ -213,20 +206,20 @@
     </a>
 
     {{-- Full-Screen Lightbox (Alpine.js) --}}
-    <div class="cds-lightbox" x-show="lightboxOpen" x-cloak @click="closeLightbox()">
+    <div class="cds-lightbox" role="dialog" aria-modal="true" aria-label="High-resolution render viewer" x-show="lightboxOpen" x-cloak @click="closeLightbox()">
         <div class="lightbox-backdrop"></div>
         <div class="lightbox-content" @click.stop>
             <div class="lightbox-top-bar">
                 <div class="lightbox-meta">
                     <span class="lightbox-counter" x-text="String(lightboxIndex + 1).padStart(2, '0') + ' / ' + String(images.length).padStart(2, '0')"></span>
-                    <span class="lightbox-sep">|</span>
+                    <span class="lightbox-sep" aria-hidden="true">|</span>
                     <span class="lightbox-title" x-text="captions[lightboxIndex] ? (title + ' · ' + captions[lightboxIndex]) : title"></span>
                 </div>
                 <button type="button" class="lightbox-close-btn" @click="closeLightbox()" aria-label="Close viewer">✕</button>
             </div>
             <div class="lightbox-image-stage">
                 <button type="button" class="lightbox-nav-btn prev" @click.stop="prevImage()" aria-label="Previous image">‹</button>
-                <img class="lightbox-img" :src="images[lightboxIndex]" :alt="title + ' full render ' + (lightboxIndex + 1)">
+                <img class="lightbox-img" width="1600" height="900" :src="images[lightboxIndex]" :alt="title + ' full render ' + (lightboxIndex + 1)">
                 <button type="button" class="lightbox-nav-btn next" @click.stop="nextImage()" aria-label="Next image">›</button>
             </div>
             <div class="lightbox-footer">

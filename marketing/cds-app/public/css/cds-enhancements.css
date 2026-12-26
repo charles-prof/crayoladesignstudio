@@ -1,0 +1,315 @@
+/* ==========================================================================
+   CRAYOLA DESIGN STUDIO — v4b Animations, Footer Fix & A11y Layer
+   Loaded after cds-portfolio.css to preserve canonical build output.
+   Uses CSS custom properties from tokens.css & respects reduced motion.
+   ========================================================================== */
+
+/* ---- 1. Skip-to-Content Link (Keyboard A11y) ---- */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 9999;
+  padding: 0.7rem 1.2rem;
+  background: var(--gold, #F5A800);
+  color: var(--fg, #141414);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transform: translateY(-160%);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--white, #FFFFFF);
+  outline-offset: 2px;
+}
+
+/* ---- 2. Footer Layout Fix (Desktop & Mobile <= 900px) ---- */
+.site-footer {
+  width: 100%;
+  box-sizing: border-box;
+  gap: 2rem;
+}
+
+/* Ensure flex children never shrink-wrap on <=900px when align-items: flex-start */
+.footer-main-row,
+.footer-offices-row,
+.footer-bottom-row {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.footer-main-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+@media (min-width: 901px) {
+  .footer-main-row {
+    display: grid;
+    grid-template-columns: auto minmax(220px, 1fr) auto;
+    gap: 3rem;
+    align-items: center;
+  }
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  align-items: center;
+}
+
+.footer-offices-row {
+  padding: 1.75rem 0;
+}
+
+.footer-bottom-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
+}
+
+@media (min-width: 901px) {
+  .footer-bottom-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+.footer-crafted,
+.footer-copyright {
+  margin: 0 !important;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 900px) {
+  .site-footer {
+    gap: 1.75rem !important;
+    padding: 3.5rem 1.5rem 2.75rem !important;
+  }
+  .footer-main-row,
+  .footer-offices-row,
+  .footer-bottom-row {
+    width: 100% !important;
+  }
+  .footer-offices-row {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+    padding: 1.5rem 0 !important;
+  }
+  .footer-links {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.25rem 1rem !important;
+    width: 100% !important;
+  }
+  .footer-links a,
+  .footer-maps-link,
+  .footer-email-link,
+  .footer-wa-link {
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+}
+
+/* ---- 3. Progressive Smooth Animations (GPU-only, LCP-safe) ---- */
+/* Only hide below-the-fold reveals once JS confirms IntersectionObserver is active */
+.js-motion .reveal:not(.is-visible),
+.js-motion .cine-reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal,
+.cine-reveal {
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible,
+.cine-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+/* Never gate above-the-fold hero LCP typography behind opacity: 0 */
+.hero-section .reveal,
+.hero-section .hero-headline,
+.hero-section .hero-eyebrow,
+.hero-section .hero-subline,
+.hero-section .hero-actions,
+.page-hero .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Subtle GPU scroll parallax on the home hero backdrop */
+.cinematic-canvas {
+  overflow: hidden;
+  pointer-events: none;
+}
+.cinematic-canvas img[data-hero-parallax] {
+  transform: translate3d(0, var(--hero-drift, 0px), 0) scale(var(--hero-scale, 1.04));
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 0.12s linear;
+}
+
+/* Smooth hover & focus feedback on media cards & interactive surfaces */
+.featured-card .featured-image-wrap img,
+.portfolio-card .card-image img,
+.project-image-card .project-image-inner img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.featured-card:hover .featured-image-wrap img,
+.featured-card:focus-visible .featured-image-wrap img,
+.portfolio-card:hover .card-image img,
+.portfolio-card:focus-visible .card-image img,
+.project-image-card:hover .project-image-inner img,
+.project-image-card:focus-visible .project-image-inner img {
+  transform: scale(1.045);
+}
+
+.service-teaser-item,
+.scope-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+.service-teaser-item:hover,
+.scope-card:hover {
+  transform: translateY(-4px);
+}
+
+.project-image-card {
+  cursor: pointer;
+}
+.project-image-card:focus-visible {
+  outline: 2px solid var(--gold, #F5A800);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Smooth scroll progress bar */
+#progress-bar {
+  transition: width 0.08s linear;
+}
+
+/* ---- 4. Interactive Zone Pills (Fix broken border-right on wrap) ---- */
+.zone-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+.zone-pill-btn {
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+.zone-pill-btn:hover {
+  border-color: var(--gold, #F5A800);
+  color: var(--gold, #F5A800);
+  transform: translateY(-1px);
+}
+.zone-pill-btn.active {
+  background: var(--gold, #F5A800);
+  border-color: var(--gold, #F5A800);
+  color: var(--fg, #141414);
+}
+.zone-pill-btn:focus-visible {
+  outline: 2px solid var(--gold, #F5A800);
+  outline-offset: 2px;
+}
+
+/* ---- 5. Lightbox Image Stability & Modal Polish ---- */
+.lightbox-img {
+  max-width: 92vw;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ---- 6. Mobile Touch Targets & WhatsApp Breakpoint Fix ---- */
+.banner-scroll-indicator {
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+.hero-lightbox-btn {
+  min-height: 44px;
+}
+.cds-wa-close-btn {
+  min-width: 44px !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Collapse wide WhatsApp pill cleanly across tablet & mobile (<=900px) */
+@media (max-width: 900px) {
+  .cds-wa-unified-btn {
+    padding: 0.75rem !important;
+    border-radius: 999px !important;
+  }
+  .cds-wa-btn-content {
+    display: none !important;
+  }
+  .portfolio-filters-wrap {
+    position: relative;
+    padding-right: 2rem;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
+}
+
+/* ---- 7. Reduced Motion Safety (WCAG 2.3.3) ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js-motion .reveal:not(.is-visible),
+  .js-motion .cine-reveal:not(.is-visible) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .cinematic-canvas img[data-hero-parallax] {
+    transform: none !important;
+  }
+}

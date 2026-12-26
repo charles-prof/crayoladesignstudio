@@ -39,4 +39,41 @@ class PortfolioRoutesTest extends TestCase
                 'projects' => 11,
             ]);
     }
+
+    public function test_seo_metadata_a11y_enhancements_and_staging_guard(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('cds-enhancements.css', false)
+            ->assertSee('Skip to main content', false)
+            ->assertSee('rel="canonical"', false)
+            ->assertSee('rel="ard"', false)
+            ->assertSee('og:title', false)
+            ->assertSee('inter-400.woff2', false)
+            ->assertSee('hero-poster.webp', false)
+            ->assertSee('aria-label="Footer Navigation"', false)
+            ->assertSee('noindex, nofollow, noarchive, nosnippet', false)
+            ->assertDontSee('application/ld+json', false);
+    }
+
+    public function test_project_lightbox_is_keyboard_and_dialog_accessible(): void
+    {
+        $this->get('/project/anthem-villa')
+            ->assertOk()
+            ->assertSee('role="dialog"', false)
+            ->assertSee('aria-modal="true"', false)
+            ->assertSee('keydown.enter.prevent', false)
+            ->assertSee('width="1600" height="900"', false);
+    }
+
+    public function test_dynamic_sitemap_includes_core_pages_and_projects(): void
+    {
+        $response = $this->get('/sitemap.xml');
+        $response->assertOk();
+        $this->assertStringContainsString('application/xml', (string) $response->headers->get('Content-Type'));
+        $response->assertSee('https://crayoladesignstudio.com/', false)
+            ->assertSee('https://crayoladesignstudio.com/portfolio', false)
+            ->assertSee('https://crayoladesignstudio.com/project/anthem-villa', false)
+            ->assertSee('https://crayoladesignstudio.com/project/rudra', false);
+    }
 }

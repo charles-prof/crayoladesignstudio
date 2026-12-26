@@ -29,7 +29,7 @@
                         <span class="live-pulse-dot"></span>
                         <span>FASTEST RESPONSE · TYPICALLY &lt; 15 MINS</span>
                     </div>
-                    <h3 class="priority-title">Direct WhatsApp Consultation</h3>
+                    <h2 class="priority-title">Direct WhatsApp Consultation</h2>
                     <p class="priority-desc">
                         Share your floor plans, CAD drawings, elevation ideas, or site location directly with our principal design team for rapid spatial feedback and estimates.
                     </p>
@@ -183,7 +183,7 @@
                                 <option value="Luxury Villa Architecture">Luxury Villa Architecture &amp; Elevation</option>
                                 <option value="Interior Design & Styling">Interior Design &amp; Bespoke Joinery</option>
                                 <option value="3D ArchViz & 4K Walkthrough">3D ArchViz &amp; 4K Cinematic Walkthrough</option>
-                                <option value="Advanced Services (VR & Unreal Engine Visualization)">Advanced Services: VR &amp; Unreal Engine Visualization (Phase 2)</option>
+                                <option value="Advanced Services (VR & Unreal Engine Visualization)">Advanced Services: VR &amp; Unreal Engine Visualization</option>
                                 <option value="2D Technical Drawings & Statutory Approvals">2D Architectural Drawings &amp; Statutory Approvals</option>
                                 <option value="Masterplan Layout & Township">Masterplan Layout &amp; Commercial Visuals</option>
                                 <option value="Full Turnkey Design (Architecture + Interiors)">Full Turnkey Design (Architecture + Interiors)</option>
@@ -212,7 +212,7 @@
                         </button>
                     </div>
                     <p class="form-privacy-note">
-                        🔒 We respect your confidentiality. Architectural blueprints and project files are never shared with third parties.
+                        <span aria-hidden="true">🔒 </span>We respect your confidentiality. Architectural blueprints and project files are never shared with third parties.
                     </p>
                 </form>
             </div>

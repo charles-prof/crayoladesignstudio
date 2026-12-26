@@ -85,11 +85,11 @@
                     <div class="scope-card-top">
                         <div class="scope-card-badge-wrap">
                             <span class="scope-phase-badge {{ $isAdv ? 'advanced-badge' : '' }}">
-                                @if ($isAdv)<span class="live-sparkle-dot"></span>@endif
+                                @if ($isAdv)<span class="live-sparkle-dot" aria-hidden="true"></span>@endif
                                 {{ $tier['badge'] ?? '' }}
                             </span>
                             @if ($isAdv)
-                                <span class="scope-status-chip">NEXT OFFER SCOPE</span>
+                                <span class="scope-status-chip">ADVANCED LAB</span>
                             @endif
                         </div>
                         <h3 class="scope-card-title">{{ $tier['title'] ?? '' }}</h3>
@@ -103,7 +103,7 @@
                         <ul class="deliverables-list">
                             @foreach (($tier['deliverables'] ?? []) as $item)
                                 <li class="deliverable-item">
-                                    <span class="deliverable-bullet">{{ $isAdv ? '◆' : '✓' }}</span>
+                                    <span class="deliverable-bullet" aria-hidden="true">{{ $isAdv ? '◆' : '✓' }}</span>
                                     <span class="deliverable-text">{{ $item }}</span>
                                 </li>
                             @endforeach
