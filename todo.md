@@ -9,9 +9,9 @@ Scope is intentionally deferred from the **2026-12-27** target delivery window u
 
 Currently, the repo has **0** project-level Markdown docs (only two `_bmad/*/v6-shims/README.md` files).
 
-- [ ] **`AGENTS.md`** — Single source of truth for AI agents (project stack, SMACSS layout, build/audit commands, deploy rules, hard gates, links to `.agents/skills/*`).
-- [ ] **`GEMINI.md`** — Thin pointer stub referencing `AGENTS.md` (and `DESIGN.md`) so Gemini sessions load the same guardrails without duplicating content.
-- [ ] **`DESIGN.md`** — Canonical design system spec grounded in `frontend-react/src/styles/theme/tokens.css` (color palette, contrast rules, 4pt/8pt spacing grid, fluid type scale, breakpoints, elevation, radii, z-index layers).
+- [x] **`AGENTS.md`** — Single source of truth for AI agents (project stack, SMACSS layout, build/audit commands, deploy rules, hard gates, links to `.agents/skills/*`).
+- [x] **`GEMINI.md`** — Thin pointer stub referencing `AGENTS.md` (and `DESIGN.md`) so Gemini sessions load the same guardrails without duplicating content.
+- [x] **`DESIGN.md`** — Canonical design system spec grounded in `frontend-react/src/styles/theme/tokens.css` (color palette, contrast rules, 4pt/8pt spacing grid, fluid type scale, breakpoints, elevation, radii, z-index layers).
 - [ ] **`EXPERIENCE.md`** *(post-launch)* — Responsive behavior contract (`900px` / `640px` / `480px`), hero media rules, interactive drawers, and motion guidelines.
 - [ ] **`README.md`** *(post-launch)* — Human onboarding, local dev, build, audit, and deployment overview.
 
