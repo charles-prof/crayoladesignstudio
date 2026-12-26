@@ -242,7 +242,7 @@ export default function Layout() {
         </div>
         
         <p className="footer-crafted">
-          Crafted by <a href="https://charnithi.com" target="_blank" rel="noopener noreferrer">Charnithi Software</a>
+          Crafted by <a href="https://charnithi.com" target="_blank" rel="noopener noreferrer">Charnithi Software</a> · <a href="https://productions.charnithi.com/case-studies/spatial-interactive-ui" target="_blank" rel="noopener noreferrer">Spatial UI Case Study</a>
         </p>
         <p className="footer-copyright">© 2026 Crayola Design Studio · Bangalore · Trichy</p>
       </footer>
