@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+    <title>Crayola Design Studio — Alpine + JSON Preview (v4b)</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+    <script src="./app.js"></script>
+  </head>
+  <body x-data="cdsPortfolio()" x-init="init()">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">Crayola Design Studio</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+          <a class="nav-cta" href="https://cds.charnithi.com" target="_blank" rel="noopener noreferrer">Ops Portal ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow" x-text="content?.home?.hero?.cities || 'Bangalore · Trichy'"></p>
+          <h1 class="hero-title" x-text="content?.home?.hero?.headline || 'Designing spaces that breathe.'"></h1>
+          <p class="hero-sub" x-text="content?.home?.hero?.subheadline || ''"></p>
+          <div class="hero-meta">
+            <span class="badge" x-text="`${projects.length} Published Works`"></span>
+            <span class="badge badge-accent">v4b · Alpine.js + Canonical JSON</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">SELECTED ARCHIVE</p>
+              <h2 class="section-title">Portfolio</h2>
+            </div>
+            <div class="filter-row" role="tablist" aria-label="Filter projects by category">
+              <button
+                class="filter-btn"
+                :class="{ 'is-active': activeCategory === 'all' }"
+                @click="activeCategory = 'all'"
+                type="button"
+              >
+                All (<span x-text="projects.length"></span>)
+              </button>
+              <template x-for="cat in categories" :key="cat">
+                <button
+                  class="filter-btn"
+                  :class="{ 'is-active': activeCategory === cat }"
+                  @click="activeCategory = cat"
+                  type="button"
+                  x-text="formatCategory(cat)"
+                ></button>
+              </template>
+            </div>
+          </div>
+
+          <p class="status-note" x-show="error" x-text="error"></p>
+
+          <div class="project-grid" x-show="!error">
+            <template x-for="project in filteredProjects" :key="project.id">
+              <article class="project-card" @click="selected = project" tabindex="0" @keydown.enter="selected = project">
+                <div class="card-body">
+                  <div class="card-top">
+                    <span class="eyebrow" x-text="formatCategory(project.category)"></span>
+                    <span class="year" x-text="project.year || ''"></span>
+                  </div>
+                  <h3 class="card-title" x-text="project.title"></h3>
+                  <p class="card-meta">
+                    <span x-text="project.location || 'South India'"></span>
+                    <template x-if="project.area">
+                      <span x-text="` · ${project.area}`"></span>
+                    </template>
+                  </p>
+                </div>
+              </article>
+            </template>
+          </div>
+
+          <!-- In-flow detail panel (mobile-safe, avoids floating overlay traps) -->
+          <section class="detail-panel" x-show="selected" x-transition>
+            <div class="detail-head">
+              <div>
+                <p class="eyebrow" x-text="selected?.typology || formatCategory(selected?.category || '')"></p>
+                <h3 class="detail-title" x-text="selected?.title"></h3>
+              </div>
+              <button class="filter-btn" type="button" @click="selected = null">Close</button>
+            </div>
+            <p class="detail-meta">
+              <span x-text="selected?.location || ''"></span>
+              <template x-if="selected?.area"><span x-text="` · ${selected.area}`"></span></template>
+              <template x-if="selected?.year"><span x-text="` · ${selected.year}`"></span></template>
+            </p>
+            <p class="detail-note" x-text="selected?.badge || 'Verified canonical project record from marketing/data/projects.json'"></p>
+          </section>
+        </div>
+      </section>
+
+      <section id="process" class="section section-dark">
+        <div class="container">
+          <p class="eyebrow eyebrow-gold">METHOD</p>
+          <h2 class="section-title">How We Deliver</h2>
+          <div class="process-grid">
+            <template x-for="step in (content?.about?.process || [])" :key="step.step">
+              <div class="process-card">
+                <span class="step-num" x-text="step.step"></span>
+                <h3 class="card-title" x-text="step.title"></h3>
+                <p class="card-meta" x-text="step.description"></p>
+              </div>
+            </template>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-crafted">
+          Crafted by <a href="https://charnithi.com" target="_blank" rel="noopener noreferrer">Charnithi Software</a> ·
+          <a href="https://productions.charnithi.com/case-studies/spatial-interactive-ui" target="_blank" rel="noopener noreferrer">Spatial UI Case Study</a>
+        </p>
+        <p class="footer-copy">© 2026 Crayola Design Studio · Bangalore · Trichy</p>
+      </div>
+    </footer>
+  </body>
+</html>
