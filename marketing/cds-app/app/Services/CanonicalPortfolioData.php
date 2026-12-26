@@ -63,6 +63,32 @@ class CanonicalPortfolioData
     }
 
     /**
+     * Find a single project by id or legacy alias.
+     *
+     * @return array{index: int, project: array<string, mixed>, next: array<string, mixed>}|null
+     */
+    public function findProject(string $slug): ?array
+    {
+        $all = $this->projects()['projects'];
+        $count = count($all);
+
+        foreach ($all as $index => $project) {
+            $id = (string) ($project['id'] ?? '');
+            $aliases = is_array($project['aliases'] ?? null) ? $project['aliases'] : [];
+
+            if ($id === $slug || in_array($slug, $aliases, true)) {
+                return [
+                    'index' => $index,
+                    'project' => $project,
+                    'next' => $all[($index + 1) % $count],
+                ];
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * Return exported site copy (hero, intro, about, process steps).
      *
      * @return array<string, mixed>

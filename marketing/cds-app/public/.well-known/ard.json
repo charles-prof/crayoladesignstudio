@@ -1,0 +1,59 @@
+{
+  "$schema": "https://agentdiscovery.io/schemas/ard-v1.json",
+  "version": "1.0",
+  "name": "Crayola Design Studio",
+  "description": "Premier architectural 3D visualization, luxury villa interiors, contractor-ready working blueprints, and interactive WebGL masterplans across Bangalore, Trichy, and South India.",
+  "url": "https://crayoladesignstudio.com/",
+  "contact": {
+    "email": "crayoladesignstudio@gmail.com",
+    "telephone": "+919698753213",
+    "whatsapp": "https://wa.me/919698753213"
+  },
+  "locations": [
+    {
+      "name": "Design Studio & Innovation Hub (Bangalore)",
+      "address": "Hustlehub Tech Park, 36/5, Somasundarapalya, 27th Main Rd, Sector 2, HSR Layout, Bengaluru, Karnataka 560102, India"
+    },
+    {
+      "name": "Registered Office (Trichy)",
+      "address": "No. 10/D2, Radha Krishnan Colony 5th Cross, Sasdri Road, Tennur, Tiruchirappalli, Tamil Nadu 620017, India"
+    }
+  ],
+  "resources": [
+    {
+      "name": "Home",
+      "type": "webpage",
+      "url": "https://crayoladesignstudio.com/",
+      "description": "Studio overview and hero 3D architectural reel"
+    },
+    {
+      "name": "Selected Architectural Works",
+      "type": "catalog",
+      "url": "https://crayoladesignstudio.com/portfolio",
+      "description": "Curated residential, commercial, exterior elevation, and interactive 3D masterplan portfolio"
+    },
+    {
+      "name": "Services & Execution Scope",
+      "type": "service-catalog",
+      "url": "https://crayoladesignstudio.com/services",
+      "description": "2D contractor drawings, photorealistic 3D CGI visualization, and interactive VR lab"
+    },
+    {
+      "name": "About the Studio",
+      "type": "about",
+      "url": "https://crayoladesignstudio.com/about",
+      "description": "Studio background, Principal Architect CharNithi, and execution workflow"
+    },
+    {
+      "name": "Project Consultation & Contact",
+      "type": "contact",
+      "url": "https://crayoladesignstudio.com/contact",
+      "description": "Project inquiry coordinates and direct architectural consultation"
+    }
+  ],
+  "discovery": {
+    "llmsTxt": "https://crayoladesignstudio.com/llms.txt",
+    "sitemap": "https://crayoladesignstudio.com/sitemap.xml",
+    "robots": "https://crayoladesignstudio.com/robots.txt"
+  }
+}
