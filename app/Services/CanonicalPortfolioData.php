@@ -11,10 +11,18 @@ namespace App\Services;
 class CanonicalPortfolioData
 {
     /**
-     * Resolve a JSON file path inside the sibling marketing/data directory.
+     * Resolve a JSON file path, preferring the bundled data/ folder for
+     * standalone deploys (e.g. Plesk cds-deploy branch) and falling back
+     * to the sibling marketing/data directory in the monorepo.
      */
     protected function dataPath(string $filename): string
     {
+        $bundled = base_path('data/' . $filename);
+
+        if (is_file($bundled)) {
+            return $bundled;
+        }
+
         return dirname(base_path()) . '/data/' . $filename;
     }
 
