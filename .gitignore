@@ -18,6 +18,7 @@ wp-content/themes/*
 # Local Dev
 .posthog-secret
 .ftp-secret
+.agents/memory/
 php-conf.d/
 node_modules/
 .DS_Store
