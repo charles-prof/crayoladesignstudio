@@ -3,6 +3,7 @@ wp-admin/
 wp-includes/
 *.php
 !frontend-react/public/api/sales-intel.php
+!marketing/cds-app/**/*.php
 wp-config.php
 wp-config-sample.php
 readme.html
@@ -30,6 +31,8 @@ extracted_images/
 image_classification.json
 site_content.json
 resources/
+!marketing/cds-app/resources/
+!marketing/cds-app/resources/**
 sprint/deploy.py
 
 # Large Media & Video Files (exceeds GitHub 100MB limit; deployed directly via FTPS)
