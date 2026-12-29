@@ -1,0 +1,23 @@
+# Crayola Design Studio
+
+> Architectural visualization, turnkey residential and commercial interior design, contractor-ready 2D execution drawings, and interactive WebGL 3D walkthroughs across Bangalore, Trichy, and South India.
+
+## Primary Pages
+- [Home & Studio Overview](https://crayoladesignstudio.com/): Immersive architectural showcase, core studio promise, and direct inquiry entry.
+- [Selected Portfolio](https://crayoladesignstudio.com/portfolio): Curated residential, commercial, exterior elevation, and interactive masterplan works.
+- [Services & Scope](https://crayoladesignstudio.com/services): 2D working blueprints, photorealistic 3D CGI visualization, and advanced VR walkthrough lab.
+- [About the Studio](https://crayoladesignstudio.com/about): Principal Architect CharNithi, studio philosophy, and dual-city operations in Bangalore and Trichy.
+- [Contact & Consultation](https://crayoladesignstudio.com/contact): Project consultation intake, WhatsApp concierge desk, and studio addresses.
+
+## Featured Showcases
+- [Anthem Villa (N Studios)](https://crayoladesignstudio.com/project/anthem-villa): 9,500 sq ft contemporary residence featuring twilight exterior elevations, double-height living, and bespoke interior joinery.
+- [Rudra 24-Acre Township Masterplan](https://crayoladesignstudio.com/project/rudra): Interactive 3D master layout exploring entrance arch, clubhouse pool, temple avenue, park promenade, and sports zone.
+- [Santhosh Luxury Residence](https://crayoladesignstudio.com/project/santhosh-project): 4,800 sq ft tropical luxury residence in Chennai with open canopy architecture.
+- [Salzgitter Commercial Walkthrough](https://crayoladesignstudio.com/project/salzgitter-lifts-visualization): CAD-to-CGI cabin visualizations and vertical product reels.
+
+## Machine-Readable Discovery & Contacts
+- [Sitemap](https://crayoladesignstudio.com/sitemap.xml): Canonical XML index of all public studio pages and portfolio routes.
+- [ARD Manifest](https://crayoladesignstudio.com/.well-known/ard.json): Agentic Resource Discovery JSON manifest for autonomous crawlers and registries.
+- [Direct WhatsApp](https://wa.me/919698753213): Direct architectural inquiry channel (+91 96987 53213).
+- [Email](mailto:crayoladesignstudio@gmail.com): Official studio correspondence (Mon–Sat, 9:00 AM–8:00 PM IST).
+- [Instagram](https://www.instagram.com/crayola_design_studio/): Latest 3D renders and site execution updates.
